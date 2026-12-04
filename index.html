@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Telemetria da Viver de IA. Vem antes de qualquer outro script: precisa estar no ar
+         antes de o app criar o client do Supabase, para ver as chamadas dele. -->
+    <script defer src="https://qrcizipfdygtvxivyqin.supabase.co/functions/v1/via" data-endpoint="https://qrcizipfdygtvxivyqin.supabase.co/functions/v1/coletar" data-solution="flow-crm" data-value="gravou:deals,alterou:deals,gravou:appointments,mensagem_enviada,ia_respondeu"></script>
+    <!-- Apply the surface color before CSS/React load to avoid a flash of white/dark. -->
+    <script>document.documentElement.style.background = '#ffffff'</script>
+    <title>Flow CRM | Viver de IA</title>
+    <meta name="description" content="CRM da Viver de IA para gestão de leads, negócios, atividades e automações." />
+    <meta name="author" content="Viver de IA" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@100..900&display=swap" rel="stylesheet" />
+
+    <!-- A prévia do link (WhatsApp, LinkedIn, Slack, X). A imagem vai com o endereço completo do site
+         publicado, o único que WhatsApp, LinkedIn e X aceitam. Numa cópia com domínio próprio, troque o
+         endereço nas duas metas (REMIX.md, passo 6). -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Viver de IA" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content="Flow CRM | Viver de IA" />
+    <meta property="og:description" content="CRM da Viver de IA para gestão de leads, negócios, atividades e automações." />
+    <meta property="og:image" content="https://adaptable-saas-launchpad.lovable.app/previa-flow-crm.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="O VIA, símbolo da Viver de IA, em branco sobre o azul-marinho." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Flow CRM | Viver de IA" />
+    <meta name="twitter:description" content="CRM da Viver de IA para gestão de leads, negócios, atividades e automações." />
+    <meta name="twitter:image" content="https://adaptable-saas-launchpad.lovable.app/previa-flow-crm.png" />
+    <meta name="twitter:image:alt" content="O VIA, símbolo da Viver de IA, em branco sobre o azul-marinho." />
+
+    <!-- O "?v=3" acompanha a versão do cache do sw.js: o navegador busca o ícone novo. -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico?v=3" />
+
+    <!-- PWA -->
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#0A1F3B" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Flow CRM" />
+  </head>
+
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

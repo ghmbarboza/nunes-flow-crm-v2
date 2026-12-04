@@ -1,0 +1,311 @@
+/* =============================================================================
+   O palco "Presença" das telas de conta: a assistente (o Símbolo), dormindo, é um quadrado
+   arredondado cinza gigante (raio 30% do lado, como o do símbolo) concêntrico ao cartão, de olho
+   fechado; o cartão é o balão de fala dela. As cores são as do `dormindo`: o quadrado é
+   --via-linha-forte e o olho --via-simbolo-sono. A "noite" (navy) e o VIA ciano ficam por cima,
+   apagados: só acendem no fim da passagem.
+   As animações são do JS (WAAPI); aqui ficam só as formas e o que cada fase esconde.
+   ============================================================================= */
+
+/* Tela larga: o funil vivo (FunilVivo) à esquerda e, na saída dele, o palco com o cartão. A coluna
+   do funil fica com o que sobra depois do cartão (com teto), e o conjunto fica no meio da tela.
+   Abaixo de 1024px o funil some e o palco ocupa a tela, como sempre.
+   No documento o palco vem antes do funil (o Tab chega primeiro ao formulário), então as colunas
+   são dadas pelo número: o funil na primeira, o palco na segunda. */
+@media (min-width: 1024px) {
+  .tela {
+    display: grid;
+    grid-template-columns: min(calc(100% - 26.5rem - 32px), 1120px) calc(26.5rem + 32px);
+    justify-content: center;
+  }
+
+  .cena {
+    grid-row: 1;
+    grid-column: 2;
+  }
+}
+
+.cena {
+  /* Lado do quadrado. O JS grava o valor exato em --d (no style do main). Este é só o de partida. */
+  --d: max(min(86vh, 960px, 150vw), 44rem);
+  /* O balão: três cantos de painel e o de baixo à esquerda apertado (o canto do gatilho em fala). */
+  --raio-cartao: var(--via-r-painel) var(--via-r-painel) var(--via-r-painel) var(--via-r-mini);
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0;
+  padding: 40px 16px;
+  overflow: hidden;
+  overflow: clip;
+  background: var(--via-canvas);
+}
+
+/* O html e o body pintam o mesmo fundo: a faixa reservada da barra de rolagem
+   (`scrollbar-gutter: stable`) é do html, e sem isto ela fica branca à direita. */
+:global(html):has(.cena),
+:global(body):has(.cena) {
+  background: var(--via-canvas);
+}
+
+/* O fim da passagem trava a rolagem da página. */
+:global(html):has(.cena[data-fase='fim']) {
+  overflow: hidden;
+}
+
+/* E o funil vivo (o vizinho do palco, em tela larga) não aparece mais: no fim só o carregando fica
+   na tela, também quando a tela cruza os 1024 px no meio da passagem e o funil monta de novo. */
+.cena[data-fase='fim'] + aside {
+  visibility: hidden;
+}
+
+.palco {
+  position: relative;
+  width: min(100%, 26.5rem);
+}
+
+/* O quadrado gigante: decorativo, atrás do cartão, centrado nele (rola junto, nunca sai de trás). */
+.gigante {
+  position: absolute;
+  z-index: 0;
+  top: 50%;
+  left: 50%;
+  width: var(--d);
+  height: var(--d);
+  margin: calc(var(--d) / -2) 0 0 calc(var(--d) / -2);
+  perspective: 1800px;
+  pointer-events: none;
+}
+
+/* Recebe a leve inclinação com o cursor e o tremor (JS, no style). */
+.discoPos {
+  width: 100%;
+  height: 100%;
+  will-change: transform;
+}
+
+/* O quadrado (o `dormindo`): cresce na entrada e se contrai na passagem. Plano, só assentado
+   pela sombra. */
+.disco {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 30%;
+  background: var(--via-linha-forte);
+  box-shadow: var(--via-sombra-flutuante);
+  will-change: transform;
+}
+
+/* O olho fechado e o VIA: o mesmo desenho do `Simbolo` (viewBox 100), do tamanho do quadrado. */
+.olho,
+.marca {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.olho {
+  stroke: var(--via-simbolo-sono, #7c8699);
+  stroke-width: 9;
+}
+
+/* A noite: o navy do `carregando`, por cima do cinza e do olho; só aparece no fim da passagem. */
+.noite {
+  position: absolute;
+  inset: 0;
+  background: var(--via-tinta);
+  opacity: 0;
+}
+
+/* O VIA ciano do `carregando`, cheio como no kit, por cima da noite (anima só a opacidade). */
+.marca {
+  fill: var(--via-ciano);
+  stroke: none;
+  opacity: 0;
+}
+
+/* A sombra assenta o cartão e tem a forma dele. Enquanto o cartão se recorta (`data-plano`), ela
+   sai na hora (a sombra do cartão inteiro apareceria em volta do balão pequeno). */
+.sombra {
+  position: relative;
+  z-index: 1;
+  border-radius: var(--raio-cartao);
+  box-shadow: var(--via-sombra-flutuante);
+  transition: box-shadow 0.3s var(--via-ease-out);
+}
+
+.sombra[data-plano] {
+  box-shadow: none;
+  transition: none;
+}
+
+/* O balão de fala: três cantos de painel e o de baixo à esquerda apertado. O recorte do JS lê
+   este raio (`raiosDoCartao`). */
+.cartao {
+  position: relative;
+  padding: 40px 32px 32px;
+  border-radius: var(--raio-cartao);
+  background: var(--via-branco);
+}
+
+.conteudo {
+  position: relative;
+}
+
+/* O véu: a cor do olho por cima do cartão enquanto ele abre e fecha (anima só a opacidade). */
+.veu {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--via-simbolo-sono, #7c8699);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* O VIA do `carregando` dentro do cartão, do tamanho do símbolo e no centro dele: apagado; em tela
+   larga, acende quando o cartão encolhe até o símbolo, no fim da passagem. */
+.marcaCartao {
+  position: absolute;
+  z-index: 3;
+  top: 50%;
+  left: 50%;
+  width: 96px;
+  height: 96px;
+  margin: -48px 0 0 -48px;
+  overflow: visible;
+  fill: var(--via-ciano);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* O que cada fase esconde: antes do primeiro efeito, nada aparece; na entrada e na absorção o
+   cartão some; no fim, o carregando assume e o quadrado some também. */
+.cena[data-fase='inicio'] .gigante,
+.cena[data-fase='inicio'] .sombra,
+.cena[data-fase='entrada'] .sombra,
+.cena[data-fase='absorvido'] .sombra,
+.cena[data-fase='fim'] .sombra,
+.cena[data-fase='fim'] .gigante {
+  visibility: hidden;
+}
+
+/* O fim do Entrar: o `carregando` de 96 px do próprio palco, fixo no ponto medido, com a sombra
+   do símbolo em trânsito. Recebe o foco (só para o leitor de tela anunciar), sem anel. Centrado
+   com `translate` (não `transform`): as animações do símbolo não o tiram do lugar. */
+.carregando[data-palco-carregando] {
+  position: fixed;
+  z-index: var(--via-z-voo, 80);
+  translate: -50% -50%;
+  outline: none;
+  pointer-events: none;
+  box-shadow: 0 22px 36px -22px color-mix(in srgb, var(--via-tinta) 60%, transparent);
+  animation: sombra-entra 0.5s var(--via-ease-out) backwards;
+}
+
+@keyframes sombra-entra {
+  from {
+    box-shadow: 0 22px 36px -22px transparent;
+  }
+}
+
+@media (max-width: 599px) {
+  /* Celular: maior que a largura, saindo pelas bordas. */
+  .cena {
+    --d: max(min(92vh, 200vw), 40rem);
+    padding: 24px 16px;
+  }
+
+  .cartao {
+    padding: 28px 20px 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sombra {
+    transition: none;
+  }
+
+  .carregando[data-palco-carregando] {
+    animation: none;
+  }
+}
+
+/* Tela larga: o funil é uma forma navy por cima do fundo azul. Na saída, o cartão sai da coluna dele
+   e vai até o meio da tela: o palco não corta o que passa da borda (só a tela inteira corta). */
+@media (min-width: 1024px) {
+  .tela {
+    overflow: hidden;
+    overflow: clip;
+  }
+
+  .cena {
+    overflow: visible;
+  }
+
+  /* Com o funil ao lado, o quadrado da assistente nunca aparece: a entrada é curta (o cartão só sobe
+     e aparece) e, na passagem, o funil fecha para dentro do cartão e o próprio cartão encolhe até o
+     símbolo. A ponta do funil é só o cartão sobre o fundo azul. */
+  .gigante {
+    opacity: 0;
+  }
+
+  /* Na passagem o cartão encolhe até o `carregando`: o véu é o navy dele, não o cinza do olho. */
+  .veu {
+    background: var(--via-tinta);
+  }
+
+  /* E a moldura e a sombra do cartão saem num instante curto, enquanto ele apaga, em vez de sumir
+     de uma vez (aqui o `data-plano` só é usado nessa passagem). */
+  .sombra[data-plano] {
+    transition: box-shadow 140ms linear;
+  }
+}
+
+/* Tela larga: o fundo é azul, e o funil e o cartão ganham a mesma moldura de branco translúcido. */
+@media (min-width: 1024px) {
+  /* O azul acompanha o funil: escuro atrás da boca, clareando no sentido do cartão. O halo em volta
+     da forma e o clarão ciano atrás do cartão são do próprio funil (FunilVivo), para acompanharem a
+     forma e o cartão em qualquer largura. Mais específico que a regra do canvas das telas de conta (jornada.css), que pinta
+     html e body; o body fica transparente e o fundo é do html, preso à janela. A borda direita do
+     degradê é uma cor só, a mesma do fundo: a faixa reservada da barra de rolagem não aparece. */
+  :global(html):has(.cena[data-testid]) {
+    background-color: #142c4e;
+    background-image: linear-gradient(90deg, #091a33 0%, #102849 34%, #1c4573 68%, #1a3f6b 84%, #142c4e 100%);
+    background-attachment: fixed;
+  }
+
+  :global(html):has(.cena[data-testid]) :global(body) {
+    background: transparent;
+  }
+
+  /* A legenda do símbolo em voo ("Preparando o seu espaço", no fim do Criar conta) aparece sobre
+     este fundo azul: usa as tintas do palco escuro. O navy de sempre sumiria no azul. Quando a
+     rota troca e o palco sai, ela volta ao navy sozinha. */
+  :global(html):has(.cena[data-testid]) :global([data-voo-legenda]) b {
+    color: var(--via-palco-tinta);
+  }
+
+  :global(html):has(.cena[data-testid]) :global([data-voo-legenda]) span {
+    color: var(--via-palco-tinta-2);
+  }
+
+  .cena {
+    background: transparent;
+  }
+
+  .sombra {
+    box-shadow:
+      0 0 0 6px rgba(255, 255, 255, 0.1),
+      0 24px 48px -20px rgba(2, 10, 25, 0.6);
+  }
+
+}

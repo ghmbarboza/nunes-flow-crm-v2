@@ -1,0 +1,232 @@
+/* A coluna de dados do negócio. Largo (o container `negocio` com 780 px ou mais): a
+   coluna da esquerda, um cartão pequeno embaixo do outro. Estreito: um cartão só,
+   acima das abas, com os blocos em duas colunas a partir de 520 px. */
+.dados {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--via-esp-3);
+  min-width: 0;
+  color: var(--via-tinta);
+  font-family: var(--via-fonte);
+}
+
+.dados .bloco {
+  gap: var(--via-esp-2);
+  min-width: 0;
+}
+
+/* O Recolhível segue o recheio compacto dos outros blocos. */
+.maisCampos > summary {
+  min-height: 48px;
+  padding-inline: var(--via-pad-card-compacto);
+}
+
+.maisCampos > summary > span:first-child {
+  font-size: var(--via-fs-apoio);
+}
+
+.maisCampos > div {
+  padding: 0 var(--via-pad-card-compacto) var(--via-pad-card-compacto);
+}
+
+.rotulo {
+  margin: 0;
+  color: var(--via-tinta-2);
+  font-size: var(--via-fs-meta);
+  font-weight: var(--via-peso-medio);
+  line-height: var(--via-lh-ui);
+  letter-spacing: var(--via-ls-rotulo);
+}
+
+.valor,
+.vazio {
+  margin: 0;
+  min-width: 0;
+  font-size: var(--via-fs-apoio);
+  line-height: var(--via-lh-ui);
+  letter-spacing: var(--via-ls-corpo);
+  overflow-wrap: anywhere;
+}
+
+.valor {
+  color: var(--via-tinta);
+  font-weight: var(--via-peso-medio);
+}
+
+.vazio {
+  color: var(--via-tinta-2);
+}
+
+.acao {
+  justify-self: start;
+}
+
+.contato {
+  display: grid;
+  gap: var(--via-esp-2);
+  min-width: 0;
+}
+
+.pessoa {
+  display: flex;
+  align-items: center;
+  gap: var(--via-esp-2);
+  min-width: 0;
+}
+
+.nomeECargo {
+  display: grid;
+  min-width: 0;
+}
+
+.link {
+  border-radius: var(--via-r-chip);
+  color: var(--via-tinta);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.nomeECargo > .link {
+  font-size: var(--via-fs-apoio);
+  font-weight: var(--via-peso-forte);
+  line-height: var(--via-lh-ui);
+}
+
+.link:hover {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.link:focus-visible {
+  outline: 2px solid transparent;
+  box-shadow: var(--via-anel);
+}
+
+.apoio {
+  color: var(--via-tinta-2);
+  font-size: var(--via-fs-meta);
+  line-height: var(--via-lh-ui);
+  overflow-wrap: anywhere;
+}
+
+.pontuacao {
+  margin: 0;
+  color: var(--via-tinta-2);
+  font-size: var(--via-fs-meta);
+  font-weight: var(--via-peso-medio);
+  line-height: var(--via-lh-ui);
+  font-variant-numeric: tabular-nums;
+}
+
+.meios {
+  display: grid;
+  gap: var(--via-esp-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.meio {
+  display: flex;
+  align-items: center;
+  gap: var(--via-esp-2);
+  min-width: 0;
+  color: var(--via-tinta);
+  font-size: var(--via-fs-apoio);
+  line-height: var(--via-lh-ui);
+  font-variant-numeric: tabular-nums;
+}
+
+.meio > :last-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.icone {
+  flex: none;
+  color: var(--via-tinta-3);
+}
+
+/* Diz ao leitor de tela o que é cada linha; o ícone é decorativo. */
+.soParaLeitor {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.campos {
+  display: grid;
+  gap: var(--via-esp-3);
+  margin: 0;
+}
+
+.campo {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.campo > dt {
+  color: var(--via-tinta-2);
+  font-size: var(--via-fs-meta);
+  line-height: var(--via-lh-ui);
+}
+
+.campo > dd {
+  margin: 0;
+  color: var(--via-tinta);
+  font-size: var(--via-fs-apoio);
+  line-height: var(--via-lh-ui);
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Estreito: a coluna vira um cartão só, e os blocos perdem a superfície própria
+   (cartão dentro de cartão não). */
+@container negocio (max-width: 779.98px) {
+  .dados {
+    gap: var(--via-esp-4) var(--via-esp-6);
+    padding: var(--via-pad-card-compacto);
+    border-radius: var(--via-r-card);
+    background: var(--via-branco);
+    box-shadow: var(--via-sombra-card);
+  }
+
+  .dados .bloco[data-tom],
+  .dados .bloco[data-superficie] {
+    padding: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  .dados .maisCampos {
+    grid-column: 1 / -1;
+    padding-top: var(--via-esp-2);
+    border-top: 1px solid var(--via-linha);
+  }
+
+  .dados .maisCampos > summary {
+    min-height: 44px;
+    padding-inline: 0;
+    border-radius: var(--via-r-mini);
+  }
+
+  .dados .maisCampos > div {
+    padding: 0 0 var(--via-esp-2);
+  }
+}
+
+@container negocio (min-width: 520px) and (max-width: 779.98px) {
+  .dados {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .campos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

@@ -1,0 +1,429 @@
+/* =============================================================================
+   JORNADA VIVER DE IA · tokens da identidade nova
+
+   Fonte única do visual da moldura nova (menu, topo, dock, canto, tour, painel do
+   assistente) e das telas de conta e onboarding. Branco, navy e um acento ciano só
+   em detalhe; arredondado e plano (o tom separa, a sombra só assenta).
+
+   Este arquivo só declara. Nada aqui pinta o shadcn/Tailwind de `index.css`: as
+   superfícies novas marcam a raiz com `data-identidade="via"` (ou usam `Pagina`),
+   e só dentro delas a fonte, a cor e o corpo mudam. Nunca no `<main>` das telas
+   internas.
+
+   `--via-ease` e `--via-ease-out` já existem em `index.css` e valem igual aqui.
+
+   A regra do ciano: `--via-ciano` (#0BC8D5) é preenchimento com conteúdo navy ou
+   ponto sobre navy; `--via-ciano-forte` (#0A9AA5, 3,4:1 no branco) é indicador,
+   ícone ativo, anel de foco e barra sobre branco. O ciano NUNCA é cor de texto, e
+   nunca há texto branco sobre ciano. Link e texto forte são navy (`--via-tinta`).
+   ============================================================================= */
+
+:root {
+  /* ---------- Cor: marca ---------- */
+
+  --via-tinta: #0a1f3b;
+  /* Hover do navy (botão principal, gatilho do canto). */
+  --via-navy-2: #163052;
+  /* Fundo dos momentos escuros. */
+  --via-palco: #0a1f3b;
+  /* Preenchimento com conteúdo navy; ponto sobre navy. Nunca texto. */
+  --via-ciano: #0bc8d5;
+  /* 3,4:1 no branco: indicador, ícone ativo, anel de foco, barra de progresso. */
+  --via-ciano-forte: #0a9aa5;
+  /* Fundo do estado ativo. */
+  --via-ciano-claro: #e2f7f9;
+  /* Hover sutil sobre branco. */
+  --via-ciano-nevoa: #f0fbfc;
+
+  /* ---------- Cor: texto ---------- */
+
+  /* Texto de apoio. */
+  --via-tinta-2: #5a6478;
+  /* Metadado; evitar sobre o ciano claro. */
+  --via-tinta-3: #667085;
+  --via-tinta-inversa: #ffffff;
+
+  /* ---------- Cor: superfície e linha ---------- */
+
+  --via-canvas: #f5f7fa;
+  --via-branco: #ffffff;
+  /* Separador e contorno decorativo. Não bastam para identificar campo. */
+  --via-linha: #e7eaf0;
+  --via-linha-forte: #d6dbe5;
+  /* 3:1 no branco. Contorno que identifica controle de formulário (WCAG 1.4.11). */
+  --via-borda-campo: #8a93a6;
+  /* O olho fechado do símbolo dormindo, sobre o quadrado `--via-linha-forte`. */
+  --via-simbolo-sono: #7c8699;
+
+  /* ---------- Cor: tintas de categoria ---------- */
+
+  /* Só fundo de selo, chip e ícone. Texto sobre elas é sempre a tinta navy. */
+  --via-menta: #dff5ea;
+  --via-areia: #fff2d9;
+  --via-lilas: #ecebfb;
+
+  /* ---------- Cor: estado ---------- */
+
+  /* Estado se comunica por texto e ícone; a cor reforça, nunca sozinha. */
+  --via-sucesso: #17845a;
+  --via-atencao: #8a5a00;
+  --via-erro: #b42318;
+  --via-erro-claro: #fef0ee;
+  /* Coral para ícone de erro sobre navy (toast escuro). */
+  --via-erro-no-escuro: #ff8a7a;
+
+  /* ---------- Cor: terceiros ---------- */
+
+  /* Verde oficial do glifo do WhatsApp: só no glifo. */
+  --via-whatsapp: #25d366;
+  /* Bloco escuro neutro para logo de terceiro que só funciona sobre escuro. */
+  --via-grafite: #16181d;
+
+  /* ---------- Palco: momentos escuros ---------- */
+
+  --via-palco-tinta: #ffffff;
+  --via-palco-tinta-2: #b8c2d9;
+  --via-palco-superficie: color-mix(in srgb, #ffffff 8%, transparent);
+  --via-palco-superficie-forte: color-mix(in srgb, #ffffff 16%, transparent);
+  --via-palco-linha: color-mix(in srgb, #ffffff 14%, transparent);
+
+  /* ---------- Sobreposição e carregamento ---------- */
+
+  /* Fundo atrás de diálogo e folha. A única translucidez da identidade. */
+  --via-veu: color-mix(in srgb, #0a1f3b 48%, transparent);
+  --via-esqueleto: #eceff4;
+  --via-esqueleto-brilho: #f7f9fc;
+
+  /* ---------- Tipografia (Geist) ---------- */
+
+  --via-fonte: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --via-fonte-mono: 'Geist Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Três níveis por bloco: título, apoio e metadado. Oito papéis para cobrir telas
+     diferentes, não para usar oito num mesmo card. */
+  --via-fs-pagina: clamp(1.75rem, 1.15rem + 1.6vw, 2.5rem); /* 28 a 40px · título da tela */
+  --via-fs-destaque: clamp(1.375rem, 1.1rem + 0.8vw, 1.75rem); /* 22 a 28px · protagonista */
+  --via-fs-secao: 1.375rem; /* 22px · título de seção */
+  --via-fs-cartao: 1.0625rem; /* 17px · título de card */
+  --via-fs-corpo: 0.9375rem; /* 15px · texto e controles */
+  --via-fs-apoio: 0.875rem; /* 14px · texto secundário e ação compacta */
+  --via-fs-meta: 0.78125rem; /* 12,5px · data, contagem, rótulo pequeno */
+  --via-fs-micro: 0.71875rem; /* 11,5px · só selo numérico e pílula de horário */
+  /* Campo em 16px: abaixo disso o iPhone aproxima a tela ao focar. */
+  --via-fs-campo: 1rem;
+  /* Prosa de vários parágrafos e balão de mensagem. */
+  --via-fs-leitura: 1rem;
+
+  --via-peso-regular: 400;
+  --via-peso-medio: 500;
+  --via-peso-forte: 600;
+  /* 700 só para numeral gigante. Ênfase no texto é tom. */
+  --via-peso-marca: 700;
+
+  --via-lh-titulo: 1.15;
+  --via-lh-cartao: 1.3;
+  --via-lh-ui: 1.4;
+  --via-lh-corpo: 1.6;
+
+  /* A Geist corre estreita: pede mais tracking negativo nos tamanhos grandes. */
+  --via-ls-pagina: -0.03em;
+  --via-ls-destaque: -0.025em;
+  --via-ls-secao: -0.02em;
+  --via-ls-cartao: -0.015em;
+  --via-ls-corpo: -0.01em;
+  --via-ls-rotulo: 0.005em;
+  --via-ls-sigla: 0.02em;
+  --via-ls-gigante: -0.05em;
+
+  /* ---------- Forma ---------- */
+
+  /* Raio por papel. Concêntrico: raio de dentro = raio de fora − folga. */
+  --via-r-painel: 28px;
+  --via-r-card: 20px;
+  --via-r-item: 12px;
+  --via-r-mini: 8px;
+  --via-r-chip: 6px;
+  --via-r-pilula: 999px;
+  /* O canto dos controles (botão, campo, chip, seletor). Na jornada é pílula; dentro da
+     plataforma vira 10 (Casca.module.css). Forma que precisa ser redonda usa a pílula. */
+  --via-r-controle: 999px;
+
+  /* ---------- Espaço (base 4) ---------- */
+
+  --via-esp-1: 4px;
+  --via-esp-2: 8px;
+  --via-esp-3: 12px;
+  --via-esp-4: 16px;
+  --via-esp-5: 20px;
+  --via-esp-6: 24px;
+  --via-esp-7: 28px;
+  --via-esp-8: 32px;
+  --via-esp-10: 40px;
+  --via-esp-12: 48px;
+  --via-esp-16: 64px;
+
+  --via-pad-card: 24px;
+  --via-pad-card-compacto: 20px;
+  --via-gap-pagina: 24px;
+  --via-gap-grade: 24px;
+  --via-gap-lista: 2px;
+
+  /* ---------- Controle ---------- */
+
+  /* Alvo de toque e altura de controle. */
+  --via-controle: 44px;
+  --via-controle-campo: 48px;
+  --via-controle-principal: 50px;
+  /* Ação dentro de linha e pílula de resumo. */
+  --via-controle-compacto: 36px;
+  --via-item-nav: 44px;
+
+  /* ---------- Layout ---------- */
+
+  --via-sidebar: 240px;
+  --via-topo: 76px;
+  --via-topo-celular: 64px;
+  --via-conteudo-max: 1344px;
+  --via-conteudo-amplo: 1920px;
+  --via-leitura-max: 760px;
+  --via-lista-max: 1080px;
+  --via-coluna-apoio: 360px;
+  --via-coluna-apoio-max: 440px;
+  --via-coluna-apoio-fluida: clamp(var(--via-coluna-apoio), 26%, var(--via-coluna-apoio-max));
+  /* Calha horizontal do conteúdo; 16 abaixo de 900. */
+  --via-pad-pagina: 32px;
+  --via-pad-pagina-celular: 16px;
+  /* Dock do celular: item 56 + recheio 2 × 8 + borda 2 = 74px. */
+  --via-dock-altura: 74px;
+  /* Padding inferior no celular: dock + botão do canto (52) + folgas (42). */
+  --via-reserva-dock: calc(var(--via-dock-altura) + 94px);
+  --via-reserva-dock-chat: calc(
+    max(var(--via-esp-3), env(safe-area-inset-bottom)) + var(--via-dock-altura) + var(--via-esp-3)
+  );
+
+  /* ---------- Elevação ---------- */
+
+  /* Quase plana: o tom separa, a sombra só assenta. Card sem borda sobre o canvas;
+     card dentro de card = tom canvas sem sombra. */
+  --via-sombra-card: 0 1px 2px rgba(10, 31, 59, 0.04), 0 10px 28px -22px rgba(10, 31, 59, 0.22);
+  --via-sombra-flutuante: 0 2px 6px rgba(10, 31, 59, 0.06), 0 18px 40px -16px rgba(10, 31, 59, 0.3);
+  /* Só o botão principal navy. */
+  --via-sombra-acao: 0 12px 26px -16px rgba(10, 31, 59, 0.8);
+
+  /* ---------- Foco ---------- */
+
+  --via-anel: 0 0 0 2px #ffffff, 0 0 0 4px var(--via-ciano-forte);
+  /* Em lista que rola: o anel vai por dentro, para a rolagem não cortar. */
+  --via-anel-dentro: inset 0 0 0 2px var(--via-ciano-forte);
+  /* Sobre o palco navy. */
+  --via-anel-escuro: 0 0 0 3px var(--via-palco), 0 0 0 6px #ffffff;
+
+  /* ---------- Movimento ---------- */
+
+  --via-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --via-ease-snap: cubic-bezier(0.2, 0.7, 0.2, 1);
+  /* Percurso longo (voo do símbolo, abrir a plataforma): sai devagar e chega devagar. */
+  --via-ease-travessia: cubic-bezier(0.65, 0, 0.35, 1);
+  /* Passa 1,8% do percurso e assenta. */
+  --via-ease-assentar: linear(0, 0.37 10%, 0.72 22%, 0.93 36%, 1.018 52%, 1.004 72%, 1);
+  /* Mola leve: passa 4% uma vez e assenta. */
+  --via-ease-mola-leve: linear(0, 0.27 8%, 0.62 18%, 0.9 30%, 1.04 42%, 1.015 56%, 0.996 72%, 1);
+
+  --via-t-estado: 140ms;
+  --via-t-toque: 200ms;
+  --via-t-revelar: 320ms;
+  --via-t-cena: 480ms;
+  /* Atalhos de transição: duração + curva. */
+  --via-tr-estado: var(--via-t-estado) var(--via-ease-snap);
+  --via-tr-toque: var(--via-t-toque) var(--via-ease-snap);
+  --via-tr-revelar: var(--via-t-revelar) var(--via-ease-out);
+  --via-tr-cena: var(--via-t-cena) var(--via-ease-out);
+
+  /* ---------- Pilha ---------- */
+
+  --via-z-sticky: 40;
+  --via-z-dock: 45;
+  /* O símbolo em trânsito (VooSimbolo), acima da casca e abaixo dos overlays. */
+  --via-z-voo: 80;
+  --via-z-overlay: 1000;
+  --via-z-modal: 1100;
+  --via-z-toast: 1200;
+  --via-z-tooltip: 1300;
+}
+
+/* =============================================================================
+   Receitas de movimento com nome fixo. Keyframe citado em `animation` dentro de um
+   CSS Module é renomeado pelo escopo: estes só valem pelos seletores globais
+   abaixo; em módulo, use [data-entrada]/[data-preencher] e mude só o atraso, ou
+   declare o keyframe no próprio módulo.
+   ============================================================================= */
+
+@keyframes via-entrada {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@keyframes via-preencher {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes via-aparecer {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Coreografia de entrada da tela: no máximo quatro blocos (ordem 0 a 3) a 60 ms.
+   Ordem acima de 3 entra junto com o quarto bloco. `backwards`, nunca `both`. */
+[data-identidade='via'] [data-entrada] {
+  animation: via-entrada var(--via-t-revelar) var(--via-ease-out) backwards;
+  animation-delay: calc(min(var(--via-ordem, 0), 3) * 60ms);
+}
+
+[data-identidade='via'] [data-preencher] {
+  transform-origin: left;
+  animation: via-preencher var(--via-t-revelar) var(--via-ease-out) backwards;
+}
+
+/* `Pagina entrada={false}` desliga a coreografia da tela inteira. */
+[data-identidade='via'][data-sem-entrada] [data-entrada] {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-identidade='via'] [data-entrada],
+  [data-identidade='via'] [data-preencher] {
+    animation: none;
+  }
+}
+
+/* =============================================================================
+   Escopo da identidade
+   ============================================================================= */
+
+/* As telas de tela cheia da identidade (conta e onboarding). Só nelas:
+   - o espaço da barra de rolagem fica reservado. Ali a barra aparece e some quando um
+     cartão abre ou fecha, e sem a reserva tudo o que é centralizado anda uns 15 px a
+     cada clique. Fora delas (casca, /f/, /integracoes, /conexao) não há reserva: a
+     casca reserva no próprio contêiner que rola;
+   - `html` e `body` ganham o canvas, para a faixa reservada à direita e o fundo atrás
+     das cenas não aparecerem brancos;
+   - com a reserva, o trava-rolagem do Radix (Select, Dialog) não soma a margem dele ao
+     `body`: a página já não anda quando a barra some. */
+html:has(:is([data-testid='setup-page'], [data-testid='auth-palco'])) {
+  scrollbar-gutter: stable;
+  background: var(--via-canvas);
+}
+
+html:has(:is([data-testid='setup-page'], [data-testid='auth-palco'])) body {
+  background: var(--via-canvas);
+}
+
+html:has(:is([data-testid='setup-page'], [data-testid='auth-palco'])) body[data-scroll-locked] {
+  margin-right: 0 !important;
+}
+
+/* A barra de etapas do onboarding (`#setup-barra`) fica presa no topo: enquanto ela
+   está na tela, toda rolagem até um elemento desconta a altura dela. A barra pode
+   declarar a própria altura em `--via-barra-etapas` no `:root`. */
+html:has(#setup-barra:not([data-recolhe])) {
+  scroll-padding-top: var(--via-barra-etapas, 4.5rem);
+}
+
+[data-identidade='via'] {
+  color: var(--via-tinta);
+  font-family: var(--via-fonte);
+  font-size: var(--via-fs-corpo);
+  line-height: var(--via-lh-corpo);
+  letter-spacing: var(--via-ls-corpo);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* A identidade nova é clara. O app não tem tema escuro ligado, mas o `index.css`
+   guarda um (`[data-theme='dark']`, `.dark`), e quem embute a página pode ligar
+   `data-theme="dark"` por fora (o visualizador da demonstração segue o tema do
+   sistema). Sem isto, os controles shadcn dentro das superfícies novas (os
+   formulários do canal no onboarding, o sino do topo) ficam pretos dentro de um
+   cartão branco. Aqui cada variável que o tema escuro troca volta ao valor claro
+   dentro do escopo (os valores são os do `:root` do `index.css`). */
+[data-identidade='via'] {
+  color-scheme: light;
+  --via-bg: var(--via-white);
+  --via-bg-2: var(--via-gray-50);
+  --via-bg-3: var(--via-gray-100);
+  --via-surface: var(--via-white);
+  --via-surface-elev: var(--via-white);
+  --via-bg-soft: rgba(10,31,59,0.025);
+  --via-gray-50: #F7F8FA;
+  --via-gray-100: #F0F2F5;
+  --via-text-primary: var(--via-navy);
+  --via-text-body: var(--via-gray-700);
+  --via-text-muted: #5C6677;
+  --via-text-faint: var(--via-gray-400);
+  --via-text-inverse: var(--via-white);
+  --via-text: var(--via-gray-700);
+  --via-text-soft: #5C6677;
+  --via-ink-2: #5E6B82;
+  --via-ink-3: #5F6981;
+  --via-border-hairline: var(--via-gray-200);
+  --via-border: var(--via-gray-300);
+  --via-border-soft: rgba(10,31,59,0.08);
+  --via-border-strong: var(--via-navy-40);
+  --via-navy-06: rgba(10,31,59,0.06);
+  --via-navy-08: rgba(10,31,59,0.08);
+  --via-navy-10: rgba(10,31,59,0.10);
+  --via-navy-12: rgba(10,31,59,0.12);
+  --via-navy-20: rgba(10,31,59,0.20);
+  --via-glass-card: linear-gradient(180deg, rgba(255,255,255,0.94), rgba(247,248,250,0.74));
+  --via-glass-card-2: linear-gradient(180deg, rgba(255,255,255,0.88), rgba(247,248,250,0.62));
+  --via-edge-hi: rgba(255,255,255,0.95);
+  --via-edge-lo: rgba(255,255,255,0.40);
+  --via-glass-sheen: linear-gradient(180deg, rgba(255,255,255,0.6), transparent);
+  --via-danger: #B83A3A;
+  --via-coral-dark: #8C2C2C;
+  --background: 0 0% 100%;
+  --foreground: 213 96% 9%;
+  --card: 0 0% 98%;
+  --card-foreground: 213 96% 9%;
+  --popover: 0 0% 98%;
+  --popover-foreground: 213 96% 9%;
+  --primary: 214 74% 14%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 0 0% 96%;
+  --secondary-foreground: 213 96% 9%;
+  --muted: 0 0% 89%;
+  --muted-foreground: 213 40% 30%;
+  --border: 0 0% 82%;
+  --input: 0 0% 82%;
+  --ring: 214 74% 14%;
+  --sidebar-background: 213 96% 6%;
+  --sidebar-foreground: 240 20% 95%;
+  --sidebar-primary: 213 60% 12%;
+  --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-accent: 213 96% 9%;
+  --sidebar-accent-foreground: 240 20% 95%;
+  --sidebar-border: 213 96% 9%;
+  --sidebar-ring: 213 60% 12%;
+  --accent-primary: 213 60% 12%;
+  --accent-primary-hover: 213 60% 18%;
+  /* O hover dos botões secundários e o destaque dos itens de lista e menu, também aqui:
+     ciano névoa com texto navy (o mesmo par do :root e do Botao contorno). */
+  --accent: 185 67% 96.5%;
+  --accent-foreground: 213 96% 9%;
+}
+
+/* Título herda a família e a cor do escopo; tamanho e peso vêm da classe da tela.
+   Especificidade de um elemento (0,0,1): vence o `h1 { font-family }` da base do
+   `index.css` (vem depois) e perde para qualquer classe, inclusive as utilidades do
+   Tailwind dos componentes shadcn dentro das telas novas.
+   Controles (button, input, select, textarea) não têm regra aqui: o preflight do
+   Tailwind já faz herdar fonte, tamanho e peso, e uma regra com classe apagaria
+   `text-base`/`font-medium` dos controles shadcn. */
+:where([data-identidade='via']) :is(h1, h2, h3, h4, h5, h6) {
+  color: inherit;
+  font-family: inherit;
+}

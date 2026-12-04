@@ -1,0 +1,83 @@
+.pilha {
+  display: grid;
+  gap: 0.6em;
+  width: var(--esq-largura, 100%);
+}
+
+.osso {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  width: var(--esq-largura, 100%);
+  background: var(--via-esqueleto);
+}
+
+/* A faixa que corre: ambiente, 1,6s, só transform. */
+.osso::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, var(--via-esqueleto-brilho) 50%, transparent);
+  transform: translateX(-100%);
+  animation: brilho 1.6s linear infinite;
+}
+
+/* O keyframe mora AQUI: o CSS Modules escopa o nome usado em `animation`, e com um
+   keyframe global o brilho nunca correria. */
+@keyframes brilho {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+
+.osso[data-forma='texto'] {
+  height: var(--esq-altura, 0.75em);
+  border-radius: var(--via-r-chip);
+}
+
+/* A última linha de um parágrafo nunca vai até o fim. */
+.pilha > .osso:last-child:not(:first-child) {
+  width: 62%;
+}
+
+.osso[data-forma='bloco'] {
+  height: var(--esq-altura, 96px);
+  border-radius: var(--via-r-item);
+}
+
+.osso[data-raio='card'] {
+  border-radius: var(--via-r-card);
+}
+
+.osso[data-raio='mini'] {
+  border-radius: var(--via-r-mini);
+}
+
+.osso[data-raio='pilula'] {
+  border-radius: var(--via-r-pilula);
+}
+
+.osso[data-forma='circulo'] {
+  width: var(--esq-largura, var(--via-controle));
+  height: var(--esq-altura, var(--esq-largura, var(--via-controle)));
+  border-radius: 50%;
+}
+
+.osso[data-forma='linha'] {
+  height: var(--esq-altura, 1px);
+  background: var(--via-linha);
+}
+
+.osso[data-forma='linha']::after {
+  content: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .osso::after {
+    animation: none;
+    content: none;
+  }
+}

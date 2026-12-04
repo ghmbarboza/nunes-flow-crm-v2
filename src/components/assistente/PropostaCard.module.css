@@ -1,0 +1,369 @@
+/* =============================================================================
+   O card da proposta do assistente, dentro da resposta. Lê só os tokens --via-*
+   (src/styles/jornada.css). Texto e link em navy; o ciano só como detalhe.
+   ============================================================================= */
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-self: stretch;
+  width: 100%;
+  margin-top: 4px;
+  padding: 16px;
+  border-radius: var(--via-r-item);
+  background: var(--via-branco);
+  box-shadow: inset 0 0 0 1px var(--via-linha), var(--via-sombra-card);
+  color: var(--via-tinta);
+  font-size: var(--via-fs-apoio);
+  line-height: 1.5;
+}
+
+.titulo {
+  margin: 0;
+  font-size: var(--via-fs-cartao);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: var(--via-ls-cartao);
+}
+
+.resumo {
+  margin: 0;
+  font-size: var(--via-fs-corpo);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.secao {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.secaoTitulo {
+  margin: 0;
+  font-size: var(--via-fs-apoio);
+  font-weight: 600;
+}
+
+.lista {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding-left: 20px;
+  list-style: disc;
+}
+
+.lista li::marker {
+  color: var(--via-ciano-forte);
+}
+
+.mudanca {
+  overflow-wrap: anywhere;
+}
+
+.mudanca strong {
+  display: block;
+  font-weight: 600;
+}
+
+.porQue {
+  display: block;
+}
+
+.evidencia {
+  display: block;
+  margin-top: 2px;
+  font-size: var(--via-fs-meta);
+  color: var(--via-tinta-2);
+}
+
+.fora {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 10px 12px;
+  border-radius: var(--via-r-mini);
+  background: var(--via-canvas);
+}
+
+.foraTitulo {
+  margin: 0;
+  font-weight: 500;
+}
+
+.link {
+  border-radius: 4px;
+  color: var(--via-tinta);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--via-ciano-forte);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+.link:hover {
+  text-decoration-color: var(--via-tinta);
+}
+
+.link:focus-visible {
+  outline: 2px solid transparent;
+  box-shadow: var(--via-anel);
+}
+
+/* ---------- ver prompt completo ---------- */
+
+.verPrompt {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 6px;
+  min-height: 36px;
+  padding: 6px 10px 6px 6px;
+  margin-left: -6px;
+  border: 0;
+  border-radius: var(--via-r-mini);
+  background: transparent;
+  color: var(--via-tinta);
+  font-size: var(--via-fs-apoio);
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color var(--via-tr-estado);
+}
+
+.verPrompt:hover {
+  background: var(--via-ciano-nevoa);
+}
+
+.verPrompt:active {
+  background: var(--via-ciano-claro);
+}
+
+.verPrompt:focus-visible {
+  outline: 2px solid transparent;
+  box-shadow: var(--via-anel);
+}
+
+.seta {
+  transition: transform var(--via-tr-estado);
+}
+
+.aberta {
+  transform: rotate(180deg);
+}
+
+.diff {
+  max-height: 320px;
+  padding: 8px 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border-radius: var(--via-r-mini);
+  background: var(--via-canvas);
+  font-family: var(--via-fonte-mono);
+  font-size: var(--via-fs-meta);
+  line-height: 1.55;
+}
+
+.diff:focus-visible {
+  outline: 2px solid transparent;
+  box-shadow: var(--via-anel-dentro);
+}
+
+/* Recuo pendurado: a linha longa quebra e continua alinhada depois do sinal
+   (2 caracteres da fonte mono: "+ ", "- " ou dois espaços). */
+.linha {
+  padding: 0 12px 0 calc(12px + 2ch);
+  text-indent: -2ch;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* O sinal (+ ou -) diz o que é; o fundo só reforça. O texto fica navy. */
+.novo {
+  background: var(--via-menta);
+}
+
+.removido {
+  background: var(--via-erro-claro);
+}
+
+/* ---------- o trecho que muda ---------- */
+
+/* O pulo no lugar das linhas iguais: discreto, entre dois fios. */
+.pulo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 12px;
+  color: var(--via-tinta-2);
+  font-family: var(--via-fonte);
+  font-size: var(--via-fs-meta);
+}
+
+.pulo::before,
+.pulo::after {
+  content: "";
+  flex: 1;
+  border-top: 1px dashed var(--via-linha-forte);
+}
+
+/* ---------- ações e editor ---------- */
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.editor {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.editorRotulo {
+  font-weight: 500;
+}
+
+.editorCampo {
+  width: 100%;
+  min-height: 200px;
+  max-height: 50vh;
+  padding: 10px 12px;
+  border: 1px solid var(--via-borda-campo);
+  border-radius: var(--via-r-mini);
+  background: var(--via-branco);
+  color: var(--via-tinta);
+  font-family: var(--via-fonte-mono);
+  font-size: var(--via-fs-meta);
+  line-height: 1.55;
+  resize: vertical;
+}
+
+.editorCampo:focus-visible {
+  border-color: var(--via-ciano-forte);
+  outline: 2px solid transparent;
+  box-shadow: var(--via-anel);
+}
+
+/* ---------- progresso ---------- */
+
+.progresso {
+  gap: 14px;
+}
+
+.etapas {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.etapa {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.marca {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+}
+
+.feita .marca,
+.desfecho .marca {
+  background: var(--via-ciano);
+  color: var(--via-tinta);
+}
+
+.alerta.marca {
+  background: var(--via-erro-claro);
+  color: var(--via-erro);
+}
+
+.atual {
+  font-weight: 500;
+}
+
+/* O ponto da etapa atual pulsa (só a opacidade). */
+.atual .marca {
+  box-shadow: inset 0 0 0 2px var(--via-ciano-forte);
+}
+
+.atual .marca::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--via-ciano-forte);
+  animation: pulsa 1.2s ease-in-out infinite;
+}
+
+.proxima {
+  color: var(--via-tinta-2);
+}
+
+.proxima .marca {
+  box-shadow: inset 0 0 0 2px var(--via-linha-forte);
+}
+
+.segundos {
+  margin-left: auto;
+  font-size: var(--via-fs-meta);
+  font-variant-numeric: tabular-nums;
+  color: var(--via-tinta-2);
+}
+
+.nota {
+  margin: 0;
+  font-size: var(--via-fs-meta);
+  color: var(--via-tinta-2);
+}
+
+/* ---------- desfechos ---------- */
+
+.desfechoTexto {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-weight: 500;
+}
+
+.apoio {
+  margin: 0;
+  color: var(--via-tinta-2);
+}
+
+.apoio .link {
+  color: var(--via-tinta);
+}
+
+.carregando .apoio {
+  color: var(--via-tinta-3);
+}
+
+@keyframes pulsa {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .atual .marca::after {
+    animation: none;
+  }
+
+  .seta,
+  .verPrompt {
+    transition: none;
+  }
+}

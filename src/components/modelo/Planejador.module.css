@@ -1,0 +1,701 @@
+/* =============================================================================
+   O planejador do CRM: objetivos e a prévia com o painel de ajustes. A identidade do onboarding
+   (TelaDados, Canal): cabeçalho com selo, cartões brancos sem borda e pílulas.
+   Só tokens --via-*; o ciano nunca é texto.
+   ============================================================================= */
+
+.raiz {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  width: 100%;
+  min-width: 0;
+  /* Na troca de vista, o começo do planejador volta à vista. No onboarding, a barra
+     de etapas já é descontada pelo `scroll-padding-top` do html (jornada.css): aqui
+     só a folga. */
+  scroll-margin-top: 16px;
+}
+
+/* Na plataforma nada desconta o topo preso da casca: desconta aqui. */
+.raiz[data-lugar='configuracoes'] {
+  scroll-margin-top: calc(var(--casca-topo, 0px) + 16px);
+}
+
+/* No computador o topo da casca fica fora do <main> que rola: não há o que descontar. */
+@media (min-width: 900px) {
+  .raiz[data-lugar='configuracoes'] {
+    scroll-margin-top: 16px;
+  }
+}
+
+/* Só para o leitor de tela (o anúncio do erro ao guardar). */
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- cabeçalho ---------- */
+
+.cab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+}
+
+.raiz[data-lugar='configuracoes'] .cab {
+  align-items: flex-start;
+  gap: 6px;
+  text-align: left;
+}
+
+.selo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 30px;
+  padding: 0 12px 0 8px;
+  border-radius: var(--via-r-pilula);
+  background: var(--via-branco);
+  box-shadow: inset 0 0 0 1px var(--via-linha-forte);
+  font-size: var(--via-fs-apoio);
+  font-weight: var(--via-peso-medio);
+  line-height: 1;
+  color: var(--via-tinta);
+}
+
+.selo svg {
+  display: block;
+  width: 16px;
+  height: 16px;
+}
+
+.titulo {
+  margin: 0;
+  color: var(--via-tinta);
+  font-size: var(--via-fs-pagina);
+  font-weight: var(--via-peso-forte);
+  line-height: var(--via-lh-titulo);
+  letter-spacing: var(--via-ls-pagina);
+  text-wrap: balance;
+  outline: none;
+}
+
+.raiz[data-lugar='configuracoes'] .titulo {
+  font-size: var(--via-fs-cartao);
+  line-height: var(--via-lh-cartao);
+  letter-spacing: var(--via-ls-cartao);
+}
+
+.sub {
+  max-width: 46ch;
+  margin: 0;
+  color: var(--via-tinta-2);
+  font-size: var(--via-fs-corpo);
+  text-wrap: balance;
+}
+
+/* ---------- corpos ---------- */
+
+.corpoEstreito,
+.corpoLargo {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+  min-width: 0;
+  margin: 0 auto;
+  animation: aparece var(--via-t-revelar) var(--via-ease-out) backwards;
+}
+
+.corpoEstreito {
+  max-width: 46rem;
+}
+
+.corpoLargo {
+  max-width: 72rem;
+  /* O lado a lado depende da largura que a tela dá ao planejador, não da janela: em
+     Configurações, com o menu e a lista de seções, ele fica bem mais estreito. */
+  container: planejador / inline-size;
+}
+
+.raiz[data-lugar='configuracoes'] .corpoEstreito,
+.raiz[data-lugar='configuracoes'] .corpoLargo {
+  margin: 0;
+}
+
+/* ---------- as opções de objetivo ---------- */
+
+.escolha {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+}
+
+.opcoes {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 640px) {
+  .opcoes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* o cartão inteiro é o controle: o checkbox nativo fica por baixo, só para o teclado e o leitor */
+.opcao {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 14px;
+  height: 100%;
+  min-height: 96px;
+  padding: 20px;
+  border-radius: var(--via-r-card);
+  background: var(--via-branco);
+  box-shadow:
+    inset 0 0 0 1px var(--via-linha),
+    var(--via-sombra-card);
+  color: var(--via-tinta);
+  cursor: pointer;
+  transition:
+    box-shadow var(--via-tr-estado),
+    background-color var(--via-tr-estado);
+}
+
+.opcao:hover {
+  box-shadow:
+    inset 0 0 0 1px var(--via-linha-forte),
+    var(--via-sombra-flutuante);
+}
+
+.opcao[data-marcado] {
+  background: var(--via-ciano-nevoa);
+  box-shadow:
+    inset 0 0 0 2px var(--via-tinta),
+    var(--via-sombra-card);
+}
+
+.opcao:has(:focus-visible) {
+  box-shadow:
+    inset 0 0 0 1px var(--via-linha-forte),
+    var(--via-anel);
+}
+
+.opcao:has(:disabled) {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.marcaNativa {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+/* a caixa desenhada: vazia com contorno; marcada, navy com o check branco (não só cor) */
+.marca {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  margin-top: 1px;
+  border-radius: var(--via-r-chip);
+  background: var(--via-branco);
+  box-shadow: inset 0 0 0 2px var(--via-borda-campo);
+  color: var(--via-branco);
+}
+
+.opcao[data-marcado] .marca {
+  background: var(--via-tinta);
+  box-shadow: none;
+}
+
+.opcaoTextos {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.opcaoTitulo {
+  font-size: var(--via-fs-cartao);
+  font-weight: var(--via-peso-forte);
+  line-height: var(--via-lh-cartao);
+  letter-spacing: var(--via-ls-cartao);
+}
+
+.opcaoFrase {
+  color: var(--via-tinta-2);
+  font-size: var(--via-fs-apoio);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+/* ---------- o principal ---------- */
+
+.principal {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+  padding: 20px;
+  border: 0;
+  border-radius: var(--via-r-card);
+  background: var(--via-branco);
+  box-shadow: var(--via-sombra-card);
+  animation: aparece var(--via-t-revelar) var(--via-ease-out) backwards;
+}
+
+/* a legenda dentro do cartão, como título dele (sem o float, ela atravessa a borda de cima) */
+.principalTitulo {
+  float: left;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  font-size: var(--via-fs-corpo);
+  font-weight: var(--via-peso-forte);
+  color: var(--via-tinta);
+}
+
+.principalApoio {
+  margin: 0;
+  color: var(--via-tinta-2);
+  font-size: var(--via-fs-apoio);
+}
+
+.principalOpcoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.radio {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: var(--via-controle);
+  max-width: 100%;
+  padding: 0 16px 0 12px;
+  border-radius: var(--via-r-pilula);
+  background: var(--via-branco);
+  box-shadow: inset 0 0 0 1px var(--via-linha-forte);
+  color: var(--via-tinta);
+  font-size: var(--via-fs-apoio);
+  font-weight: var(--via-peso-medio);
+  cursor: pointer;
+  transition: background-color var(--via-tr-estado);
+}
+
+.radio:hover {
+  background: var(--via-ciano-nevoa);
+}
+
+.radio[data-marcado] {
+  box-shadow: inset 0 0 0 2px var(--via-tinta);
+}
+
+.radio:has(:focus-visible) {
+  box-shadow: var(--via-anel);
+}
+
+/* a bolinha: vazia com contorno; escolhida, com o miolo navy (não só cor) */
+.bolinha {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 2px var(--via-borda-campo);
+}
+
+.radio[data-marcado] .bolinha {
+  box-shadow:
+    inset 0 0 0 2px var(--via-tinta),
+    inset 0 0 0 5px var(--via-branco);
+  background: var(--via-tinta);
+}
+
+.texto {
+  min-width: 0;
+}
+
+/* ---------- ações, erros ---------- */
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.raiz[data-lugar='configuracoes'] .acoes {
+  justify-content: flex-start;
+}
+
+.erro {
+  margin: 0;
+  color: var(--via-erro);
+  font-size: var(--via-fs-apoio);
+  font-weight: var(--via-peso-medio);
+  text-align: center;
+}
+
+.raiz[data-lugar='configuracoes'] .erro,
+.painel .erro {
+  text-align: left;
+}
+
+.erroGuardar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 16px;
+  padding: 12px 16px;
+  border-radius: var(--via-r-item);
+  background: var(--via-erro-claro);
+  color: var(--via-erro);
+  font-size: var(--via-fs-apoio);
+  text-align: center;
+}
+
+.erroGuardarTexto {
+  margin: 0;
+  font-weight: var(--via-peso-medio);
+}
+
+/* ---------- a prévia, o funil e o painel ao lado ---------- */
+
+.colunaPrevia {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+/* o funil fica na largura da janela da prévia, centrado como ela (880 px; o telefone, 360 px) */
+.funil {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+  min-width: 0;
+  max-width: 880px;
+  margin-inline: auto;
+}
+
+@media (max-width: 899px) {
+  .funil {
+    max-width: 360px;
+  }
+}
+
+.funilLinha {
+  margin: 0;
+  color: var(--via-tinta);
+  font-size: var(--via-fs-corpo);
+  font-weight: var(--via-peso-medio);
+  overflow-wrap: anywhere;
+}
+
+.funilAviso {
+  margin: 0;
+  color: var(--via-tinta-2);
+  font-size: var(--via-fs-apoio);
+  text-wrap: pretty;
+}
+
+/* nos ajustes: no celular o painel vem embaixo; no computador, ao lado da prévia */
+.ladoALado {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+/* Lado a lado só com espaço para a prévia ficar legível ao lado do painel (58rem dá
+   uns 34rem de prévia). Com menos, a prévia vem em cima e o painel embaixo. */
+@container planejador (min-width: 58rem) {
+  .ladoALado {
+    grid-template-columns: minmax(0, 1fr) minmax(20rem, 24rem);
+  }
+
+  /* o painel é mais alto que a tela: a prévia acompanha a rolagem, logo abaixo da
+     barra de etapas (na plataforma a variável não existe, e fica só a folga) */
+  .ladoALado > .colunaPrevia {
+    position: sticky;
+    top: calc(var(--via-barra-etapas, 0px) + 16px);
+  }
+}
+
+.colunaPainel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.painel {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--via-r-card);
+  background: var(--via-branco);
+  box-shadow: var(--via-sombra-card);
+}
+
+.bloco {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 20px;
+  min-width: 0;
+}
+
+.bloco + .bloco {
+  border-top: 1px solid var(--via-linha);
+}
+
+.blocoTitulo {
+  margin: 0;
+  color: var(--via-tinta);
+  font-size: var(--via-fs-corpo);
+  font-weight: var(--via-peso-forte);
+}
+
+.blocoApoio {
+  margin: 0;
+  color: var(--via-tinta-2);
+  font-size: var(--via-fs-apoio);
+  text-wrap: pretty;
+}
+
+.dica {
+  margin: 0;
+  color: var(--via-tinta-2);
+  font-size: var(--via-fs-meta);
+}
+
+.interruptores {
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.interruptor {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: var(--via-controle);
+  border-top: 1px solid var(--via-linha);
+}
+
+.interruptor:first-child {
+  border-top: 0;
+}
+
+.interruptorTexto {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.interruptorRotulo {
+  min-width: 0;
+  color: var(--via-tinta);
+  font-size: var(--via-fs-corpo);
+  cursor: pointer;
+}
+
+/* o interruptor: checkbox nativo com role="switch", desenhado; ligado, a bolinha vai à direita */
+.chave {
+  position: relative;
+  flex: none;
+  width: 44px;
+  height: 26px;
+  margin: 0;
+  border-radius: var(--via-r-pilula);
+  background: var(--via-linha-forte);
+  appearance: none;
+  cursor: pointer;
+  outline: 2px solid transparent;
+  transition: background-color var(--via-tr-estado);
+}
+
+.chave::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--via-branco);
+  box-shadow: 0 1px 2px rgba(10, 31, 59, 0.2);
+  transition: transform var(--via-tr-toque);
+}
+
+.chave:checked {
+  background: var(--via-tinta);
+}
+
+.chave:checked::after {
+  transform: translateX(18px);
+}
+
+.chave:focus-visible {
+  box-shadow: var(--via-anel);
+}
+
+.chave:disabled,
+.chave[aria-disabled='true'] {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.etapas {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.etapa {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+}
+
+.etapaNumero {
+  color: var(--via-tinta-3);
+  font-size: var(--via-fs-meta);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.etapaCampo {
+  min-width: 0;
+}
+
+.tirar {
+  display: grid;
+  place-items: center;
+  width: var(--via-controle);
+  height: var(--via-controle);
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--via-tinta-2);
+  cursor: pointer;
+  outline: 2px solid transparent;
+  transition: background-color var(--via-tr-estado);
+}
+
+.tirar:hover:not(:disabled) {
+  background: var(--via-canvas);
+  color: var(--via-tinta);
+}
+
+.tirar:focus-visible {
+  box-shadow: var(--via-anel);
+}
+
+.tirar:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+/* ---------- celular ---------- */
+
+@media (max-width: 599px) {
+  .raiz {
+    gap: 24px;
+  }
+
+  .opcao {
+    min-height: 0;
+    padding: 16px;
+  }
+
+  .principal,
+  .bloco {
+    padding: 16px;
+  }
+
+  .acoes > * {
+    flex: 1 1 100%;
+  }
+}
+
+/* ---------- as ações presas ao pé, na vista da prévia (a partir de 720 px) ---------- */
+
+/* Aprovar e Não é isso ficam à mão enquanto a pessoa olha a prévia e mexe no painel.
+   Presas com sticky, continuam no fluxo: no fim da rolagem ficam no lugar delas, sem
+   cobrir o que vem antes. Abaixo de 720 px ficam como sempre, empilhadas no fim. */
+@media (min-width: 720px) {
+  .raiz[data-vista='previa'] .corpoLargo > .acoes {
+    position: sticky;
+    bottom: 0;
+    z-index: 1;
+    padding-block: 12px;
+    border-top: 1px solid var(--via-linha);
+    background: var(--via-canvas);
+  }
+
+  /* o foco pelo Tab não para embaixo da barra: quem rola (o html no onboarding, o
+     <main> da casca em Configurações) desconta a altura dela embaixo */
+  :global(html):has(.raiz[data-vista='previa']),
+  :global(#conteudo):has(.raiz[data-vista='previa']) {
+    scroll-padding-bottom: 6rem;
+  }
+}
+
+/* Configurações abaixo de 900 px: o dock da casca fica preso embaixo (12 px da borda),
+   e a barra fica logo acima dele. */
+@media (min-width: 720px) and (max-width: 899px) {
+  .raiz[data-lugar='configuracoes'][data-vista='previa'] .corpoLargo > .acoes {
+    bottom: calc(var(--via-dock-altura) + 20px);
+  }
+
+  :global(html):has(.raiz[data-lugar='configuracoes'][data-vista='previa']) {
+    scroll-padding-bottom: calc(var(--via-dock-altura) + 20px + 6rem);
+  }
+}
+
+@keyframes aparece {
+  from {
+    opacity: 0;
+  }
+}
+
+/* movimento reduzido: estado final no primeiro quadro */
+@media (prefers-reduced-motion: reduce) {
+  .raiz,
+  .raiz * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

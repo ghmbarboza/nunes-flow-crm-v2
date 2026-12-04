@@ -1,0 +1,192 @@
+{
+  "id": "omie",
+  "nome": "Omie",
+  "nome_completo": "Omie",
+  "inicial": "O",
+  "apelidos": ["omie", "omie erp", "erp omie", "omie com br", "omie.com.br"],
+  "tipo": "erp",
+  "manual": {
+    "urls": [
+      "https://ajuda.omie.com.br/pt-BR/articles/499061-obtendo-a-chave-de-acesso-para-integracoes-de-api",
+      "https://ajuda.omie.com.br/pt-BR/articles/5412721-caracteristicas-e-recomendacoes-das-apis-do-omie",
+      "https://ajuda.omie.com.br/pt-BR/articles/5412740-configurando-o-power-bi",
+      "https://ajuda.omie.com.br/pt-BR/articles/7854327-exemplos-de-query-no-power-bi-com-paginacao",
+      "https://ajuda.omie.com.br/pt-BR/articles/6596048-cadastrando-um-cliente-ou-fornecedor-via-api",
+      "https://ajuda.omie.com.br/pt-BR/articles/6596152-incluindo-um-pedido-de-venda-via-api",
+      "https://developer.omie.com.br/service-list/"
+    ],
+    "resumo": "Interno (IA e equipe, nunca na tela). API JSON do Omie. Toda chamada é POST em https://app.omie.com.br/api/v1/<grupo>/<recurso>/, com o corpo {\"call\": <método>, \"app_key\", \"app_secret\", \"param\": [ {...} ]}. Chamada GET é recusada (400, \"Consumo indevido [GET]\"). Textos voltam com entidades HTML (&amp;, &apos;...): a receita passa $semHtml. Clientes: /geral/clientes/ com ListarClientes (pagina, registros_por_pagina, apenas_importado_api) e lista em clientes_cadastro; produtos: /geral/produtos/ com ListarProdutos e lista em produto_servico_cadastro; as duas trazem pagina, total_de_paginas, registros e total_de_registros. Data de inclusão em info.dInc (dd/mm/aaaa) e info.hInc. Cliente novo: IncluirCliente, que devolve codigo_cliente_omie. Pedido de venda: /produtos/pedido/ com IncluirPedido (cabecalho, det, informacoes_adicionais com categoria e conta corrente da empresa)."
+  },
+  "chave": {
+    "modo": "chave",
+    "nome_no_sistema": "Chave de Integração (API)",
+    "passos": [
+      "Entre no Omie com o usuário administrador. Só o administrador vê a chave.",
+      "Na tela \"Meus Aplicativos\", ache o cartão da sua empresa e toque na engrenagem.",
+      "Toque em \"Resumo do App\".",
+      "Desça até o fim da página, até \"Chave de Integração (API)\".",
+      "Copie a \"App Key\" e cole no primeiro campo aqui.",
+      "Toque em \"exibir\" para ver o \"App Secret\".",
+      "Copie o \"App Secret\" e cole no segundo campo aqui."
+    ],
+    "campos": [
+      { "nome": "app_key", "rotulo": "App Key", "onde_achar": "Em \"Resumo do App\", no fim da página, em \"Chave de Integração (API)\"." },
+      { "nome": "app_secret", "rotulo": "App Secret", "onde_achar": "Logo abaixo da \"App Key\". Toque em \"exibir\" para ver." }
+    ],
+    "plano": "Desde 14/09/2026, o Omie cobra R$ 49,90 por mês, por aplicativo, para liberar a conexão com outros programas (a \"API\")."
+  },
+  "suporte": {
+    "como": "Chat do suporte do Omie, no site do Omie, na página \"Suporte\".",
+    "link": "https://www.omie.com.br/suporte/"
+  },
+  "nao_libera": [
+    {
+      "titulo": "Lançar a venda",
+      "motivo": "Para lançar uma venda, o Omie pede o código do produto no Omie, a categoria e a conta corrente da empresa, e o negócio do Flow CRM não tem esses dados.",
+      "o_que_fazer": "Por enquanto, lance as vendas no Omie como você já faz."
+    },
+    {
+      "titulo": "Estoque",
+      "motivo": "O manual do Omie que eu li não deixa claro onde fica a quantidade em estoque de cada produto. A IA vê o nome e o preço de cada produto.",
+      "o_que_fazer": "Se você precisar do estoque, eu escrevo a mensagem para o suporte do Omie."
+    },
+    {
+      "titulo": "Cadastrar no Omie os clientes novos",
+      "motivo": "Ainda estamos conferindo como o Omie acha um cliente que já existe, para não duplicar.",
+      "o_que_fazer": "Por enquanto, cadastre no Omie os clientes novos como você já faz."
+    }
+  ],
+  "receita": {
+    "versao": 1,
+    "nome": "Omie · clientes e produtos",
+    "base_url": "https://app.omie.com.br/api/v1",
+    "auth": { "tipo": "corpo", "segredo": "conexao_00000000", "campos": { "app_key": "app_key", "app_secret": "app_secret" } },
+    "limites": { "timeout_ms": 20000 },
+    "eventos": {},
+    "leituras": {
+      "clientes": {
+        "passo": {
+          "id": "listar_clientes",
+          "metodo": "POST",
+          "url": "/geral/clientes/",
+          "corpo": {
+            "call": "ListarClientes",
+            "param": [ { "pagina": "= pagina", "registros_por_pagina": 50, "apenas_importado_api": "N" } ]
+          }
+        },
+        "falha": "= ( $f := $type(resposta) = 'object' ? resposta.faultstring; $f := $type($f) = 'string' ? $trim($f) : ''; $f = '' ? null : ($contains($f, /consumo (redundante|indevido)/i) ? 'pediu_espera' : ($contains($f, /n[aã]o existem registros/i) ? 'vazia' : ($contains($f, /chave de acesso|app_key|app_secret/i) ? 'chave_recusada' : 'outro'))) )",
+        "itens": "= $append([], resposta.clientes_cadastro)",
+        "mapear": {
+          "external_id": "= $type(item.codigo_cliente_omie) in ['string', 'number'] ? $string(item.codigo_cliente_omie)",
+          "nome": "= $semHtml($padrao(item.nome_fantasia, item.razao_social))",
+          "email": "= $semHtml(item.email)",
+          "telefone": "= ( $d := $replace($string($padrao(item.telefone1_ddd, '')), /^0+/, ''); $n := item.telefone1_numero; $t := $type($n) in ['string', 'number'] ? $telefone($d & $string($n)); $type($t) = 'string' ? ($length($t) >= 12 ? $t) )",
+          "documento": "= $documento(item.cnpj_cpf)",
+          "cidade": "= ( $c := $semHtml(item.cidade); $type($c) = 'string' ? $replace($c, /\\s*\\([A-Za-z]{2}\\)\\s*$/, '') )",
+          "criado_em": "= ( $d := item.info.dInc; $h := item.info.hInc; $type($d) = 'string' ? $padrao($type($h) = 'string' ? $dataISO($d & ' ' & $h), $dataISO($d)) )"
+        },
+        "total": "= resposta.total_de_registros",
+        "paginacao": {
+          "tipo": "pagina",
+          "inicio": 1,
+          "tamanho": 50,
+          "ultima": "= ( $n := $numero(resposta.total_de_paginas); $type($n) = 'number' ? pagina >= $n : true )"
+        }
+      },
+      "produtos": {
+        "passo": {
+          "id": "listar_produtos",
+          "metodo": "POST",
+          "url": "/geral/produtos/",
+          "corpo": {
+            "call": "ListarProdutos",
+            "param": [ { "pagina": "= pagina", "registros_por_pagina": 50, "apenas_importado_api": "N" } ]
+          }
+        },
+        "falha": "= ( $f := $type(resposta) = 'object' ? resposta.faultstring; $f := $type($f) = 'string' ? $trim($f) : ''; $f = '' ? null : ($contains($f, /consumo (redundante|indevido)/i) ? 'pediu_espera' : ($contains($f, /n[aã]o existem registros/i) ? 'vazia' : ($contains($f, /chave de acesso|app_key|app_secret/i) ? 'chave_recusada' : 'outro'))) )",
+        "itens": "= $append([], resposta.produto_servico_cadastro)",
+        "mapear": {
+          "external_id": "= $type(item.codigo_produto) in ['string', 'number'] ? $string(item.codigo_produto)",
+          "nome": "= $semHtml(item.descricao)",
+          "preco": "= $numero(item.valor_unitario)",
+          "ativo": "= item.inativo = 'S' ? false : (item.inativo = 'N' ? true : null)"
+        },
+        "total": "= resposta.total_de_registros",
+        "paginacao": {
+          "tipo": "pagina",
+          "inicio": 1,
+          "tamanho": 50,
+          "ultima": "= ( $n := $numero(resposta.total_de_paginas); $type($n) = 'number' ? pagina >= $n : true )"
+        }
+      }
+    }
+  },
+  "rascunho_receita": {
+    "aviso": "NÃO CONFERIDO com conta real e fora da receita ativa: o IncluirCliente cadastra sem buscar antes, e ainda não conferimos na documentação como o Omie acha um cliente que já existe (por e-mail, telefone ou documento). Um cliente antigo que chama no WhatsApp viraria um cadastro duplicado. Não usar até conferir a busca com conta real.",
+    "receita": {
+      "versao": 1,
+      "nome": "Omie · cliente novo (rascunho)",
+      "base_url": "https://app.omie.com.br/api/v1",
+      "auth": { "tipo": "corpo", "segredo": "conexao_00000000", "campos": { "app_key": "app_key", "app_secret": "app_secret" } },
+      "limites": { "timeout_ms": 20000 },
+      "eventos": {
+        "contact.created": [
+          {
+            "id": "incluir_cliente",
+            "metodo": "POST",
+            "url": "/geral/clientes/",
+            "quando": "= $not($exists(evento.data.contact.custom_fields.external_id)) and $not(evento.data.contact.source = 'sincronizacao')",
+            "corpo": {
+              "call": "IncluirCliente",
+              "param": [
+                {
+                  "codigo_cliente_integracao": "= 'flowcrm-' & evento.data.contact.id",
+                  "razao_social": "= ( $n := evento.data.contact.name; $n := $type($n) = 'string' ? $trim($n) : ''; $substring($n = '' ? 'Contato do WhatsApp' : $n, 0, 60) )",
+                  "nome_fantasia": "= ( $n := evento.data.contact.name; $n := $type($n) = 'string' ? $trim($n) : ''; $substring($n = '' ? 'Contato do WhatsApp' : $n, 0, 60) )",
+                  "email": "= ( $e := evento.data.contact.email; $type($e) = 'string' ? ($trim($e) != '' ? $trim($e)) )",
+                  "telefone1_ddd": "= ( $t := $telefone(evento.data.contact.whatsapp); $type($t) = 'string' ? ($length($t) >= 12 and $substring($t, 0, 2) = '55' ? '0' & $substring($t, 2, 2)) )",
+                  "telefone1_numero": "= ( $t := $telefone(evento.data.contact.whatsapp); $type($t) = 'string' ? ($length($t) >= 12 and $substring($t, 0, 2) = '55' ? $substring($t, 4)) )"
+                }
+              ]
+            },
+            "captura": { "cliente_id": "= resposta.codigo_cliente_omie" }
+          }
+        ]
+      },
+      "teste": {
+        "evento": "contact.created",
+        "data": {
+          "contact": { "id": "c1", "name": "Cliente de Teste Flow CRM", "email": "teste@flowcrm.exemplo", "whatsapp": "5511999998888", "company": { "name": "Empresa de Teste" } }
+        }
+      }
+    }
+  },
+  "fontes": [
+    { "url": "https://ajuda.omie.com.br/pt-BR/articles/499061-obtendo-a-chave-de-acesso-para-integracoes-de-api", "o_que": "Como achar App Key e App Secret: \"Meus Aplicativos\" > engrenagem > \"Resumo do App\" > \"Chave de Integração (API)\" > \"exibir\"; ou \"Developer\" > \"Aplicativos\". Só administradores. Suporte em omie.com.br/suporte." },
+    { "url": "https://ajuda.omie.com.br/pt-BR/articles/5412721-caracteristicas-e-recomendacoes-das-apis-do-omie", "o_que": "JSON: Content-Type application/json; app_key, app_secret, call e param (lista) no corpo, no mesmo nível de call e param; toda chamada é POST; GET devolve 400 \"Consumo indevido [GET]\"; textos voltam com entidades HTML (\"ALFA &amp; BETA SERVIÇOS LTDA\"; também &apos; &quot; &lt; &gt; &#124); suporte pelo chat do site." },
+    { "url": "https://ajuda.omie.com.br/pt-BR/articles/5412740-configurando-o-power-bi", "o_que": "Corpo de ListarClientes em https://app.omie.com.br/api/v1/geral/clientes/ com param [{pagina, registros_por_pagina, apenas_importado_api: \"N\"}]; lista em clientes_cadastro." },
+    { "url": "https://ajuda.omie.com.br/pt-BR/articles/7854327-exemplos-de-query-no-power-bi-com-paginacao", "o_que": "ListarClientes (/geral/clientes/, clientes_cadastro) e ListarProdutos (/geral/produtos/, produto_servico_cadastro) com \"pagina\", \"total_de_paginas\", \"registros\", \"total_de_registros\"; campos codigo_cliente_omie, razao_social, nome_fantasia, email, cidade, inativo, cnpj_cpf, info.dInc, info.hInc; codigo_produto, descricao, valor_unitario, inativo, quantidade_estoque, info.dInc." },
+    { "url": "https://ajuda.omie.com.br/pt-BR/articles/6596048-cadastrando-um-cliente-ou-fornecedor-via-api", "o_que": "IncluirCliente em https://app.omie.com.br/api/v1/geral/clientes/ com codigo_cliente_integracao, email, razao_social, nome_fantasia, cnpj_cpf, telefone1_ddd (exemplo \"011\"), telefone1_numero, cidade, estado; a resposta traz codigo_cliente_omie." },
+    { "url": "https://ajuda.omie.com.br/pt-BR/articles/6596152-incluindo-um-pedido-de-venda-via-api", "o_que": "IncluirPedido em https://app.omie.com.br/api/v1/produtos/pedido/: cabecalho (codigo_cliente, codigo_pedido_integracao, data_previsao dd/mm/aaaa, etapa, codigo_parcela, quantidade_itens), det[] com produto (codigo_produto, quantidade, valor_unitario, cfop, unidade), informacoes_adicionais (codigo_categoria, codigo_conta_corrente)." }
+  ],
+  "pendencias": [
+    "Lançar a venda (deal.won) ficou fora: o IncluirPedido pede o código do produto no Omie (det[].produto.codigo_produto), a categoria (codigo_categoria) e a conta corrente (codigo_conta_corrente) da empresa, e o evento do CRM não traz nenhum dos três. Precisa decidir de onde vêm (perguntar ao dono na conversa ou buscar no Omie) antes de escrever esse passo.",
+    "Estoque: a ajuda (artigo 7854327) lista quantidade_estoque entre os campos de produto_servico_cadastro, mas não diz se é o saldo atual, e o artigo não pôde ser relido nesta rodada (a leitura foi bloqueada). Sem confirmar, o Omie fica sem estoque e o cartão diz só o preço. Se a ajuda confirmar, mapear estoque = $numero(item.quantidade_estoque).",
+    "Credenciais no corpo: o Omie só aceita app_key e app_secret dentro do JSON (auth tipo \"corpo\"; o executor põe os dois no corpo e tira do trace).",
+    "Motivo dos erros (E-8, conhecido e NÃO conferido com conta real nem na ajuda): o Omie responde erro com HTTP 500 e o corpo {faultstring, faultcode}. O falha das leituras lê a faultstring: \"Não existem registros para a página [N]!\" vira \"vazia\" (fim da leitura sem erro: conta sem produtos, ou página que sumiu entre rodadas); chave de acesso, app_key ou app_secret vira chave recusada; \"consumo redundante\" ou \"consumo indevido\" vira pedir espera; outra faultstring vira \"outro\". Os textos exatos não foram conferidos: conferir com conta real (chave errada, conta sem produtos e duas chamadas iguais seguidas).",
+    "Conta vazia: pela faultstring \"Não existem registros\" (conhecido, não conferido), a conferência de uma conta sem clientes ou sem produtos mostra zero em vez de erro. Depende do executor tratar \"vazia\" como fim da leitura.",
+    "Cadastrar no Omie os clientes novos (E-9) ficou fora da receita ativa, no rascunho_receita: o IncluirCliente cadastra sem buscar antes, e a ajuda lida não diz como achar um cliente que já existe (o ListarClientes com filtro por e-mail, telefone ou documento não foi conferido). Um cliente antigo do Omie sem telefone lá, que chama no WhatsApp, viraria um cliente duplicado. Liberar só depois de escrever e conferir a busca com conta real.",
+    "Parâmetros do ListarProdutos: a ajuda só mostra pagina, registros_por_pagina e apenas_importado_api para o ListarClientes. A receita usa os mesmos no ListarProdutos.",
+    "Máximo de registros_por_pagina não está na ajuda. A receita usa 50.",
+    "Telefone na listagem: telefone1_ddd e telefone1_numero vêm do exemplo do IncluirCliente; a ajuda não diz que a listagem traz os mesmos campos.",
+    "inativo: o valor \"S\" para inativo não está escrito na ajuda.",
+    "Data de inclusão: info.dInc vem como dd/mm/aaaa (e info.hInc com a hora); a receita converte com $dataISO para ISO com -03:00 (horário de Brasília), o que é uma suposição.",
+    "Cidade: vem como \"SAO PAULO (SP)\"; a receita tira o \" (UF)\" do fim.",
+    "Clientes e fornecedores: o ListarClientes traz os dois (separados por tags, não lidas). Um fornecedor pode entrar como cliente no CRM.",
+    "Cliente novo: razao_social e nome_fantasia levam o nome da pessoa (nunca a empresa, para três contatos da mesma empresa não virarem três clientes com o mesmo nome), cortado em 60 caracteres por segurança (o tamanho máximo não está na ajuda). O DDD vai com o zero na frente, como no exemplo oficial (\"011\"). Contato sem nome entra como \"Contato do WhatsApp\".",
+    "Cliente repetido: a ajuda não diz o que o IncluirCliente faz com codigo_cliente_integracao repetido nem o tamanho máximo desse campo ('flowcrm-' + id do contato = 44 caracteres). Uma nova tentativa da mesma entrega pode falhar com \"já cadastrado\".",
+    "Limites de consumo: há um artigo \"Limites de Consumo da API do Omie\" (não lido). A receita não define por_segundo.",
+    "A documentação técnica de cada método (app.omie.com.br/api/v1/geral/clientes/) não pôde ser lida: o site bloqueia leitura automática (robots). Tudo aqui vem dos artigos da ajuda do Omie."
+  ],
+  "conferido_com_conta_real": false
+}

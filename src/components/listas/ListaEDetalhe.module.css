@@ -1,0 +1,116 @@
+/* A lista com o detalhe ao lado. Uma árvore só nos dois tamanhos (o CSS troca o arranjo):
+   girar o celular não desmonta nada. */
+
+/* A altura vem de --altura-da-area quando a tela tem mais coisa acima. O padrão serve ao
+   cabeçalho de uma linha: a casca guarda 16 em cima e 84 embaixo (o botão da assistente
+   fica ali sem cobrir o Enviar), o cabeçalho tem 40 e o respiro da página, 24. Sobram 4
+   de folga, para a página não rolar junto com as colunas. */
+.area {
+  display: grid;
+  grid-template-columns: minmax(280px, 360px) minmax(0, 1fr);
+  height: var(--altura-da-area, calc(100dvh - var(--casca-topo, 0px) - 10.5rem));
+  min-height: 420px;
+  overflow: hidden;
+  border-radius: var(--via-r-card);
+  background: var(--via-branco);
+  box-shadow: var(--via-sombra-card);
+  /* Só a opacidade: um transform aqui prenderia o detalhe fixo do celular nesta caixa. */
+  animation: lista-e-detalhe-entra var(--via-t-revelar) var(--via-ease-out) 120ms backwards;
+}
+
+.lista,
+.detalhe,
+.corpo {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+/* Cada coluna rola por dentro: a página não rola, e o campo de escrever fica à vista. Quem
+   tem a própria rolagem (a lista das conversas) ocupa a coluna e não deixa sobrar. */
+.lista,
+.corpo {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.lista {
+  border-right: 1px solid var(--via-linha);
+}
+
+.detalhe {
+  overflow: hidden;
+}
+
+/* Recebe o foco só por código (tabIndex -1), para o leitor de tela anunciar a região. */
+.detalhe:focus {
+  outline: none;
+}
+
+.corpo {
+  flex: 1 1 auto;
+}
+
+/* O `hidden` perde para o display das classes acima. */
+.lista[hidden],
+.detalhe[hidden] {
+  display: none;
+}
+
+/* O "Voltar" alinha o ícone com a borda do conteúdo: o recuo do botão discreto sai. */
+.voltar {
+  flex: none;
+  margin: 0 0 var(--via-esp-2) calc(var(--via-esp-4) * -1);
+}
+
+@keyframes lista-e-detalhe-entra {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .area {
+    animation: none;
+  }
+}
+
+/* ---------- celular: um de cada vez ---------- */
+
+@media (max-width: 899px) {
+  /* A lista segue a página, que no celular rola inteira, num cartão. */
+  .area {
+    display: block;
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  .lista {
+    overflow: visible;
+    border-right: 0;
+    border-radius: var(--via-r-card);
+    background: var(--via-branco);
+    box-shadow: var(--via-sombra-card);
+  }
+
+  /* O item aberto cobre a tela entre o topo e a reserva do dock: o dock e o botão da
+     assistente ficam abaixo, e o campo de escrever e o Enviar ficam sempre à vista. */
+  .detalhe {
+    position: fixed;
+    inset: var(--casca-topo, 64px) 0 var(--via-reserva-dock) 0;
+    z-index: var(--via-z-sticky);
+    padding: var(--via-esp-2) var(--via-pad-pagina-celular) 0;
+    background: var(--via-canvas);
+  }
+
+  .corpo {
+    border-radius: var(--via-r-card);
+    background: var(--via-branco);
+    box-shadow: var(--via-sombra-card);
+  }
+}

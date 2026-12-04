@@ -1,0 +1,46 @@
+/* =============================================================================
+   O brilho de ação: a borda da tela respira em ciano enquanto o assistente faz
+   algo pela pessoa (gera ou aplica uma proposta). Referência do Pedro, com o
+   ciano da identidade. Não bloqueia clique, não desfoca nada e só a opacidade
+   anima (barato para o navegador).
+   ============================================================================= */
+
+.brilho {
+  --brilho: var(--via-ciano);
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 300ms ease;
+}
+
+.brilho[data-ativo="true"] {
+  opacity: 1;
+}
+
+.brilho::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  box-shadow:
+    inset 0 0 0 1.5px color-mix(in srgb, var(--brilho) 70%, transparent),
+    inset 0 0 24px 4px color-mix(in srgb, var(--brilho) 45%, transparent),
+    inset 0 0 80px 16px color-mix(in srgb, var(--brilho) 22%, transparent);
+}
+
+.brilho[data-ativo="true"]::before {
+  animation: respira 2.4s ease-in-out infinite;
+}
+
+@keyframes respira {
+  50% {
+    opacity: 0.55;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brilho[data-ativo="true"]::before {
+    animation: none;
+  }
+}

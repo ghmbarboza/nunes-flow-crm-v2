@@ -1,0 +1,155 @@
+.botao {
+  position: relative;
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: var(--via-controle);
+  height: var(--via-controle);
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--via-r-icone, 50%);
+  background: transparent;
+  color: var(--via-tinta-2);
+  cursor: pointer;
+  transition:
+    background-color var(--via-tr-estado),
+    border-color var(--via-tr-estado),
+    color var(--via-tr-estado);
+}
+
+.botao[data-tamanho='compacto'] {
+  width: var(--via-controle-compacto);
+  height: var(--via-controle-compacto);
+}
+
+.botao[data-variante='contorno'] {
+  border-color: var(--via-linha);
+  background: var(--via-branco);
+}
+
+.botao[data-variante='contorno']:hover:not(:disabled, [aria-busy]) {
+  border-color: var(--via-linha-forte);
+  background: var(--via-ciano-nevoa);
+  color: var(--via-tinta);
+}
+
+.botao[data-variante='suave'] {
+  background: var(--via-ciano-claro);
+  color: var(--via-tinta);
+}
+
+.botao[data-variante='suave']:hover:not(:disabled, [aria-busy]) {
+  background: color-mix(in srgb, var(--via-ciano-claro) 82%, var(--via-ciano) 18%);
+}
+
+.botao[data-variante='discreto']:hover:not(:disabled, [aria-busy]) {
+  background: var(--via-canvas);
+  color: var(--via-tinta);
+}
+
+.botao[data-variante='principal'] {
+  background: var(--via-tinta);
+  color: var(--via-tinta-inversa);
+}
+
+.botao[data-variante='principal']:hover:not(:disabled, [aria-busy]) {
+  background: var(--via-navy-2);
+}
+
+/* Alternância ligada: o tom do ativo (fundo ciano claro, ícone ciano forte). */
+.botao[aria-pressed='true'] {
+  border-color: transparent;
+  background: var(--via-ciano-claro);
+  color: var(--via-ciano-forte);
+}
+
+/* Nada se mexe ao clicar: `:active` muda só a cor. */
+.botao:active:not(:disabled, [aria-busy]) {
+  background: var(--via-ciano-claro);
+  color: var(--via-tinta);
+}
+
+.botao[data-variante='principal']:active:not(:disabled, [aria-busy]) {
+  background: var(--via-navy-2);
+  color: var(--via-tinta-inversa);
+}
+
+.botao:focus-visible {
+  outline: 2px solid transparent;
+  box-shadow: var(--via-anel);
+}
+
+/* Sobre o palco navy: o hover clareia o fundo do próprio navy, nunca vira um quadrado
+   claro (o ícone branco sumiria nele). Vence a variante por ter um seletor a mais. */
+.botao[data-palco][data-variante] {
+  border-color: transparent;
+  background: transparent;
+  color: color-mix(in srgb, #ffffff 62%, transparent);
+}
+
+.botao[data-palco][data-variante]:disabled:not([aria-busy]) {
+  border-color: transparent;
+  background: transparent;
+  color: color-mix(in srgb, #ffffff 32%, transparent);
+}
+
+.botao[data-palco][data-variante]:hover:not(:disabled, [aria-busy]) {
+  background: var(--via-palco-superficie);
+  color: #ffffff;
+}
+
+.botao[data-palco][data-variante]:active:not(:disabled, [aria-busy]) {
+  background: var(--via-palco-superficie-forte);
+  color: #ffffff;
+}
+
+.botao[data-palco]:focus-visible {
+  box-shadow: var(--via-anel-escuro);
+}
+
+.botao:disabled:not([aria-busy]) {
+  border-color: transparent;
+  background: var(--via-canvas);
+  color: var(--via-tinta-3);
+  cursor: not-allowed;
+}
+
+/* O discreto desligado fica sem fundo: o canvas é o hover dele, e as setas do Funil
+   pareciam acesas. Só o ícone clareia, num tom que ainda se vê. O do palco segue com a
+   regra dele, acima, que tem um seletor a mais. */
+.botao[data-variante='discreto']:disabled:not([aria-busy]) {
+  background: transparent;
+  color: var(--via-borda-campo);
+}
+
+.botao[aria-busy] {
+  cursor: progress;
+}
+
+.icone {
+  display: grid;
+  place-items: center;
+}
+
+/* Ponto de novidade: ciano forte (indicador, não texto) com anel branco. */
+.ponto {
+  position: absolute;
+  top: 9px;
+  right: 10px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--via-ciano-forte);
+  outline: 2px solid var(--via-branco);
+}
+
+.botao[data-tamanho='compacto'] .ponto {
+  top: 6px;
+  right: 7px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .botao {
+    transition: none;
+  }
+}

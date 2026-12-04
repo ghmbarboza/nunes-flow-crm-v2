@@ -1,0 +1,284 @@
+/* Configurações › Importação: as partes (Planilha, Outro CRM, Conversas, Histórico), o
+   histórico e o importador de conversas com a janela dele. Os cartões, campos, botões e a
+   tabela são do kit; aqui ficam a pilha, as notas e os blocos da janela. */
+
+.secoes {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--via-esp-5);
+  min-width: 0;
+}
+
+/* O seletor das partes fica do tamanho dele (no celular o kit o estica). */
+.seletor {
+  justify-self: start;
+}
+
+/* A parte escondida (a Planilha fica montada para não perder o passo). */
+.parte[hidden] {
+  display: none;
+}
+
+.frase,
+.nota {
+  margin: 0;
+  color: var(--via-tinta-2);
+  line-height: var(--via-lh-corpo);
+}
+
+.frase {
+  font-size: var(--via-fs-corpo);
+}
+
+.nota {
+  font-size: var(--via-fs-apoio);
+}
+
+/* ---------- células das tabelas ---------- */
+
+.celula {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.principal {
+  overflow-wrap: anywhere;
+  color: var(--via-tinta);
+  font-weight: var(--via-peso-medio);
+}
+
+.detalhe {
+  overflow-wrap: anywhere;
+  color: var(--via-tinta-2);
+  font-size: var(--via-fs-apoio);
+  line-height: var(--via-lh-ui);
+}
+
+/* No celular, o detalhe das conversas: a situação, a conta e o dia numa linha (cortada com
+   reticências) e, embaixo, o nome do arquivo inteiro, que quebra onde precisar. */
+.detalheLinha {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.detalheArquivo {
+  display: block;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+/* ---------- a janela das conversas ---------- */
+
+.janela {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--via-esp-4);
+  min-width: 0;
+}
+
+.origens {
+  display: grid;
+  gap: var(--via-esp-1);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.legenda {
+  margin-bottom: var(--via-esp-2);
+  padding: 0;
+  color: var(--via-tinta);
+  font-size: var(--via-fs-apoio);
+  font-weight: var(--via-peso-medio);
+  line-height: var(--via-lh-ui);
+}
+
+/* Cada origem numa linha de 40 px: o alvo do toque é a linha inteira. */
+.origem {
+  display: flex;
+  align-items: center;
+  gap: var(--via-esp-3);
+  min-height: 40px;
+  padding: 0 var(--via-esp-3);
+  border-radius: var(--via-r-mini);
+  color: var(--via-tinta);
+  font-size: var(--via-fs-corpo);
+  cursor: pointer;
+  transition: background-color var(--via-tr-estado);
+}
+
+.origem:hover {
+  background: var(--via-canvas);
+}
+
+.origem input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--via-tinta);
+}
+
+.como {
+  display: grid;
+  gap: var(--via-esp-2);
+  margin: 0;
+  color: var(--via-tinta-2);
+  font-size: var(--via-fs-apoio);
+  line-height: var(--via-lh-corpo);
+}
+
+.como strong {
+  color: var(--via-tinta);
+  font-weight: var(--via-peso-medio);
+}
+
+.comoTitulo {
+  margin: 0;
+  color: var(--via-tinta);
+  font-weight: var(--via-peso-forte);
+}
+
+.comoTitulo + p,
+.como p {
+  margin: 0;
+}
+
+.baixar {
+  justify-self: start;
+}
+
+/* A área de escolher o arquivo: a borda tracejada escurece no hover e ganha o anel no foco. */
+.arquivo {
+  display: grid;
+  justify-items: center;
+  gap: var(--via-esp-2);
+  padding: var(--via-esp-8) var(--via-esp-4);
+  border: 1px dashed var(--via-linha-forte);
+  border-radius: var(--via-r-item);
+  background: var(--via-branco);
+  color: var(--via-tinta);
+  font-size: var(--via-fs-corpo);
+  font-weight: var(--via-peso-medio);
+  text-align: center;
+  cursor: pointer;
+  transition:
+    border-color var(--via-tr-estado),
+    box-shadow var(--via-tr-estado);
+}
+
+.arquivo:hover {
+  border-color: var(--via-tinta-3);
+}
+
+.arquivo:focus-within {
+  border-color: var(--via-ciano-forte);
+  box-shadow: var(--via-anel);
+}
+
+.arquivo svg {
+  color: var(--via-tinta-2);
+}
+
+.mapa {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--via-esp-4);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+@media (min-width: 640px) {
+  .mapa {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .mapa > .legenda {
+    grid-column: 1 / -1;
+  }
+}
+
+/* As primeiras linhas do arquivo: rola por dentro, de lado e para baixo. */
+.previa {
+  max-height: 160px;
+  overflow: auto;
+  border: 1px solid var(--via-linha);
+  border-radius: var(--via-r-mini);
+}
+
+.previa table {
+  width: 100%;
+  border-collapse: collapse;
+  color: var(--via-tinta);
+  font-size: var(--via-fs-meta);
+}
+
+.previa th,
+.previa td {
+  max-width: 10rem;
+  padding: var(--via-esp-1) var(--via-esp-2);
+  overflow: hidden;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.previa th {
+  font-weight: var(--via-peso-medio);
+}
+
+.previa tbody tr {
+  border-top: 1px solid var(--via-linha);
+}
+
+.numeros {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--via-esp-3);
+  margin: 0;
+}
+
+.numero {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  margin: 0;
+}
+
+/* No HTML o termo (dt) vem antes do valor (dd); na tela, o número fica em cima. */
+.numero dd {
+  grid-row: 1;
+  margin: 0;
+  color: var(--via-tinta);
+  font-size: var(--via-fs-secao);
+  font-weight: var(--via-peso-forte);
+  font-variant-numeric: tabular-nums;
+}
+
+.numero dt {
+  grid-row: 2;
+  color: var(--via-tinta-2);
+  font-size: var(--via-fs-meta);
+}
+
+.numero[data-alerta] dd {
+  color: var(--via-erro);
+}
+
+.erros {
+  display: grid;
+  gap: 2px;
+  max-height: 112px;
+  margin: 0;
+  padding: var(--via-esp-2) var(--via-esp-3);
+  overflow-y: auto;
+  border: 1px solid var(--via-linha);
+  border-radius: var(--via-r-mini);
+  color: var(--via-tinta-2);
+  font-size: var(--via-fs-meta);
+  list-style: none;
+}

@@ -1,0 +1,227 @@
+/* O corpo dos cartões de Integrações: o texto, os campos do kit, as ações e as subseções.
+   Os cartões não abrem outro cartão dentro: a subseção é separada pela linha fina. */
+
+/* A grade da página: seções empilhadas a 16 px; duas colunas a partir de 1024 px. */
+.pagina {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: var(--via-esp-4);
+}
+
+@media (min-width: 1024px) {
+  .pagina {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .inteira {
+    grid-column: 1 / -1;
+  }
+}
+
+/* O h2 do cartão envolve o gatilho (o padrão do acordeão), mas não é um título grande:
+   sem a fonte, o tamanho e o espaçamento apertado dos h2 da página. */
+.cabecalho {
+  margin: 0;
+  font: inherit;
+  letter-spacing: normal;
+}
+
+.corpo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--via-esp-4);
+  min-width: 0;
+}
+
+.texto {
+  margin: 0;
+  color: var(--via-tinta);
+  font-size: var(--via-fs-apoio);
+  line-height: 1.5;
+}
+
+.nota {
+  margin: 0;
+  color: var(--via-tinta-2);
+  font-size: var(--via-fs-meta);
+  line-height: var(--via-lh-ui);
+}
+
+/* Título de uma parte do cartão (Resend, Gmail). */
+.subtitulo {
+  margin: 0;
+  color: var(--via-tinta);
+  font-size: var(--via-fs-apoio);
+  font-weight: var(--via-peso-medio);
+  line-height: var(--via-lh-ui);
+}
+
+/* A segunda parte de um cartão: a linha fina separa sem abrir outro cartão. */
+.subsecao {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--via-esp-3);
+  min-width: 0;
+  padding-top: var(--via-esp-4);
+  border-top: 1px solid var(--via-linha);
+}
+
+.parte {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--via-esp-3);
+  min-width: 0;
+}
+
+/* Os campos lado a lado a partir de 640 px. */
+.grade {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--via-esp-4);
+  min-width: 0;
+}
+
+@media (min-width: 640px) {
+  .grade[data-colunas='2'] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--via-esp-3);
+}
+
+/* O salvar no fim da seção; com "Remover", ele fica à esquerda. */
+.fim {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--via-esp-3);
+}
+
+.fim > :last-child {
+  margin-left: auto;
+}
+
+/* O campo com um botão ao lado (o link e o "Testar link"). */
+.campoComAcao {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: end;
+  gap: var(--via-esp-3);
+}
+
+@media (min-width: 640px) {
+  .campoComAcao {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+}
+
+/* O endereço para copiar: mono e menor, para caber mais dele na caixa. */
+.endereco input {
+  font-family: var(--via-fonte-mono);
+  font-size: var(--via-fs-apoio);
+  text-overflow: ellipsis;
+}
+
+.fila {
+  display: grid;
+  gap: var(--via-esp-1);
+}
+
+.lista {
+  margin: 0;
+  padding-left: var(--via-esp-5);
+  color: var(--via-tinta);
+  font-size: var(--via-fs-apoio);
+  line-height: 1.5;
+  list-style: decimal;
+}
+
+/* As escolhas de "quando um agendamento for confirmado": a legenda no desenho do rótulo. */
+.grupo {
+  display: grid;
+  gap: var(--via-esp-2);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.grupo > legend {
+  margin-bottom: var(--via-esp-1);
+  padding: 0;
+  color: var(--via-tinta);
+  font-size: var(--via-fs-apoio);
+  font-weight: var(--via-peso-medio);
+  line-height: var(--via-lh-ui);
+}
+
+/* A linha da caixa de marcar: 40 px de alvo, e tocar no texto também marca. */
+.marcar {
+  display: flex;
+  align-items: center;
+  gap: var(--via-esp-3);
+  min-height: 40px;
+  color: var(--via-tinta);
+  font-size: var(--via-fs-apoio);
+  line-height: var(--via-lh-ui);
+  cursor: pointer;
+}
+
+/* As sugestões de serviço na janela "Nova chave". */
+.sugestoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--via-esp-2);
+}
+
+/* O link externo para a documentação: navy, com retorno no hover. */
+.linkExterno {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--via-esp-1);
+  border-radius: 6px;
+  color: var(--via-tinta);
+  font-size: var(--via-fs-apoio);
+  font-weight: var(--via-peso-medio);
+  text-decoration: underline;
+  text-decoration-color: var(--via-linha);
+  text-underline-offset: 3px;
+  transition: text-decoration-color var(--via-tr-estado);
+}
+
+.linkExterno:hover {
+  text-decoration-color: currentColor;
+}
+
+.linkExterno:focus-visible {
+  outline: 2px solid transparent;
+  box-shadow: var(--via-anel);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .linkExterno {
+    transition: none;
+  }
+}
+
+/* O "Ver passo a passo" fica do tamanho do rótulo: numa grade (as telas do WhatsApp) ele
+   esticava na largura toda, e o fundo do hover virava uma faixa. Em fila não muda nada. */
+.gatilhoDoPassoAPasso {
+  justify-self: start;
+}
+
+/* O nome do serviço na lista de chaves: uma linha, cortada com reticências. */
+.celulaTitulo {
+  overflow: hidden;
+  color: var(--via-tinta);
+  font-weight: var(--via-peso-medio);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

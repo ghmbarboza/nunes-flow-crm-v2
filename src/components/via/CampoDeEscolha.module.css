@@ -1,0 +1,22 @@
+/* O grupo do Select de formulário: o mesmo ritmo do Campo (rótulo, controle e mensagem). */
+.escolha {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--via-esp-2);
+  min-width: 0;
+}
+
+/* Tocar no rótulo não abre o Select do Radix: sem a mãozinha. */
+.escolha > .topo > label {
+  cursor: default;
+}
+
+.topo {
+  display: flex;
+}
+
+/* Escolha curta (papel, modo): não estica a linha toda. */
+.escolha[data-largura='media'] {
+  width: min(100%, 240px);
+}

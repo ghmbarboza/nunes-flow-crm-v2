@@ -1,0 +1,518 @@
+/* As telas de conexão do WhatsApp (Evolution, Meta e Zernio). São as mesmas no
+   assistente "Configurar WhatsApp" (Conversas e Configurações › Canais) e no
+   onboarding. Lê só os tokens --via-*: na plataforma os controles têm 40 px no
+   computador e 44 no celular (a casca troca `--via-controle`); no onboarding o
+   painel do canal (Canal.module.css) dá aos campos a forma da jornada. */
+
+.raiz {
+  display: grid;
+  gap: var(--via-esp-6);
+  min-width: 0;
+}
+
+/* Duas colunas a partir de 640 px; abaixo, uma só, sem nada sair da tela. */
+.grade {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--via-esp-4);
+  min-width: 0;
+}
+
+@media (min-width: 640px) {
+  .grade[data-colunas='2'] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.inteiro {
+  grid-column: 1 / -1;
+}
+
+/* ---------- campo ---------- */
+
+.campo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--via-esp-2);
+  min-width: 0;
+}
+
+.rotulo {
+  color: var(--via-tinta);
+  font-size: var(--via-fs-apoio);
+  font-weight: var(--via-peso-medio);
+  line-height: var(--via-lh-ui);
+  letter-spacing: var(--via-ls-rotulo);
+}
+
+.entrada {
+  width: 100%;
+  min-width: 0;
+  height: var(--via-controle);
+  padding: 0 var(--via-esp-3);
+  border: 1px solid var(--via-borda-campo);
+  border-radius: var(--via-r-controle);
+  background: var(--via-branco);
+  color: var(--via-tinta);
+  font-family: inherit;
+  /* 16 px: o iPhone não aproxima a tela ao focar. */
+  font-size: var(--via-fs-campo);
+  transition:
+    border-color var(--via-tr-estado),
+    box-shadow var(--via-tr-estado);
+}
+
+.entrada::placeholder {
+  color: var(--via-tinta-3);
+}
+
+.entrada:hover:not(:disabled) {
+  border-color: var(--via-tinta-3);
+}
+
+.entrada:focus-visible {
+  outline: 2px solid transparent;
+  border-color: var(--via-ciano-forte);
+  box-shadow: var(--via-anel);
+}
+
+.entrada:disabled {
+  border-color: var(--via-linha-forte);
+  background: var(--via-canvas);
+  color: var(--via-tinta-2);
+  cursor: not-allowed;
+}
+
+/* O campo e o botão ao lado (a chave e "Testar conexão"): o botão desce quando não cabe. */
+.linhaCampo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--via-esp-2);
+  min-width: 0;
+}
+
+.linhaCampo > .entrada {
+  flex: 1 1 14rem;
+  width: auto;
+}
+
+.dica {
+  margin: 0;
+  color: var(--via-tinta-2);
+  font-size: var(--via-fs-meta);
+  line-height: var(--via-lh-ui);
+  text-wrap: pretty;
+}
+
+.dica code,
+.codigo {
+  font-family: var(--via-fonte-mono);
+  font-size: 0.95em;
+  overflow-wrap: anywhere;
+}
+
+/* Confirmação curta em linha ("Chave aceita"). O verde reforça; o texto informa. */
+.ok {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--via-esp-2);
+  margin: 0;
+  color: var(--via-sucesso);
+  font-size: var(--via-fs-meta);
+  font-weight: var(--via-peso-medio);
+  line-height: var(--via-lh-ui);
+}
+
+.erroLinha {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--via-esp-2);
+  margin: 0;
+  color: var(--via-erro);
+  font-size: var(--via-fs-meta);
+  font-weight: var(--via-peso-medio);
+  line-height: var(--via-lh-ui);
+}
+
+.iconeLinha {
+  flex: none;
+  margin-top: 1px;
+}
+
+.resumo {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--via-esp-2);
+  margin: 0;
+  color: var(--via-tinta-2);
+  font-size: var(--via-fs-apoio);
+  line-height: var(--via-lh-ui);
+  overflow-wrap: anywhere;
+}
+
+.resumo > svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--via-sucesso);
+}
+
+/* ---------- cartões de escolha (modo da instância, instância do servidor) ---------- */
+
+.opcoes {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--via-esp-3);
+}
+
+@media (min-width: 640px) {
+  .opcoes[data-colunas='2'] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* O cartão inteiro é o botão. Como o `Cartao` interativo do kit: no hover só a sombra
+   cresce; o foco por teclado soma o anel; o escolhido ganha o contorno navy por dentro. */
+.opcao {
+  display: flex;
+  flex-direction: column;
+  gap: var(--via-esp-2);
+  min-width: 0;
+  padding: var(--via-esp-4);
+  border: 0;
+  border-radius: var(--via-r-item);
+  background: var(--via-branco);
+  box-shadow: var(--via-sombra-card);
+  color: var(--via-tinta);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: box-shadow var(--via-tr-toque);
+}
+
+.opcao[data-linha] {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--via-esp-3);
+}
+
+.opcao:hover:not(:disabled) {
+  box-shadow: var(--via-sombra-flutuante);
+}
+
+.opcao:focus-visible {
+  outline: 2px solid transparent;
+  box-shadow: var(--via-anel), var(--via-sombra-flutuante);
+}
+
+.opcao[aria-pressed='true'] {
+  box-shadow: inset 0 0 0 2px var(--via-tinta), var(--via-sombra-card);
+}
+
+.opcao[aria-pressed='true']:hover:not(:disabled) {
+  box-shadow: inset 0 0 0 2px var(--via-tinta), var(--via-sombra-flutuante);
+}
+
+.opcao[aria-pressed='true']:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--via-tinta), var(--via-anel);
+}
+
+/* Fechado até a chave ser aceita: recua no tom, não na opacidade. */
+.opcao:disabled {
+  background: var(--via-canvas);
+  box-shadow: none;
+  color: var(--via-tinta-3);
+  cursor: not-allowed;
+}
+
+.opcaoTitulo {
+  font-size: var(--via-fs-corpo);
+  font-weight: var(--via-peso-forte);
+  line-height: var(--via-lh-ui);
+  overflow-wrap: anywhere;
+}
+
+.opcaoTextos {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.opcaoTexto {
+  color: var(--via-tinta-2);
+  font-size: var(--via-fs-meta);
+  line-height: var(--via-lh-ui);
+}
+
+.opcao:disabled .opcaoTexto {
+  color: var(--via-tinta-3);
+}
+
+.opcaoMarca {
+  flex: none;
+  color: var(--via-sucesso);
+}
+
+/* ---------- blocos ---------- */
+
+.secao {
+  display: grid;
+  gap: var(--via-esp-3);
+  min-width: 0;
+}
+
+.secaoTopo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--via-esp-2) var(--via-esp-4);
+  min-width: 0;
+}
+
+.secaoTextos {
+  display: grid;
+  flex: 1 1 16rem;
+  gap: var(--via-esp-1);
+  min-width: 0;
+}
+
+.secaoTitulo {
+  margin: 0;
+  color: var(--via-tinta);
+  font-size: var(--via-fs-corpo);
+  font-weight: var(--via-peso-forte);
+  line-height: var(--via-lh-ui);
+}
+
+/* Bloco recuado (o webhook da Meta): fundo canvas, sem sombra (card dentro de card não). */
+.bloco {
+  display: grid;
+  gap: var(--via-esp-3);
+  min-width: 0;
+  padding: var(--via-esp-4);
+  border-radius: var(--via-r-item);
+  background: var(--via-canvas);
+}
+
+/* O valor para copiar e o botão de copiar: o valor encolhe com reticências em 390 px. */
+.copiar {
+  display: flex;
+  align-items: center;
+  gap: var(--via-esp-2);
+  min-width: 0;
+}
+
+.copiar > code {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  padding: var(--via-esp-2) var(--via-esp-3);
+  border-radius: var(--via-r-mini);
+  background: var(--via-branco);
+  color: var(--via-tinta);
+  font-family: var(--via-fonte-mono);
+  font-size: var(--via-fs-meta);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Parágrafos dentro do `Aviso` do kit. */
+.avisoTexto {
+  margin: 0;
+}
+
+/* ---------- QR code ---------- */
+
+.qr {
+  display: grid;
+  justify-items: center;
+  gap: var(--via-esp-3);
+  min-width: 0;
+  padding: var(--via-esp-6) var(--via-esp-4);
+  border-radius: var(--via-r-item);
+  background: var(--via-canvas);
+  text-align: center;
+}
+
+.qrTitulo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--via-esp-2);
+  margin: 0;
+  color: var(--via-tinta);
+  font-size: var(--via-fs-corpo);
+  font-weight: var(--via-peso-forte);
+}
+
+.qrTexto {
+  max-width: 24rem;
+  margin: 0;
+  color: var(--via-tinta-2);
+  font-size: var(--via-fs-apoio);
+  line-height: var(--via-lh-ui);
+  text-wrap: pretty;
+}
+
+/* Até 224 px, e nunca mais largo que a coluna. */
+.qrImagem {
+  width: min(224px, 100%);
+  height: auto;
+  aspect-ratio: 1;
+  padding: var(--via-esp-2);
+  border-radius: var(--via-r-item);
+  background: var(--via-branco);
+}
+
+.espera {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--via-esp-2);
+  margin: 0;
+  color: var(--via-tinta-2);
+  font-size: var(--via-fs-meta);
+}
+
+/* ---------- canais do Zernio ---------- */
+
+.canais {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--via-esp-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 640px) {
+  .canais {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.canal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--via-esp-2) var(--via-esp-3);
+  min-width: 0;
+  padding: var(--via-esp-3) var(--via-esp-4);
+  border-radius: var(--via-r-item);
+  background: var(--via-branco);
+  box-shadow: var(--via-sombra-card);
+}
+
+.canalNome {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--via-esp-2);
+  min-width: 0;
+  color: var(--via-tinta);
+  font-size: var(--via-fs-apoio);
+  font-weight: var(--via-peso-medio);
+}
+
+.canalNome > svg {
+  flex: none;
+  color: var(--via-tinta-2);
+}
+
+/* ---------- ações ---------- */
+
+/* "Voltar" à esquerda e a ação do passo à direita. Em 390 px, se não couber, a ação
+   desce e ocupa a linha (o alvo continua de 44). */
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--via-esp-3);
+}
+
+.acoes[data-so-acao] {
+  justify-content: flex-end;
+}
+
+@media (max-width: 479px) {
+  .acoes > :last-child {
+    flex: 1 1 auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .entrada,
+  .opcao {
+    transition: none;
+  }
+}
+
+/* ---------- guia de conexão (Zernio e Evolution) ---------- */
+
+/* O rótulo e o "Onde acho?" na mesma linha. O botão fica fora do <label>, para o
+   nome do campo continuar só o rótulo. O "Onde acho?" (Guia.module.css) não tem
+   margem própria: o espaço entre os dois vem daqui. */
+.rotuloLinha {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  row-gap: var(--via-esp-1);
+  column-gap: var(--via-esp-2);
+  min-width: 0;
+}
+
+/* Duas ações lado a lado à direita (ex.: "Criar conta na Zernio" e "Tenho a conta, continuar"). */
+.acoesGrupo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--via-esp-3);
+}
+
+/* Uma dica com uma ação curta ao lado ("A aba não abriu? Abrir de novo"). */
+.linhaDica {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--via-esp-1) var(--via-esp-2);
+}
+
+/* Ação em texto dentro de uma frase ("Usar a Zernio"). Tinta navy sublinhada: o
+   ciano não é cor de texto nestas telas. */
+.linkAcao {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--via-tinta);
+  font: inherit;
+  font-weight: var(--via-peso-medio);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.linkAcao:hover {
+  color: var(--via-tinta-2);
+}
+
+.linkAcao:focus-visible {
+  outline: 2px solid transparent;
+  border-radius: var(--via-r-mini);
+  box-shadow: var(--via-anel);
+}
+
+/* Os três passos para ler o QR no celular. */
+.qrPassos {
+  display: grid;
+  gap: var(--via-esp-1);
+  max-width: 24rem;
+  margin: 0;
+  padding-left: 1.25rem;
+  color: var(--via-tinta-2);
+  font-size: var(--via-fs-apoio);
+  line-height: var(--via-lh-ui);
+  text-align: left;
+  text-wrap: pretty;
+}

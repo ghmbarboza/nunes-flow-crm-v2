@@ -1,0 +1,58 @@
+/* A janela do modelo de e-mail: as variáveis que se clicam para inserir e o conteúdo em HTML. */
+
+.variaveis {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--via-esp-2);
+}
+
+/* Botão secundário com o nome do dado (o código fica na dica): hover em ciano névoa com texto
+   navy e o anel de foco do kit. */
+.variavel {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--via-controle);
+  padding: 0 var(--via-esp-3);
+  border: 1px solid var(--via-linha-forte);
+  border-radius: var(--via-r-pilula);
+  background: var(--via-branco);
+  color: var(--via-tinta);
+  font-size: var(--via-fs-apoio);
+  cursor: pointer;
+  transition:
+    background-color var(--via-tr-estado),
+    border-color var(--via-tr-estado);
+}
+
+.variavel:hover {
+  border-color: var(--via-borda-campo);
+  background: var(--via-ciano-nevoa);
+}
+
+.variavel:focus-visible {
+  outline: none;
+  box-shadow: var(--via-anel);
+}
+
+/* O conteúdo é HTML: a fonte de largura fixa ajuda a ler as marcas. */
+.conteudo textarea {
+  font-family: var(--via-fonte-mono);
+  font-size: var(--via-fs-apoio);
+}
+
+.previa {
+  display: grid;
+  gap: var(--via-esp-2);
+  padding: var(--via-esp-4);
+  border: 1px solid var(--via-linha);
+  border-radius: var(--via-r-item);
+}
+
+.assuntoDaPrevia {
+  margin: 0;
+  padding-bottom: var(--via-esp-2);
+  border-bottom: 1px solid var(--via-linha);
+  color: var(--via-tinta);
+  font-size: var(--via-fs-apoio);
+  font-weight: var(--via-peso-medio);
+}

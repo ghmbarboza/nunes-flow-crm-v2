@@ -1,0 +1,187 @@
+{
+  "id": "tiny",
+  "nome": "Tiny",
+  "nome_completo": "Olist Tiny (Olist ERP)",
+  "inicial": "T",
+  "apelidos": ["tiny", "tiny erp", "tinyerp", "olist tiny", "tiny olist", "olist erp", "erp olist", "olist erp tiny"],
+  "tipo": "erp",
+  "manual": {
+    "urls": [
+      "https://api-docs.erp.olist.com/llms.txt",
+      "https://api-docs.erp.olist.com/api-v2/gerar-token.md",
+      "https://api-docs.erp.olist.com/api-v2/contatos/pesquisar-contatos",
+      "https://api-docs.erp.olist.com/api-v2/produtos/pesquisar-produtos.md",
+      "https://api-docs.erp.olist.com/api-v2/contatos/incluir-contato.md",
+      "https://api-docs.erp.olist.com/api-v2/pedidos/incluir-pedido.md"
+    ],
+    "resumo": "Interno (IA e equipe, nunca na tela). API 2.0 do Olist ERP (o antigo Tiny). Toda chamada é POST em https://api.tiny.com.br/api2, em formulário, com o token e formato=json no corpo. Contatos e produtos saem de 100 em 100 (campos pesquisa, situacao e pagina; a resposta traz retorno.pagina e retorno.numero_paginas, sem total). Contato e pedido de venda entram com os dados em JSON dentro de um campo do formulário (contato e pedido). Erros chegam com HTTP 200 em retorno.status = \"Erro\", com codigo_erro (2 = token inválido, 20 = a consulta não retornou registros); a leitura trata isso em falha e itens."
+  },
+  "chave": {
+    "modo": "chave",
+    "nome_no_sistema": "Token API",
+    "passos": [
+      "Entre no Tiny com um usuário de administrador.",
+      "Toque em \"Menu\" e depois em \"Início\".",
+      "Toque em \"Extensões da Olist\".",
+      "Na parte \"Vendas\", ache a extensão \"Token API\" e toque em \"Instalar\".",
+      "Confirme a instalação.",
+      "Toque em \"Menu\" de novo e depois em \"Configurações\".",
+      "Abra a aba \"E-commerce\" e toque em \"Token API\".",
+      "Copie o que está no campo \"Token\" e cole aqui."
+    ],
+    "campos": [{ "nome": "token", "rotulo": "Token", "onde_achar": "Em \"Configurações\", na aba \"E-commerce\", em \"Token API\"." }],
+    "plano": "O plano Começar do Tiny não tem a conexão com outros programas (a \"API\")."
+  },
+  "suporte": {
+    "como": "Central de Ajuda da Olist, a empresa do Tiny."
+  },
+  "nao_libera": [
+    {
+      "titulo": "Estoque",
+      "motivo": "A busca de produtos do Tiny não traz a quantidade em estoque. A IA vê o nome e o preço de cada produto.",
+      "o_que_fazer": "Se você precisar do estoque, eu escrevo a mensagem para o suporte do Tiny."
+    }
+  ],
+  "receita": {
+    "versao": 1,
+    "nome": "Tiny · clientes, produtos, venda e cliente novo",
+    "base_url": "https://api.tiny.com.br/api2",
+    "auth": { "tipo": "corpo", "segredo": "conexao_00000000", "campos": { "token": "token" } },
+    "limites": { "timeout_ms": 15000 },
+    "eventos": {
+      "deal.won": [
+        {
+          "id": "incluir_pedido",
+          "metodo": "POST",
+          "url": "/pedido.incluir.php",
+          "corpo_formato": "form",
+          "quando": "= ( $v := $numero(evento.data.deal.value); $type($v) = 'number' ? $v > 0 : false )",
+          "corpo": {
+            "formato": "json",
+            "pedido": "= ( $c := evento.data.contact; $n := $type($c.name) = 'string' ? $trim($c.name) : ''; $e := $type($c.email) = 'string' ? $trim($c.email) : ''; $t := $telefone($c.whatsapp); $titulo := $string($padrao(evento.data.deal.title, 'Venda do Flow CRM')); $string({ 'pedido': { 'data_pedido': $dataBR(evento.occurred_at), 'numero_pedido_ecommerce': 'flowcrm-' & evento.data.deal.id, 'cliente': { 'nome': $substring($n = '' ? 'Cliente do Flow CRM' : $n, 0, 30), 'email': $e != '' ? $e, 'fone': $type($t) = 'string' ? $t, 'atualizar_cliente': 'N' }, 'itens': [ { 'item': { 'descricao': $substring($titulo, 0, 120), 'unidade': 'UN', 'quantidade': 1, 'valor_unitario': $numero(evento.data.deal.value) } } ], 'obs': $substring('Flow CRM · ' & $titulo, 0, 100) } }) )"
+          },
+          "captura": {
+            "pedido_id": "= ( $r := resposta.retorno; $reg := $r.registros[0].registro; $txt := $string($r); $r.status = 'OK' and $reg.status != 'Erro' ? $reg.id : ($contains($txt, 'já existe') and ($contains($txt, 'Pedido com número') or $contains($txt, 'flowcrm-' & evento.data.deal.id)) ? null : $error('O Tiny recusou o pedido: ' & $txt)) )"
+          }
+        }
+      ],
+      "contact.created": [
+        {
+          "id": "buscar_contato",
+          "metodo": "POST",
+          "url": "/contatos.pesquisa.php",
+          "corpo_formato": "form",
+          "quando": "= $not($exists(evento.data.contact.custom_fields.external_id)) and $not(evento.data.contact.source = 'sincronizacao') and ( $n := evento.data.contact.name; $type($n) = 'string' ? $trim($n) != '' : false )",
+          "corpo": { "formato": "json", "pesquisa": "= ( $n := evento.data.contact.name; $type($n) = 'string' ? $trim($n) )", "situacao": "Ativo" },
+          "captura": {
+            "contato_id": "= ( $r := resposta.retorno; $e := evento.data.contact.email; $e := $type($e) = 'string' ? $lowercase($trim($e)) : ''; $t := $telefone(evento.data.contact.whatsapp); $r.status = 'OK' ? ($append([], $r.contatos.contato)[($e != '' and ($type(email) = 'string' ? $lowercase($trim(email)) = $e : false)) or ($type($t) = 'string' ? $telefone(fone) = $t : false)])[0].id : ($string($r.codigo_erro) = '20' ? null : $error('O Tiny recusou a pesquisa: ' & $string($r))) )"
+          }
+        },
+        {
+          "id": "incluir_contato",
+          "metodo": "POST",
+          "url": "/contato.incluir.php",
+          "corpo_formato": "form",
+          "quando": "= $not($exists(evento.data.contact.custom_fields.external_id)) and $not(evento.data.contact.source = 'sincronizacao') and $not($exists(ctx.contato_id))",
+          "corpo": {
+            "formato": "json",
+            "contato": "= ( $c := evento.data.contact; $n := $type($c.name) = 'string' ? $trim($c.name) : ''; $e := $type($c.email) = 'string' ? $trim($c.email) : ''; $t := $telefone($c.whatsapp); $string({ 'contatos': [ { 'contato': { 'sequencia': 1, 'nome': $substring($n = '' ? 'Contato do WhatsApp' : $n, 0, 50), 'email': $e != '' ? $e, 'fone': $type($t) = 'string' ? $t, 'situacao': 'A', 'tipos_contato': [ { 'tipo': 'Cliente' } ] } } ] }) )"
+          },
+          "captura": {
+            "contato_id": "= ( $r := resposta.retorno; $reg := $r.registros[0].registro; $r.status = 'OK' and $reg.status != 'Erro' ? $reg.id : $error('O Tiny recusou o contato: ' & $string($r)) )"
+          }
+        }
+      ]
+    },
+    "leituras": {
+      "clientes": {
+        "passo": {
+          "id": "listar_contatos",
+          "metodo": "POST",
+          "url": "/contatos.pesquisa.php",
+          "corpo_formato": "form",
+          "corpo": { "formato": "json", "pesquisa": "", "situacao": "Ativo", "pagina": "= pagina" }
+        },
+        "falha": "= ( $r := resposta.retorno; $c := $string($r.codigo_erro); $r.status = 'Erro' ? ($c = '20' ? null : ($c = '2' ? 'chave_recusada' : 'outro')) : null )",
+        "itens": "= ( $r := resposta.retorno; $r.status = 'OK' ? $append([], $r.contatos.contato) : ($string($r.codigo_erro) = '20' ? [] : $error('O Tiny respondeu sem a lista: ' & $string($r))) )",
+        "mapear": {
+          "external_id": "= $type(item.id) in ['string', 'number'] ? $string(item.id)",
+          "nome": "= item.nome",
+          "email": "= item.email",
+          "telefone": "= ( $t := $telefone(item.fone); $type($t) = 'string' ? ($length($t) >= 12 ? $t) )",
+          "documento": "= $documento(item.cpf_cnpj)",
+          "cidade": "= item.cidade",
+          "criado_em": "= $dataISO(item.data_criacao)"
+        },
+        "paginas": "= $numero(resposta.retorno.numero_paginas)",
+        "paginacao": {
+          "tipo": "pagina",
+          "inicio": 1,
+          "tamanho": 100,
+          "ultima": "= ( $r := resposta.retorno; $p := $padrao($numero($r.pagina), pagina); $n := $numero($r.numero_paginas); $r.status != 'OK' ? true : ($type($n) = 'number' ? $p >= $n : false) )"
+        }
+      },
+      "produtos": {
+        "passo": {
+          "id": "listar_produtos",
+          "metodo": "POST",
+          "url": "/produtos.pesquisa.php",
+          "corpo_formato": "form",
+          "corpo": { "formato": "json", "pesquisa": "", "pagina": "= pagina" }
+        },
+        "falha": "= ( $r := resposta.retorno; $c := $string($r.codigo_erro); $r.status = 'Erro' ? ($c = '20' ? null : ($c = '2' ? 'chave_recusada' : 'outro')) : null )",
+        "itens": "= ( $r := resposta.retorno; $r.status = 'OK' ? $append([], $r.produtos.produto) : ($string($r.codigo_erro) = '20' ? [] : $error('O Tiny respondeu sem a lista: ' & $string($r))) )",
+        "mapear": {
+          "external_id": "= item.situacao = 'E' or item.tipoVariacao = 'P' ? null : ($type(item.id) in ['string', 'number'] ? $string(item.id))",
+          "nome": "= item.nome",
+          "preco": "= $numero(item.preco)",
+          "ativo": "= item.situacao = 'A' ? true : (item.situacao = 'I' ? false : null)"
+        },
+        "paginas": "= $numero(resposta.retorno.numero_paginas)",
+        "paginacao": {
+          "tipo": "pagina",
+          "inicio": 1,
+          "tamanho": 100,
+          "ultima": "= ( $r := resposta.retorno; $p := $padrao($numero($r.pagina), pagina); $n := $numero($r.numero_paginas); $r.status != 'OK' ? true : ($type($n) = 'number' ? $p >= $n : false) )"
+        }
+      }
+    },
+    "teste": {
+      "evento": "deal.won",
+      "data": {
+        "deal": { "id": "teste-1", "title": "Pedido de teste do Flow CRM", "value": 1, "status": "won", "stage": { "id": "s9", "name": "Fechamento" } },
+        "contact": { "id": "c1", "name": "Cliente de Teste Flow CRM", "email": "teste@flowcrm.exemplo", "whatsapp": "5511999998888", "company": { "name": "Empresa de Teste" } }
+      }
+    }
+  },
+  "fontes": [
+    { "url": "https://api-docs.erp.olist.com/llms.txt", "o_que": "Índice oficial da documentação do Olist ERP: API 2.0 (token) e API v3 (OAuth 2). Lista também a tabela de códigos de erro (api-v2/tabelas/codigos-erros.md) e a lista de atualizações de estoque (api-v2/produtos/atualizacoes-estoque.md)." },
+    { "url": "https://tiny.com.br/api-docs/api2-contatos-pesquisar", "o_que": "Endereço da documentação no site do Tiny; redireciona para api-docs.erp.olist.com (documentação oficial da Olist)." },
+    { "url": "https://api-docs.erp.olist.com/api-v2/gerar-token.md", "o_que": "Como gerar o token: Menu > Início > Extensões da Olist > Vendas > Token API > Instalar; depois Menu > Configurações > aba E-commerce > Token API > campo Token. Exemplo com o token no corpo do POST, em formulário." },
+    { "url": "https://api-docs.erp.olist.com/api-v2/contatos/pesquisar-contatos", "o_que": "POST https://api.tiny.com.br/api2/contatos.pesquisa.php: token, formato, pesquisa (obrigatório), situacao (Ativo ou Excluido; se omitido, todas), pagina; 100 por página; retorno.status, pagina, numero_paginas, contatos[].contato com id, nome, cpf_cnpj, cidade, email, fone, data_criacao (dd/mm/aaaa hh:mm:ss); codigo_erro 2 e 20. Pesquisa de clientes, fornecedores, vendedores e outros." },
+    { "url": "https://api-docs.erp.olist.com/api-v2/produtos/pesquisar-produtos.md", "o_que": "POST https://api.tiny.com.br/api2/produtos.pesquisa.php: pesquisa (obrigatório), situacao, pagina; 100 por página; produtos[].produto com id, nome, codigo, preco (ponto decimal), situacao (A, I, E), tipoVariacao (P pai, V variação), data_criacao. Sem campo de estoque." },
+    { "url": "https://api-docs.erp.olist.com/api-v2/contatos/incluir-contato.md", "o_que": "POST https://api.tiny.com.br/api2/contato.incluir.php: contato = JSON {contatos:[{contato:{sequencia, nome, situacao, email, fone, tipos_contato}}]}; resposta retorno.registros[].registro com status e id." },
+    { "url": "https://api-docs.erp.olist.com/api-v2/pedidos/incluir-pedido.md", "o_que": "POST https://api.tiny.com.br/api2/pedido.incluir.php: pedido = JSON {pedido:{...}}; obrigatórios cliente.nome (até 30) e itens[].item com descricao (até 120), unidade, quantidade, valor_unitario; cliente.atualizar_cliente S ou N (padrão S); data_pedido dd/mm/aaaa; numero_pedido_ecommerce (até 50); obs (até 100); fone (até 40); erro \"Pedido com número ... já existe\" (código 30); resposta registros[].registro com id e numero." }
+  ],
+  "pendencias": [
+    "Códigos de erro: a tabela oficial (https://api-docs.erp.olist.com/api-v2/tabelas/codigos-erros.md) não pôde ser lida nesta rodada (a leitura foi bloqueada). A leitura trata 2 como chave recusada e 20 como lista vazia (os dois estão na página de pesquisa de contatos); qualquer outro erro do corpo vira falha \"outro\", nunca lista vazia. Depois de ler a tabela: o limite de acessos vira \"pediu_espera\" (em falha e num tratar_resposta dos eventos).",
+    "Estoque: a pesquisa de produtos não traz saldo. O índice oficial lista \"Lista de Atualizações de Estoque\" (https://api-docs.erp.olist.com/api-v2/produtos/atualizacoes-estoque.md), que não pôde ser lida nesta rodada. Se for uma lista paginada com o saldo, entra como a leitura \"estoque\" (área complementar). Até lá, o Tiny fica sem estoque e o cartão diz só o preço.",
+    "Pesquisa vazia: o campo pesquisa é obrigatório na pesquisa de contatos e de produtos. A receita manda pesquisa vazia para listar tudo; a documentação não diz se isso funciona. Se o Tiny recusar, a conferência mostra o erro na hora (não vira lista vazia).",
+    "Total: a API 2.0 não informa o total de registros, só o número de páginas. A receita usa paginas: a conferência acha o total com uma chamada à última página.",
+    "Pedido sem cliente.codigo: a documentação não diz como o Tiny acha o cliente sem codigo (a frase mais próxima é \"Campos de código buscam registros existentes\"). A receita manda nome, e-mail e telefone, sem codigo, e atualizar_cliente = N para nunca sobrescrever o cadastro de um cliente que já existe lá. Conferir com conta real se ele cria um cliente novo ou casa por nome.",
+    "Pedido sem produto: o evento deal.won não traz itens. A receita lança um item só, com o título do negócio, unidade UN, quantidade 1 e o valor do negócio. Confirmar se o Tiny aceita item sem produto cadastrado.",
+    "Negócio sem valor: a venda só é lançada quando o valor do negócio é maior que zero (negócio sem valor ou com 0 é pulado). Decisão do produto a confirmar.",
+    "Pedido repetido: a mensagem \"Pedido com número ... já existe\" vem do exemplo de erro da documentação (código 30 é genérico). A receita só trata como sucesso o erro que tem \"já existe\" e \"Pedido com número\" (ou o número flowcrm- do próprio negócio), para a nova tentativa não falhar.",
+    "Limite de acessos nos eventos: sem a tabela de códigos, um \"limite de acessos\" no pedido ou no contato vira falha definitiva. Acrescentar tratar_resposta com \"tentar_depois\" depois de ler a tabela.",
+    "cliente.fone: a tabela do pedido diz fone, o exemplo XML diz telefone. A receita usa fone.",
+    "Data de criação: dd/mm/aaaa hh:mm:ss, sem fuso. A receita converte com $dataISO para ISO com -03:00 (horário de Brasília), o que é uma suposição.",
+    "Produtos com variação: a receita deixa de fora o produto pai (tipoVariacao P) e os excluídos (situacao E) e lê as variações, cada uma com o próprio preço. Conferir com conta real.",
+    "Contatos: a pesquisa traz clientes, fornecedores, vendedores e outros (título da documentação). A leitura não separa por tipo de contato: um fornecedor pode entrar como cliente no CRM.",
+    "Telefone: o fone vem como texto livre. Número com mais de 13 dígitos (dois números no mesmo campo) ou sem DDD fica de fora.",
+    "API 2.0 ou v3: a v3 usa OAuth 2 (https://api-docs.erp.olist.com/documentacao/comecando/autenticacao.md, não lida). A documentação não diz que a 2.0 vai acabar. Escolhida a 2.0 porque a chave é um campo só para o dono colar.",
+    "Limites de chamadas da API 2.0 dependem do plano (https://api-docs.erp.olist.com/api-v2/limites.md, não lida). A receita não define por_segundo.",
+    "Suporte: o endereço da Central de Ajuda da Olist não foi aberto (veio de um resultado de busca), por isso o cartão fica sem link.",
+    "Busca antes de cadastrar cliente: a pesquisa de contatos é por nome ou código, não por e-mail. A receita pesquisa pelo nome (só os ativos) e casa pelo e-mail (quando os dois têm) ou pelo telefone em dígitos; sem nome, cadastra direto como \"Contato do WhatsApp\". A comparação só olha a 1ª página da pesquisa (100 homônimos)."
+  ],
+  "conferido_com_conta_real": false
+}

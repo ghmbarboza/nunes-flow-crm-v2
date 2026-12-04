@@ -1,0 +1,152 @@
+/* O quadro do funil: uma coluna por etapa, lado a lado, rolando de lado. Cada coluna
+   rola sozinha por dentro, e o topo dela (nome, números e o "+") fica parado. */
+
+.quadro {
+  display: flex;
+  gap: 16px;
+  min-width: 0;
+  /* Medida pelo useAlturaDoQuadro (do topo do quadro até o fim da tela); a reserva só
+     vale até a primeira medida. */
+  height: var(--altura-do-quadro, 70vh);
+  padding-bottom: 8px;
+  overflow-x: auto;
+}
+
+.coluna {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  width: 18rem;
+  min-height: 0;
+  border-radius: var(--via-r-controle, 10px);
+  transition: background-color var(--via-tr-estado);
+}
+
+.coluna[data-sobre] {
+  background: var(--via-canvas);
+}
+
+.topo {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 0 0 4px;
+}
+
+.nome {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  color: var(--via-tinta);
+  font-size: var(--via-fs-apoio);
+  font-weight: var(--via-peso-medio);
+}
+
+.nome > span:nth-child(2) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ponto {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.numero {
+  color: var(--via-tinta-3);
+  font-size: var(--via-fs-meta);
+  font-variant-numeric: tabular-nums;
+}
+
+.total {
+  flex: none;
+  margin: 0 0 8px;
+  padding: 0 4px;
+  color: var(--via-tinta-3);
+  font-size: var(--via-fs-meta);
+  font-variant-numeric: tabular-nums;
+}
+
+/* A parte da coluna que rola. A folga de 4px (a do anel de foco, --via-anel) deixa o
+   foco e o brilho do cartão à vista: sem ela, a borda da rolagem cortaria o contorno.
+   O espaço da barra fica guardado: no Windows, a barra que aparece estreitaria os cartões. */
+.rolagem {
+  flex: 1;
+  min-height: 0;
+  padding: var(--via-esp-1) var(--via-esp-1) var(--via-esp-2);
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+}
+
+/* No computador, chegar ao fim da coluna não rola a página. No celular, rola: o fim da
+   coluna sai de trás do dock, e o gesto de lado em cima de um cartão troca de coluna. */
+@media (min-width: 900px) {
+  .rolagem {
+    overscroll-behavior-y: contain;
+  }
+}
+
+.cartoes {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+}
+
+.vazia {
+  padding: 16px;
+  border: 1px dashed var(--via-linha-forte);
+  border-radius: var(--via-r-controle, 10px);
+  color: var(--via-tinta-3);
+  font-size: var(--via-fs-meta);
+  text-align: center;
+}
+
+/* "Carregando mais" e os erros da coluna (a primeira página, a seguinte), no fim dela. */
+.situacao {
+  padding: 0 var(--via-esp-1);
+  color: var(--via-tinta-2);
+  font-size: var(--via-fs-meta);
+  text-align: center;
+}
+
+.situacao:not(:empty) {
+  padding-top: var(--via-esp-3);
+}
+
+.mais {
+  display: flex;
+  justify-content: center;
+  padding-top: var(--via-esp-2);
+}
+
+/* O fim da coluna: quando chega perto da vista, a coluna busca os seguintes. */
+.sentinela {
+  height: 1px;
+}
+
+/* No celular, uma coluna por vez: ela ocupa quase a tela toda, e a ponta da próxima
+   fica à vista para dizer que há mais. O encaixe para a coluna sempre no começo. */
+@media (max-width: 899px) {
+  .quadro {
+    gap: 12px;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+  }
+
+  .coluna {
+    width: 85%;
+    scroll-snap-align: start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .coluna {
+    transition: none;
+  }
+}

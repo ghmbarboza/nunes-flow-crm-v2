@@ -1,0 +1,275 @@
+/* As peças da tela de IA (Configurações › IA): a pilha de seções, as grades de campos,
+   o rótulo dos Select e dos interruptores e as células das listas. Só tokens --via-*. */
+
+/* As seções de uma aba, empilhadas. */
+.secoes {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--via-esp-6);
+  min-width: 0;
+}
+
+/* Uma seção de lista: o topo e a Tabela, sem caixa (abaixo de 900 px a Tabela vira cartão). */
+.secaoDeLista {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--via-esp-4);
+  min-width: 0;
+}
+
+/* Campos lado a lado a partir de 640 px. */
+.grade {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--via-esp-4);
+  min-width: 0;
+}
+
+@media (min-width: 640px) {
+  .grade[data-colunas='2'] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .inteira {
+    grid-column: 1 / -1;
+  }
+}
+
+.pilha {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--via-esp-3);
+  min-width: 0;
+}
+
+.botoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--via-esp-3);
+}
+
+/* O botão que fecha a aba ("Salvar configuração"): no fim, à direita. */
+.fim {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--via-esp-3);
+}
+
+/* Fora de Personalidade e Comportamento, a frase que diz por que o salvar está ali. */
+.pendentes {
+  margin: 0;
+  color: var(--via-tinta-2);
+  font-size: var(--via-fs-apoio);
+}
+
+/* O prompt vazio não encolhe: com field-sizing, o rows não vale. Umas 6 linhas no mínimo
+   (6 linhas de texto, o recheio de cima e de baixo e a borda). */
+.prompt textarea {
+  min-height: calc(6 * var(--via-lh-corpo) * 1em + 2 * var(--via-esp-3) + 2px);
+}
+
+/* Rótulo de um Select ou de um grupo, no desenho do rótulo do Campo. */
+.campoDeEscolha {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--via-esp-2);
+  min-width: 0;
+}
+
+.rotulo {
+  color: var(--via-tinta);
+  font-size: var(--via-fs-apoio);
+  font-weight: var(--via-peso-medio);
+  line-height: var(--via-lh-ui);
+  letter-spacing: var(--via-ls-rotulo);
+}
+
+.texto {
+  margin: 0;
+  color: var(--via-tinta-2);
+  font-size: var(--via-fs-apoio);
+  line-height: var(--via-lh-ui);
+}
+
+.meta {
+  margin: 0;
+  color: var(--via-tinta-3);
+  font-size: var(--via-fs-meta);
+  line-height: var(--via-lh-ui);
+}
+
+.erro {
+  margin: 0;
+  color: var(--via-erro);
+  font-size: var(--via-fs-meta);
+  line-height: var(--via-lh-ui);
+}
+
+/* Interruptor com o texto ao lado: a linha toda é o alvo do toque. */
+.interruptor {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--via-esp-3);
+  min-height: 44px;
+  color: var(--via-tinta);
+  font-size: var(--via-fs-apoio);
+  line-height: var(--via-lh-ui);
+  cursor: pointer;
+}
+
+@media (min-width: 900px) {
+  .interruptor {
+    min-height: 40px;
+  }
+}
+
+/* Um dia do horário de atendimento: o interruptor, o começo e o fim. */
+.dia {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--via-esp-3);
+}
+
+.nomeDoDia {
+  min-width: 9.5rem;
+}
+
+.ate {
+  color: var(--via-tinta-3);
+  font-size: var(--via-fs-apoio);
+}
+
+/* Bolinha da cor da etapa. */
+.cor {
+  display: inline-block;
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+}
+
+.etapas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--via-esp-1) var(--via-esp-5);
+}
+
+/* O seletor das abas: no computador estreito ele rola de lado em vez de vazar. */
+.abas {
+  justify-self: start;
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.abas::-webkit-scrollbar {
+  display: none;
+}
+
+/* Células das listas. */
+.celulaDupla {
+  display: grid;
+  min-width: 0;
+  max-width: 36rem;
+  line-height: var(--via-lh-ui);
+}
+
+.celulaTitulo {
+  overflow: hidden;
+  color: var(--via-tinta);
+  font-weight: var(--via-peso-medio);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.celulaApoio {
+  display: -webkit-box;
+  overflow: hidden;
+  color: var(--via-tinta-3);
+  font-size: var(--via-fs-meta);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.selos {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--via-esp-1);
+}
+
+/* O texto do modelo aprovado, como ele vai para o cliente. */
+.modelo {
+  margin: 0;
+  padding: var(--via-esp-3);
+  border-radius: var(--via-r-item);
+  background: var(--via-canvas);
+  color: var(--via-tinta);
+  font-size: var(--via-fs-apoio);
+  line-height: var(--via-lh-ui);
+  white-space: pre-wrap;
+}
+
+/* Envio de arquivos: o input escondido, a caixa tracejada é o alvo. */
+.envio {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--via-esp-2);
+  min-height: 44px;
+  padding: var(--via-esp-3);
+  border: 1px dashed var(--via-borda-campo);
+  border-radius: var(--via-r-controle);
+  color: var(--via-tinta);
+  font-size: var(--via-fs-apoio);
+  text-align: center;
+  cursor: pointer;
+  transition:
+    background-color var(--via-tr-estado),
+    border-color var(--via-tr-estado);
+}
+
+.envio:hover {
+  border-color: var(--via-tinta);
+  background: var(--via-canvas);
+}
+
+.envio:focus-within {
+  outline: 2px solid var(--via-ciano-forte);
+  outline-offset: 2px;
+}
+
+.envio[data-desligado] {
+  cursor: progress;
+  opacity: 0.7;
+}
+
+@media (min-width: 900px) {
+  .envio {
+    min-height: 40px;
+  }
+}
+
+/* Linha de busca: o campo cresce, o botão fica ao lado. */
+.busca {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--via-esp-3);
+}
+
+.busca > :first-child {
+  flex: 1 1 16rem;
+}
+
+/* Resultados da busca de teste. */
+.resultados {
+  display: grid;
+  gap: var(--via-esp-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}

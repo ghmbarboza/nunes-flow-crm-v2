@@ -1,0 +1,54 @@
+.avatar {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  overflow: hidden;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  font-family: var(--via-fonte);
+  font-size: var(--via-fs-apoio);
+  font-weight: var(--via-peso-forte);
+  line-height: 1;
+  letter-spacing: var(--via-ls-sigla);
+  user-select: none;
+}
+
+.avatar[data-tamanho='p'] {
+  width: 32px;
+  height: 32px;
+  font-size: var(--via-fs-meta);
+}
+
+.avatar[data-tamanho='g'] {
+  width: var(--via-controle);
+  height: var(--via-controle);
+}
+
+/* A foto do próprio perfil (Seu perfil), onde a pessoa confere a foto que subiu. */
+.avatar[data-tamanho='gg'] {
+  width: 64px;
+  height: 64px;
+  font-size: var(--via-fs-cartao);
+}
+
+.avatar[data-tom='navy'] {
+  background: var(--via-tinta);
+  color: var(--via-tinta-inversa);
+}
+
+.avatar[data-tom='ciano'] {
+  background: var(--via-ciano-claro);
+  color: var(--via-tinta);
+}
+
+.avatar[data-tom='neutro'] {
+  background: var(--via-canvas);
+  color: var(--via-tinta-2);
+}
+
+.foto {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}

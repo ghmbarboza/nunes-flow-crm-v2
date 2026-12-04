@@ -1,0 +1,198 @@
+/* Configurações › API: as chaves, como usar e as últimas chamadas. As duas listas são
+   seções sem caixa (o topo e a Tabela, que vira cartão no celular); "Como usar" é um
+   Cartao do kit. Aqui ficam também o código dos exemplos, a linha do endereço e a grade
+   dos escopos da janela. */
+
+.secoes {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--via-esp-6);
+  min-width: 0;
+}
+
+/* Uma seção de lista: o topo e a Tabela, sem caixa. Dentro de um cartão, a lista do
+   celular (que já é um cartão) ficava cartão dentro de cartão. */
+.secaoDeLista {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--via-esp-4);
+  min-width: 0;
+}
+
+/* "Pode fazer": a célula da Tabela não quebra linha, e com muitas permissões o texto saía
+   da caixa. Aqui ele quebra, e a largura máxima segura a coluna. */
+.permissoes {
+  display: block;
+  min-width: 8rem;
+  max-width: 28rem;
+  padding-block: var(--via-esp-2);
+  line-height: var(--via-lh-ui);
+  white-space: normal;
+  text-wrap: pretty;
+}
+
+/* No celular, o detalhe da chave: o começo dela e o último uso numa linha (cortada com
+   reticências) e, embaixo, as permissões inteiras. */
+.detalheLinha {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.detalhePermissoes {
+  display: block;
+  white-space: normal;
+}
+
+/* A chamada e, embaixo, o erro dela enquanto a coluna Erro está fora da Tabela. */
+.chamada {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.erroDaChamada {
+  display: none;
+}
+
+/* Abaixo de 1440 px a coluna Erro sai (a tabela rolava de lado a 1280): o erro vem sob a
+   chamada, numa linha, com a largura presa para não alargar a coluna. */
+@media (max-width: 1439px) {
+  .erroDaChamada {
+    display: block;
+    max-width: 20rem;
+    overflow: hidden;
+    color: var(--via-tinta-2);
+    font-size: var(--via-fs-meta);
+    text-overflow: ellipsis;
+  }
+}
+
+.texto {
+  margin: 0;
+  color: var(--via-tinta-2);
+  font-size: var(--via-fs-apoio);
+  line-height: var(--via-lh-corpo);
+}
+
+.mono {
+  font-family: var(--via-fonte-mono);
+  font-size: var(--via-fs-meta);
+  overflow-wrap: anywhere;
+}
+
+/* O endereço base e o copiar, na mesma linha quando cabe. */
+.linhaDoEndereco {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--via-esp-2) var(--via-esp-3);
+  min-width: 0;
+}
+
+.endereco {
+  min-width: 0;
+  padding: var(--via-esp-2) var(--via-esp-3);
+  border-radius: var(--via-r-item);
+  background: var(--via-canvas);
+  color: var(--via-tinta);
+  font-family: var(--via-fonte-mono);
+  font-size: var(--via-fs-meta);
+  overflow-wrap: anywhere;
+}
+
+/* Um exemplo: o título e o copiar em cima, o código embaixo. */
+.exemplo {
+  display: grid;
+  gap: var(--via-esp-2);
+  min-width: 0;
+}
+
+.exemploTopo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--via-esp-2);
+}
+
+.exemploTitulo {
+  margin: 0;
+  color: var(--via-tinta);
+  font-size: var(--via-fs-apoio);
+  font-weight: var(--via-peso-forte);
+  line-height: var(--via-lh-ui);
+}
+
+/* Código: rola de lado no celular, sem quebrar o comando. */
+.codigo {
+  margin: 0;
+  overflow-x: auto;
+  padding: var(--via-esp-3) var(--via-esp-4);
+  border-radius: var(--via-r-item);
+  background: var(--via-canvas);
+  color: var(--via-tinta);
+  font-family: var(--via-fonte-mono);
+  font-size: var(--via-fs-meta);
+  line-height: var(--via-lh-corpo);
+  white-space: pre;
+}
+
+/* A chave criada: inteira, quebrando onde precisar (ela é uma palavra só). */
+.chave {
+  margin: 0;
+  padding: var(--via-esp-3) var(--via-esp-4);
+  border-radius: var(--via-r-item);
+  background: var(--via-canvas);
+  color: var(--via-tinta);
+  font-family: var(--via-fonte-mono);
+  font-size: var(--via-fs-meta);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+/* A pilha da janela da chave. */
+.formulario {
+  display: grid;
+  gap: var(--via-esp-4);
+  min-width: 0;
+}
+
+/* Os escopos da janela: a legenda no desenho do rótulo do Campo. */
+.escopos {
+  display: grid;
+  gap: var(--via-esp-2);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.escopos > legend {
+  margin-bottom: var(--via-esp-1);
+  padding: 0;
+}
+
+.grade {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--via-esp-1) var(--via-esp-2);
+}
+
+@media (min-width: 640px) {
+  .grade {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.escopo {
+  color: var(--via-tinta);
+  font-size: var(--via-fs-apoio);
+  line-height: var(--via-lh-ui);
+}
+
+.rodape {
+  margin: 0;
+  color: var(--via-tinta-2);
+  font-size: var(--via-fs-meta);
+}

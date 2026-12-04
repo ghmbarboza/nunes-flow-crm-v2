@@ -1,0 +1,282 @@
+.campo {
+  display: grid;
+  /* minmax(0, 1fr): o <input> tem largura intrínseca e, numa coluna automática,
+     empurrava o campo para fora da tela de 390px. */
+  grid-template-columns: minmax(0, 1fr);
+  /* Numa grade de duas colunas, o campo ao lado de um com dica ou erro estica até a
+     altura dele: sem isto, a caixa do campo crescia junto e ficava mais alta que a vizinha. */
+  align-content: start;
+  gap: var(--via-esp-2);
+}
+
+.topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--via-esp-1) var(--via-esp-3);
+}
+
+.rotulo {
+  color: var(--via-tinta);
+  font-size: var(--via-fs-apoio);
+  font-weight: var(--via-peso-medio);
+  line-height: var(--via-lh-ui);
+  letter-spacing: var(--via-ls-rotulo);
+}
+
+/* A caixa desenha borda, foco e erro; o <input> de dentro é transparente. Assim o
+   anel envolve o controle inteiro, inclusive o botão de mostrar a senha. */
+.caixa {
+  display: flex;
+  align-items: center;
+  min-height: var(--via-controle-campo);
+  padding: 0 var(--via-esp-5);
+  border: 1px solid var(--via-borda-campo);
+  border-radius: var(--via-r-controle);
+  background: var(--via-branco);
+  transition:
+    border-color var(--via-tr-estado),
+    box-shadow var(--via-tr-estado);
+}
+
+.caixa[data-com-sufixo] {
+  padding-right: 1px;
+}
+
+.caixa[data-com-prefixo] {
+  gap: var(--via-esp-2);
+  padding-left: var(--via-esp-4);
+}
+
+.prefixo {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  color: var(--via-tinta-3);
+  font-size: var(--via-fs-campo);
+}
+
+/* Curta: CEP, data, código. 12ch da fonte do campo mais o recheio da pílula. */
+.campo[data-largura='curta'] {
+  width: min(100%, calc(12ch + var(--via-esp-10)));
+}
+
+/* Rótulo só para leitor: continua na árvore e ligado ao campo pelo `for`. */
+.oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.caixa:hover {
+  border-color: var(--via-tinta-3);
+}
+
+.caixa:focus-within {
+  outline: 2px solid transparent;
+  border-color: var(--via-ciano-forte);
+  box-shadow: var(--via-anel);
+}
+
+.campo[data-invalido] .caixa {
+  border-color: var(--via-erro);
+}
+
+.campo[data-invalido] .caixa:focus-within {
+  box-shadow:
+    0 0 0 2px var(--via-branco),
+    0 0 0 4px var(--via-erro);
+}
+
+.entrada {
+  flex: 1;
+  min-width: 0;
+  height: calc(var(--via-controle-campo) - 2px);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--via-tinta);
+  font-family: var(--via-fonte);
+  font-size: var(--via-fs-campo);
+  letter-spacing: var(--via-ls-corpo);
+}
+
+/* O anel já está na caixa: o `input:focus-visible` da base do app não pinta um
+   segundo anel por dentro dela. Vem antes das regras de :autofill. */
+.entrada:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+/* O preenchimento automático do navegador pinta o campo; uma sombra interna branca
+   cobre essa pintura. Em regras separadas: um seletor desconhecido numa lista
+   derrubaria a regra inteira. */
+.entrada:-webkit-autofill {
+  box-shadow: 0 0 0 100px var(--via-branco) inset;
+  -webkit-text-fill-color: var(--via-tinta);
+  caret-color: var(--via-tinta);
+}
+
+.entrada:autofill {
+  box-shadow: 0 0 0 100px var(--via-branco) inset;
+  -webkit-text-fill-color: var(--via-tinta);
+  caret-color: var(--via-tinta);
+}
+
+.entrada::placeholder {
+  color: var(--via-tinta-3);
+}
+
+.caixa:has(.entrada:disabled),
+.caixa:has(.entrada:disabled):hover {
+  border-color: var(--via-linha-forte);
+  background: var(--via-canvas);
+}
+
+.erro,
+.dica {
+  margin: 0;
+  font-size: var(--via-fs-apoio);
+  line-height: var(--via-lh-ui);
+}
+
+.erro {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--via-esp-2);
+  color: var(--via-erro);
+  font-weight: var(--via-peso-medio);
+}
+
+.erro svg {
+  flex: none;
+  margin-top: 2px;
+}
+
+.dica {
+  color: var(--via-tinta-2);
+}
+
+/* Botão de mostrar a senha: pílula de 44 dentro da caixa de 48, com o texto
+   "Mostrar"/"Ocultar". */
+.alternar {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--via-controle);
+  height: var(--via-controle);
+  padding: 0 var(--via-esp-4);
+  border: 0;
+  border-radius: var(--via-r-controle);
+  background: transparent;
+  color: var(--via-tinta-2);
+  font-family: var(--via-fonte);
+  font-size: var(--via-fs-apoio);
+  font-weight: var(--via-peso-medio);
+  letter-spacing: var(--via-ls-rotulo);
+  cursor: pointer;
+  transition:
+    background-color var(--via-tr-estado),
+    color var(--via-tr-estado);
+}
+
+.alternar:hover {
+  background: var(--via-ciano-nevoa);
+  color: var(--via-tinta);
+}
+
+.alternar[data-visivel] {
+  color: var(--via-tinta);
+}
+
+.alternar:focus-visible {
+  outline: 2px solid transparent;
+  box-shadow: var(--via-anel);
+}
+
+/* O gatilho do Select de formulário (rótulo em cima): a caixa do campo, com o texto à
+   esquerda, numa linha, cortado com reticências. A classe dobrada vence as utilidades
+   do shadcn (h-10, px-3, text-sm, rounded-md, border-input), qualquer que seja a ordem
+   das folhas. */
+.gatilho.gatilho {
+  gap: var(--via-esp-2);
+  height: var(--via-controle-campo);
+  min-height: var(--via-controle-campo);
+  padding: 0 var(--via-esp-4) 0 var(--via-esp-5);
+  border: 1px solid var(--via-borda-campo);
+  border-radius: var(--via-r-controle);
+  background: var(--via-branco);
+  color: var(--via-tinta);
+  font-family: var(--via-fonte);
+  font-size: var(--via-fs-campo);
+  letter-spacing: var(--via-ls-corpo);
+  text-align: left;
+  box-shadow: none;
+  transition:
+    border-color var(--via-tr-estado),
+    box-shadow var(--via-tr-estado);
+}
+
+.gatilho.gatilho > span {
+  display: block;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.gatilho.gatilho[data-placeholder] > span {
+  color: var(--via-tinta-3);
+}
+
+.gatilho.gatilho:enabled:hover {
+  border-color: var(--via-tinta-3);
+  background: var(--via-branco);
+}
+
+.gatilho.gatilho:focus,
+.gatilho.gatilho:focus-visible {
+  outline: 2px solid transparent;
+  border-color: var(--via-ciano-forte);
+  box-shadow: var(--via-anel);
+}
+
+.gatilho.gatilho:disabled {
+  border-color: var(--via-linha-forte);
+  background: var(--via-canvas);
+}
+
+/* Escolha com erro (o `CampoDeEscolha` com `erro`; o gatilho leva aria-invalid): a borda e
+   o anel do erro, iguais aos da caixa do Campo. */
+.gatilho.gatilho[aria-invalid='true'] {
+  border-color: var(--via-erro);
+}
+
+/* O hover da escolha (`:enabled:hover`) tem um seletor a mais que a regra de cima: sem
+   esta, a borda vermelha some com o mouse em cima. */
+.gatilho.gatilho[aria-invalid='true']:enabled:hover {
+  border-color: var(--via-erro);
+}
+
+.gatilho.gatilho[aria-invalid='true']:focus,
+.gatilho.gatilho[aria-invalid='true']:focus-visible {
+  border-color: var(--via-erro);
+  box-shadow:
+    0 0 0 2px var(--via-branco),
+    0 0 0 4px var(--via-erro);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gatilho.gatilho,
+  .caixa,
+  .alternar {
+    transition: none;
+  }
+}

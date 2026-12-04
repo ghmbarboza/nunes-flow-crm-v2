@@ -1,0 +1,140 @@
+/* A entrada das Configurações: os grupos, cada item num cartão (computador) ou numa
+   linha da lista do grupo (abaixo de 900 px). Só tokens --via-*. */
+
+.grupo {
+  display: grid;
+  gap: var(--via-esp-3);
+  min-width: 0;
+}
+
+/* O título do grupo: o rótulo do grupo do menu lateral, um tom acima para abrir a seção. */
+.tituloDoGrupo {
+  margin: 0;
+  color: var(--via-tinta-2);
+  font-size: var(--via-fs-apoio);
+  font-weight: var(--via-peso-forte);
+  line-height: var(--via-lh-ui);
+  letter-spacing: var(--via-ls-rotulo);
+}
+
+/* ---------- computador: um cartão por item ---------- */
+
+.grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: var(--via-esp-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* O cartão ocupa a célula inteira: os da mesma linha ficam da mesma altura. */
+.celula {
+  display: grid;
+  min-width: 0;
+}
+
+.corpo {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--via-esp-3);
+  min-width: 0;
+}
+
+.icone {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--via-r-item);
+  background: var(--via-canvas);
+  color: var(--via-tinta);
+}
+
+.textos {
+  display: grid;
+  flex: 1 1 auto;
+  gap: 2px;
+  min-width: 0;
+}
+
+.titulo {
+  color: var(--via-tinta);
+  font-size: var(--via-fs-corpo);
+  font-weight: var(--via-peso-forte);
+  line-height: var(--via-lh-ui);
+}
+
+.descricao {
+  color: var(--via-tinta-2);
+  font-size: var(--via-fs-apoio);
+  line-height: var(--via-lh-ui);
+  text-wrap: pretty;
+}
+
+/* ---------- celular: a lista do grupo num cartão ---------- */
+
+.lista {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border-radius: var(--via-r-card);
+  background: var(--via-branco);
+  box-shadow: var(--via-sombra-card);
+  list-style: none;
+}
+
+.lista > li + li {
+  border-top: 1px solid var(--via-linha);
+}
+
+.linha {
+  display: flex;
+  align-items: center;
+  gap: var(--via-esp-3);
+  min-height: 64px;
+  padding: var(--via-esp-3) var(--via-esp-3) var(--via-esp-3) var(--via-esp-4);
+  color: var(--via-tinta);
+  text-decoration: none;
+  transition: background-color var(--via-tr-estado);
+}
+
+.linha:hover {
+  background: var(--via-canvas);
+}
+
+.linha:focus-visible {
+  outline: 2px solid transparent;
+  box-shadow: var(--via-anel-dentro);
+}
+
+.linha:active {
+  background: var(--via-linha);
+}
+
+.linha .icone {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--via-r-mini);
+}
+
+.linha .titulo {
+  font-weight: var(--via-peso-medio);
+}
+
+.linha .descricao {
+  color: var(--via-tinta-3);
+  font-size: var(--via-fs-meta);
+}
+
+.seta {
+  flex: none;
+  color: var(--via-tinta-3);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .linha {
+    transition: none;
+  }
+}

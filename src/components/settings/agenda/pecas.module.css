@@ -1,0 +1,126 @@
+/* As peças das telas de Agenda e Respostas rápidas que o kit não tem: o interruptor com
+   rótulo, o rótulo do Select, a grade de campos e a fila de botões. */
+
+/* Seções empilhadas da página do item. */
+.secoes {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--via-esp-6);
+  min-width: 0;
+}
+
+/* Subseção dentro de um cartão: a linha fina separa sem abrir outro cartão. */
+.subsecao {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--via-esp-4);
+  min-width: 0;
+  padding-top: var(--via-esp-5);
+  border-top: 1px solid var(--via-linha);
+}
+
+/* Os campos lado a lado no computador; um embaixo do outro no celular. */
+.grade {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--via-esp-4);
+}
+
+@media (min-width: 640px) {
+  .grade[data-colunas='2'] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .grade[data-colunas='3'] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* O salvar da seção, no fim dela. */
+.botoes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--via-esp-3);
+}
+
+/* O interruptor com o rótulo ao lado. O Switch tem 24 de altura: a linha dá o alvo de
+   44 no toque (40 no computador). */
+.interruptor {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--via-esp-3);
+  min-height: 44px;
+  padding-top: 10px;
+}
+
+@media (min-width: 900px) {
+  .interruptor {
+    min-height: 40px;
+    padding-top: 8px;
+  }
+}
+
+.interruptorTextos {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.rotulo {
+  color: var(--via-tinta);
+  font-size: var(--via-fs-apoio);
+  font-weight: var(--via-peso-medio);
+  line-height: var(--via-lh-ui);
+  letter-spacing: var(--via-ls-rotulo);
+  cursor: pointer;
+}
+
+.dica {
+  margin: 0;
+  color: var(--via-tinta-2);
+  font-size: var(--via-fs-apoio);
+  line-height: var(--via-lh-ui);
+}
+
+/* Grupo de escolhas (dias, canais): a legenda no desenho do rótulo do Campo. */
+.grupo {
+  display: grid;
+  gap: var(--via-esp-2);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.grupo > legend {
+  margin-bottom: var(--via-esp-2);
+  padding: 0;
+}
+
+.dias {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--via-esp-2);
+}
+
+/* O estado do calendário e o e-mail da conta, numa linha que quebra no celular. */
+.situacao {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--via-esp-1) var(--via-esp-3);
+  color: var(--via-tinta-2);
+  font-size: var(--via-fs-apoio);
+}
+
+.conta {
+  overflow-wrap: anywhere;
+}
+
+/* Variável de texto ({{contact.first_name}}): mono, sem fundo de destaque. */
+.variavel {
+  font-family: var(--via-fonte-mono);
+  font-size: 0.92em;
+  overflow-wrap: anywhere;
+}

@@ -1,0 +1,39 @@
+{
+  "versao": 1,
+  "nome": "Webhook genérico · envelope inteiro para uma URL",
+  "auth": { "tipo": "nenhuma" },
+  "eventos": {
+    "deal.won": [
+      {
+        "id": "enviar",
+        "metodo": "POST",
+        "url": "https://hooks.exemplo.com.br/flowcrm",
+        "headers": { "X-Origem": "flowcrm", "X-Evento": "= evento.event" },
+        "corpo": "= evento",
+        "idempotencia": "X-Idempotency-Key"
+      }
+    ],
+    "contact.updated": [
+      {
+        "id": "enviar",
+        "metodo": "POST",
+        "url": "https://hooks.exemplo.com.br/flowcrm",
+        "headers": { "X-Origem": "flowcrm", "X-Evento": "= evento.event" },
+        "corpo": {
+          "quando": "= evento.occurred_at",
+          "nome": "= evento.data.contact.name",
+          "email": "= evento.data.contact.email",
+          "whatsapp": "= $telefone(evento.data.contact.whatsapp)",
+          "empresa": "= evento.data.contact.company.name"
+        }
+      }
+    ]
+  },
+  "teste": {
+    "evento": "deal.won",
+    "data": {
+      "deal": { "id": "teste-1", "title": "Plano anual (teste)", "value": 4500, "status": "won", "stage": { "id": "s9", "name": "Fechamento" } },
+      "contact": { "id": "c1", "name": "Maria Souza", "email": "maria@empresa.com", "whatsapp": "5511999998888", "company": { "name": "Empresa X" } }
+    }
+  }
+}

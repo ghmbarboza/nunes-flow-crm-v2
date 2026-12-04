@@ -1,0 +1,188 @@
+.cartao {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--via-esp-4);
+  min-width: 0;
+  padding: var(--via-pad-card);
+  border-radius: var(--via-r-card);
+  background: var(--via-branco);
+  color: var(--via-tinta);
+  /* Conteúdo absoluto (selo no canto) não escapa da pilha do card. */
+  isolation: isolate;
+  box-shadow: var(--via-sombra-card);
+  text-decoration: none;
+}
+
+.cartao[data-raio='painel'] {
+  border-radius: var(--via-r-painel);
+}
+
+.cartao[data-recheio='compacto'] {
+  padding: var(--via-pad-card-compacto);
+}
+
+.cartao[data-recheio='nenhum'] {
+  padding: 0;
+  overflow: hidden;
+}
+
+/* Bloco dentro de outro card: tom recuado, sem sombra (card dentro de card não). */
+.cartao[data-tom='canvas'] {
+  background: var(--via-canvas);
+  box-shadow: none;
+}
+
+.cartao[data-tom='ciano'] {
+  background: var(--via-ciano-claro);
+  box-shadow: none;
+}
+
+/* Raio aninhado: dentro de um card com folga de 8, o bloco fica em 20 − 8 = 12. */
+.cartao .cartao[data-tom='canvas'],
+.cartao .cartao[data-tom='ciano'] {
+  border-radius: var(--via-r-item);
+}
+
+@supports (corner-shape: squircle) {
+  .cartao {
+    corner-shape: squircle;
+  }
+}
+
+/* Card que é link inteiro: ganha a sombra do que flutua, sem sair do lugar (nada se
+   mexe no hover nem no clique). */
+.cartao[data-interativo] {
+  transition: box-shadow var(--via-tr-toque);
+}
+
+.cartao[data-interativo]:hover {
+  box-shadow: var(--via-sombra-flutuante);
+}
+
+.cartao:focus-visible {
+  outline: 2px solid transparent;
+  box-shadow: var(--via-anel), var(--via-sombra-card);
+}
+
+.cartao[data-interativo]:focus-visible {
+  box-shadow: var(--via-anel), var(--via-sombra-flutuante);
+}
+
+.cartao[data-interativo]:active {
+  box-shadow: var(--via-sombra-card);
+}
+
+.itemLista {
+  display: grid;
+  list-style: none;
+}
+
+/* ---------- topo ---------- */
+
+.topo {
+  display: flex;
+  /* Título longo em card estreito: a ação desce para a linha de baixo. */
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--via-esp-4);
+  min-width: 0;
+}
+
+.topo:has(> .passo) {
+  justify-content: flex-start;
+  column-gap: var(--via-esp-3);
+}
+
+/* Passo: círculo de 28 alinhado pela primeira linha do título (17 × 1,3 ≈ 22). */
+.passo {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin-top: -3px;
+  border-radius: 50%;
+  background: var(--via-canvas);
+  color: var(--via-tinta-3);
+  font-family: var(--via-fonte-mono);
+  font-size: var(--via-fs-meta);
+  font-weight: var(--via-peso-forte);
+  font-variant-numeric: tabular-nums;
+}
+
+.passo[data-estado='atual'] {
+  background: var(--via-ciano-claro);
+  color: var(--via-tinta);
+}
+
+.passo[data-estado='feito'] {
+  background: var(--via-menta);
+  color: var(--via-sucesso);
+}
+
+.textos {
+  display: grid;
+  flex: 1 1 12rem;
+  gap: var(--via-esp-1);
+  min-width: 0;
+}
+
+.meta {
+  margin: 0;
+  color: var(--via-tinta-3);
+  font-size: var(--via-fs-meta);
+  font-weight: var(--via-peso-medio);
+  line-height: var(--via-lh-ui);
+  letter-spacing: var(--via-ls-rotulo);
+}
+
+/* No fundo ciano claro o `--via-tinta-3` fica em 4,48:1: lá a meta sobe um tom. */
+.cartao[data-tom='ciano'] .meta {
+  color: var(--via-tinta-2);
+}
+
+.titulo {
+  margin: 0;
+  color: var(--via-tinta);
+  font-family: var(--via-fonte);
+  font-size: var(--via-fs-cartao);
+  font-weight: var(--via-peso-forte);
+  line-height: var(--via-lh-cartao);
+  letter-spacing: var(--via-ls-cartao);
+  text-wrap: balance;
+}
+
+.apoio {
+  margin: 0;
+  color: var(--via-tinta-2);
+  font-size: var(--via-fs-apoio);
+  line-height: var(--via-lh-ui);
+  text-wrap: pretty;
+}
+
+.acao {
+  display: flex;
+  flex: none;
+  align-items: center;
+  margin-left: auto;
+  gap: var(--via-esp-2);
+}
+
+@media (max-width: 599px) {
+  .cartao {
+    padding: var(--via-pad-card-compacto);
+  }
+
+  .cartao[data-recheio='nenhum'] {
+    padding: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cartao[data-interativo] {
+    transition: none;
+  }
+}

@@ -1,0 +1,1056 @@
+/* =============================================================================
+   A assistente: o botão do canto (o rosto dela) e o painel "Sua assistente", que
+   nasce do círculo do canto. Lê só os tokens --via-* (src/styles/jornada.css), com
+   uma exceção: a sombra a mais do hover e do foco do canto, rgba(10, 31, 59, 0.35)
+   (o navy a 35%), vai solta, sem token. O guia do tour (Tour.module.css) repete a
+   mesma, para a troca entre os dois não piscar.
+   ============================================================================= */
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- o botão do canto ----------
+   Embaixo, à direita: no computador em right 16 / bottom 16; no celular, acima do dock.
+   Sem animação de entrada: ele sempre substitui o guia do tour ou o painel no mesmo
+   ponto. Acima do conteúdo e do dock, abaixo dos diálogos.
+   O rosto (52) enche o botão. A borda branca de 2 px é um anel de sombra (56 à vista),
+   não `border`: a caixa continua com 52 (LADO_DO_CANTO, o círculo do painel, a folga
+   do convite). O guia do tour usa o mesmo anel, a mesma sombra e o mesmo fundo
+   (Tour.module.css): na casa, a troca entre os dois não pisca. */
+
+.canto {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: calc(var(--via-z-dock) + 1);
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  /* branco por baixo da foto: o botão não fica vazio enquanto ela não pinta */
+  background: var(--via-branco);
+  box-shadow: 0 0 0 2px var(--via-branco), var(--via-sombra-flutuante);
+  cursor: pointer;
+  transition:
+    opacity var(--via-t-toque) var(--via-ease-out),
+    box-shadow var(--via-tr-estado);
+}
+
+/* No hover a sombra cresce; o anel branco fica. */
+.canto:hover {
+  box-shadow: 0 0 0 2px var(--via-branco), var(--via-sombra-flutuante), 0 10px 24px -10px rgba(10, 31, 59, 0.35);
+}
+
+/* Ao apertar, a sombra baixa: sem escala, o rosto não sai do lugar. */
+.canto:active {
+  box-shadow: 0 0 0 2px var(--via-branco), var(--via-sombra-card);
+}
+
+/* O foco soma o anel ciano à sombra do hover (o --via-anel já começa pelo branco). */
+.canto:focus-visible {
+  outline: 2px solid transparent;
+  box-shadow: var(--via-anel), var(--via-sombra-flutuante), 0 10px 24px -10px rgba(10, 31, 59, 0.35);
+}
+
+/* Escondido pela rolagem (celular): some e sai do Tab depois do esmaecer. */
+.canto[data-escondido] {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity var(--via-t-toque) var(--via-ease-out),
+    visibility 0s linear var(--via-t-toque);
+}
+
+/* O que mora no mesmo canto (o "Ver o guia em vídeo") sobe e fica acima do botão,
+   só enquanto ele está na tela: 16 + 52 + 12 de folga. Sem o botão (onboarding,
+   conexão), o guia fica no lugar dele. */
+:global(body:has(#canto-assistente)) :global([data-acima-do-canto]) {
+  bottom: 80px;
+}
+
+/* O convite do canto mora no mesmo lugar (ao lado do botão no computador, acima dele no
+   celular): enquanto ele está na tela, o guia em vídeo espera. Com "Agora não", volta. */
+:global(body:has([data-convite-do-canto])) :global([data-acima-do-canto]) {
+  display: none;
+}
+
+/* O ponto de novidade, com anel branco. Ele fica sobre o claro (o rosto e a página),
+   então é o ciano forte, o de indicador sobre o branco (a regra do ciano, jornada.css). */
+.cantoPonto {
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--via-ciano-forte);
+  box-shadow: 0 0 0 2px var(--via-branco);
+  animation: selo-entra 0.5s var(--via-ease-spring) 0.5s backwards;
+}
+
+/* O número do Seu dia, no lugar do ponto: navy com o texto branco (o ciano é só
+   detalhe, nunca texto) e o mesmo anel branco. Cresce para o "9+" sem cobrir o rosto. */
+.cantoNumero {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  display: grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: var(--via-r-pilula);
+  background: var(--via-tinta);
+  box-shadow: 0 0 0 2px var(--via-branco);
+  color: var(--via-tinta-inversa);
+  font-size: var(--via-fs-micro);
+  font-weight: var(--via-peso-forte);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+/* A mola só na primeira aparição da carga (BotaoDoCanto marca com data-entra): nas voltas
+   do botão (o painel, o tour, o voo), o número já estava lá e não pula de novo. */
+.cantoNumero[data-entra] {
+  animation: selo-entra 0.5s var(--via-ease-spring) backwards;
+}
+
+/* ---------- o painel ---------- */
+
+.painel {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  width: min(420px, calc(100% - 32px));
+  height: min(720px, calc(100% - 32px));
+  overflow: hidden;
+  border-radius: var(--via-r-painel);
+  background: var(--via-branco);
+  box-shadow: inset 0 0 0 1px var(--via-linha), var(--via-sombra-flutuante);
+  color: var(--via-tinta);
+  outline: none;
+  transition:
+    width var(--via-t-revelar) var(--via-ease-out),
+    height var(--via-t-revelar) var(--via-ease-out);
+}
+
+/* Expandido: o mesmo painel, maior, ancorado no mesmo canto. */
+.grande {
+  width: min(760px, calc(100% - 32px));
+  height: calc(100% - 32px);
+}
+
+.abrindo {
+  animation: painel-abre 0.52s var(--via-ease-out) backwards;
+}
+
+/* Saída: fica no círculo branco do canto até sair da tela. */
+.fechando {
+  animation: painel-fecha 0.36s var(--via-ease-travessia) forwards;
+}
+
+.abrindo .dentro {
+  animation: aparece 0.26s var(--via-ease-out) 0.2s backwards;
+}
+
+.fechando .dentro {
+  opacity: 0;
+  transition: opacity 0.08s;
+}
+
+.dentro {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+/* ---------- cabeçalho ---------- */
+
+.cab {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 16px 12px;
+  border-bottom: 1px solid var(--via-linha);
+}
+
+.cabTexto {
+  flex: 1;
+  min-width: 0;
+}
+
+.cab h2 {
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--via-fs-cartao);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: var(--via-ls-cartao);
+}
+
+.cab p {
+  margin: 2px 0 0;
+  font-size: 0.84375rem;
+  line-height: 1.4;
+  color: var(--via-tinta-2);
+}
+
+.cabAcoes {
+  display: flex;
+  flex: none;
+  gap: 4px;
+}
+
+/* Ações do cabeçalho: 44 sobre o canvas, hover névoa. */
+.cab .cabAcoes .acaoCab {
+  background: var(--via-canvas);
+  color: var(--via-tinta);
+}
+
+.cab .cabAcoes .acaoCab:hover:not(:disabled) {
+  background: var(--via-ciano-nevoa);
+  color: var(--via-tinta);
+}
+
+.cab .cabAcoes .acaoCab:active:not(:disabled),
+.cab .cabAcoes .acaoCab[aria-pressed='true'] {
+  background: var(--via-ciano-claro);
+  color: var(--via-tinta);
+}
+
+/* ---------- rolo ---------- */
+
+.rolo {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  padding: 0 20px 12px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  /* sem o espaço reservado, as falas da direita andam quando a barra aparece */
+  scrollbar-gutter: stable;
+}
+
+/* boas-vindas */
+
+.boas {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 20px 4px 8px;
+}
+
+/* A tela inicial (sem conversa aberta): o Seu dia no topo e, logo abaixo, as
+   sugestões ou as boas-vindas. Um respiro só, o da tela inicial. */
+.inicio {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 20px 4px 8px;
+}
+
+.inicio > .boas {
+  padding: 0;
+}
+
+/* Um fio separa a parte de baixo do Seu dia. Enquanto as conversas chegam, ela é só
+   um espaço, sem o fio. */
+.inicio > .boas:not([aria-busy]) {
+  padding-top: 20px;
+  border-top: 1px solid var(--via-linha);
+}
+
+/* Abaixo do Seu dia, o título das boas-vindas é o de uma seção, não o protagonista. */
+.inicio .saudacao {
+  font-size: var(--via-fs-cartao);
+  line-height: var(--via-lh-cartao);
+  letter-spacing: var(--via-ls-cartao);
+}
+
+.saudacao {
+  margin: 0;
+  font-size: var(--via-fs-destaque);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: var(--via-ls-destaque);
+  text-wrap: balance;
+}
+
+.corpo {
+  margin: 0;
+  font-size: var(--via-fs-corpo);
+  line-height: 1.6;
+  color: var(--via-tinta-2);
+  text-wrap: pretty;
+}
+
+.sugestoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.sugestao {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid var(--via-linha-forte);
+  border-radius: 22px;
+  background: var(--via-branco);
+  color: var(--via-tinta);
+  font-size: 0.84375rem;
+  font-weight: 500;
+  line-height: 1.35;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--via-tr-estado);
+  animation: sobe 0.32s var(--via-ease-out) backwards;
+}
+
+.sugestao:nth-child(2) { animation-delay: 60ms; }
+.sugestao:nth-child(3) { animation-delay: 120ms; }
+.sugestao:nth-child(n + 4) { animation-delay: 180ms; }
+
+.sugestao:hover:not(:disabled) {
+  background: var(--via-ciano-nevoa);
+}
+
+/* Ao apertar, só a cor muda. */
+.sugestao:active:not(:disabled) {
+  background: var(--via-ciano-claro);
+}
+
+.sugestao:disabled {
+  color: var(--via-tinta-3);
+  cursor: not-allowed;
+}
+
+/* ---------- conversa ---------- */
+
+.conversa {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 12px;
+}
+
+.conversaTopo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 8px;
+}
+
+.conversaTitulo {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  font-size: var(--via-fs-meta);
+  font-weight: 500;
+  color: var(--via-tinta-3);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lista {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.msg {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  max-width: min(88%, 40rem);
+  animation: msg-entra 0.45s var(--via-ease-out) backwards;
+}
+
+.turno {
+  margin-top: 18px;
+}
+
+.turno:first-child {
+  margin-top: 0;
+}
+
+.eu {
+  align-self: flex-end;
+  align-items: flex-end;
+  animation-name: msg-entra-eu;
+}
+
+.dela {
+  align-self: flex-start;
+  /* tabela e código da resposta usam a largura toda */
+  max-width: 100%;
+}
+
+.autor {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 0.84375rem;
+  font-weight: 500;
+  color: var(--via-tinta-3);
+}
+
+/* O rosto pequeno sobre o branco (a marca de autor e a barra do show): o fundo da foto
+   é quase branco e some no branco, então um anel fino marca a borda. */
+.rostoNoBranco {
+  box-shadow: 0 0 0 1px var(--via-linha);
+}
+
+.bolha {
+  max-width: 52ch;
+  margin: 0;
+  padding: 12px 16px;
+  border-radius: 20px 20px 6px 20px;
+  background: var(--via-tinta);
+  color: var(--via-tinta-inversa);
+  font-size: var(--via-fs-corpo);
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.texto {
+  min-width: 0;
+  max-width: 100%;
+  color: var(--via-tinta);
+}
+
+/* O markdown de hoje, no corpo da assistente: 16/1.6, links navy sublinhados. */
+.texto > div {
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.texto a {
+  color: var(--via-tinta);
+  text-decoration: underline;
+  text-decoration-color: var(--via-ciano-forte);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+.texto a:hover {
+  text-decoration-color: var(--via-tinta);
+}
+
+.texto a:focus-visible {
+  outline: 2px solid transparent;
+  border-radius: 4px;
+  box-shadow: var(--via-anel);
+}
+
+.erro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: var(--via-r-item);
+  background: var(--via-erro-claro);
+}
+
+.erroTexto {
+  margin: 0;
+  font-size: var(--via-fs-corpo);
+  line-height: 1.5;
+  color: var(--via-tinta);
+}
+
+.copiar {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 4px 10px;
+  border: 0;
+  border-radius: var(--via-r-pilula);
+  background: transparent;
+  color: var(--via-tinta-2);
+  font-size: var(--via-fs-meta);
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color var(--via-tr-estado), color var(--via-tr-estado);
+}
+
+.dela .copiar {
+  margin-left: -10px;
+}
+
+.copiar:hover {
+  background: var(--via-canvas);
+  color: var(--via-tinta);
+}
+
+.copiar:active {
+  background: var(--via-ciano-claro);
+}
+
+.pontos {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  height: 26px;
+}
+
+.pontos i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--via-tinta-3);
+  animation: ponto 1.1s var(--via-ease) infinite;
+}
+
+.pontos i:nth-child(2) { animation-delay: 0.14s; }
+.pontos i:nth-child(3) { animation-delay: 0.28s; }
+
+/* ---------- conversas anteriores ---------- */
+
+.historico {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 16px;
+}
+
+.historicoTitulo {
+  margin: 0;
+  font-size: var(--via-fs-cartao);
+  font-weight: 600;
+  letter-spacing: var(--via-ls-cartao);
+}
+
+.busca {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--via-borda-campo);
+  border-radius: var(--via-r-pilula);
+  background: var(--via-branco);
+  color: var(--via-tinta-3);
+  transition: border-color var(--via-tr-estado), box-shadow var(--via-tr-estado);
+}
+
+.busca:focus-within {
+  border-color: var(--via-ciano-forte);
+  box-shadow: var(--via-anel);
+}
+
+.busca input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--via-tinta);
+  font-size: var(--via-fs-campo);
+  outline: none;
+}
+
+.busca input::placeholder {
+  color: var(--via-tinta-3);
+}
+
+.historicoAviso {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 4px 0;
+  font-size: var(--via-fs-apoio);
+  color: var(--via-tinta-2);
+}
+
+.historicoLista {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.historicoItem {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.historicoAbrir {
+  display: flex;
+  flex: 1;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: var(--via-r-item);
+  background: transparent;
+  color: var(--via-tinta);
+  font-size: var(--via-fs-apoio);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--via-tr-estado);
+}
+
+.historicoAbrir:hover {
+  background: var(--via-ciano-nevoa);
+}
+
+.historicoAbrir:active {
+  background: var(--via-ciano-claro);
+}
+
+.historicoNome {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.historicoQuando {
+  flex: none;
+  font-size: var(--via-fs-meta);
+  font-variant-numeric: tabular-nums;
+  color: var(--via-tinta-3);
+}
+
+.apagar,
+.apagarConfirmar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  min-width: 44px;
+  height: 44px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: var(--via-r-item);
+  background: transparent;
+  color: var(--via-tinta-2);
+  font-size: var(--via-fs-meta);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--via-tr-estado), color var(--via-tr-estado);
+}
+
+.apagar:hover {
+  background: var(--via-canvas);
+  color: var(--via-tinta);
+}
+
+.apagarConfirmar {
+  background: var(--via-erro-claro);
+  color: var(--via-erro);
+}
+
+/* foco por dentro: os itens estão numa lista que rola */
+.historicoAbrir:focus-visible,
+.apagar:focus-visible,
+.apagarConfirmar:focus-visible,
+.copiar:focus-visible {
+  outline: 2px solid transparent;
+  box-shadow: var(--via-anel-dentro);
+}
+
+.sugestao:focus-visible {
+  outline: 2px solid transparent;
+  box-shadow: var(--via-anel);
+}
+
+/* ---------- campo de envio ---------- */
+
+.base {
+  flex: none;
+  padding: 12px 16px 16px;
+}
+
+.compositor {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  min-height: 56px;
+  padding: 6px 6px 6px 20px;
+  border: 1px solid var(--via-borda-campo);
+  border-radius: 28px;
+  background: var(--via-branco);
+  transition:
+    border-color var(--via-tr-estado),
+    box-shadow var(--via-tr-estado);
+}
+
+.compositor:hover {
+  border-color: var(--via-tinta-3);
+}
+
+.compositor:focus-within {
+  border-color: var(--via-ciano-forte);
+  box-shadow: var(--via-anel);
+}
+
+.entrada {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  max-height: 8rem;
+  padding: 10px 0;
+  border: 0;
+  background: transparent;
+  color: var(--via-tinta);
+  font-size: var(--via-fs-campo);
+  line-height: 1.5;
+  resize: none;
+  field-sizing: content;
+}
+
+.entrada::placeholder {
+  color: var(--via-tinta-3);
+}
+
+.entrada:focus,
+.entrada:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+.enviar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--via-tinta);
+  color: var(--via-tinta-inversa);
+  cursor: pointer;
+  transition: background-color var(--via-tr-estado);
+}
+
+/* o clique se marca só pela cor */
+.enviar:hover:not(:disabled),
+.enviar:active:not(:disabled) {
+  background: var(--via-navy-2);
+}
+
+.enviar:focus-visible {
+  outline: 2px solid transparent;
+  box-shadow: var(--via-anel);
+}
+
+.enviar:disabled {
+  background: var(--via-canvas);
+  color: var(--via-tinta-3);
+  cursor: not-allowed;
+}
+
+/* ---------- keyframes ---------- */
+
+@keyframes selo-entra {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* O painel nasce do círculo do botão: 26 px da borda direita e de baixo dele (os dois
+   em right 16 / bottom 16). No celular o painel cobre a tela, e o botão fica em
+   right 16 / bottom 100: o centro dele a 42 px da direita e 126 px do fim. O disco é
+   o branco do próprio painel: o rosto sai do canto e o branco cresce do lugar dele. */
+@keyframes painel-abre {
+  0% {
+    clip-path: circle(26px at calc(100% - 26px) calc(100% - 26px));
+  }
+  100% {
+    clip-path: circle(150% at calc(100% - 26px) calc(100% - 26px));
+  }
+}
+
+@keyframes painel-fecha {
+  0% {
+    clip-path: circle(150% at calc(100% - 26px) calc(100% - 26px));
+  }
+  100% {
+    clip-path: circle(26px at calc(100% - 26px) calc(100% - 26px));
+  }
+}
+
+@keyframes painel-abre-celular {
+  0% {
+    clip-path: circle(26px at calc(100% - 42px) calc(100% - 126px));
+  }
+  100% {
+    clip-path: circle(150% at calc(100% - 42px) calc(100% - 126px));
+  }
+}
+
+@keyframes painel-fecha-celular {
+  0% {
+    clip-path: circle(150% at calc(100% - 42px) calc(100% - 126px));
+  }
+  100% {
+    clip-path: circle(26px at calc(100% - 42px) calc(100% - 126px));
+  }
+}
+
+@keyframes aparece {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes sobe {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@keyframes msg-entra {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@keyframes msg-entra-eu {
+  from {
+    opacity: 0;
+    transform: translate(8px, 6px);
+  }
+}
+
+@keyframes ponto {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.45;
+  }
+  30% {
+    transform: translateY(-3px);
+    opacity: 1;
+  }
+}
+
+/* ---------- o show do cursor: a barra no lugar do painel ----------
+   Enquanto o cursor mexe na tela, o painel vira esta barra embaixo, no meio:
+   não cobre o que o cursor mostra. Acima do dock e do brilho de ação (9999,
+   sem clique), abaixo do cursor (10001). Texto navy; o ciano só no anel do foco. */
+
+.barra {
+  position: fixed;
+  left: 50%;
+  bottom: 16px;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: calc(100% - 32px);
+  padding: 8px 8px 8px 12px;
+  border-radius: var(--via-r-pilula);
+  background: var(--via-branco);
+  box-shadow: inset 0 0 0 1px var(--via-linha), var(--via-sombra-flutuante);
+  color: var(--via-tinta);
+  transform: translateX(-50%);
+}
+
+.barraTexto {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  font-size: var(--via-fs-apoio);
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+/* A legenda do passo e o aviso da recusa, abaixo da frase: navy, mais leves. */
+.barraLegenda,
+.barraAviso {
+  color: var(--via-tinta);
+  font-weight: 400;
+}
+
+.barraBotao:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.barraBotao {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--via-linha);
+  border-radius: var(--via-r-pilula);
+  background: var(--via-branco);
+  color: var(--via-tinta);
+  font-size: var(--via-fs-apoio);
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color var(--via-tr-estado);
+}
+
+.barraBotao:hover {
+  background: var(--via-navy-06);
+}
+
+.barraBotao:focus-visible {
+  outline: 2px solid transparent;
+  box-shadow: var(--via-anel);
+}
+
+/* O "Parar" é a saída: navy cheio. */
+.barraParar {
+  border-color: var(--via-tinta);
+  background: var(--via-tinta);
+  color: var(--via-tinta-inversa);
+}
+
+.barraParar:hover {
+  background: var(--via-navy-2);
+}
+
+/* Com o painel aberto no meio do show ("Foi isto?" ou o Aplicar no computador). */
+.faixaDoShow {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 16px 8px;
+  padding: 10px 10px 10px 14px;
+  border-radius: var(--via-r-item);
+  background: var(--via-ciano-nevoa);
+  color: var(--via-tinta);
+}
+
+.faixaTexto {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  margin: 0;
+  font-size: var(--via-fs-apoio);
+  font-weight: 500;
+}
+
+.faixaAviso {
+  color: var(--via-tinta);
+  font-weight: 400;
+}
+
+/* Por que o último show parou (o prompt mudou na tela, por exemplo). */
+.avisoDoShow {
+  flex: none;
+  margin: 0 16px;
+  padding: 8px 12px;
+  border-radius: var(--via-r-item);
+  background: var(--via-navy-06);
+  color: var(--via-tinta);
+  font-size: var(--via-fs-apoio);
+}
+
+/* ---------- celular: acima do dock; o painel cobre a tela ---------- */
+
+@media (max-width: 899px) {
+  .canto {
+    bottom: 100px;
+  }
+
+  /* 100 + 52 + 12 */
+  :global(body:has(#canto-assistente)) :global([data-acima-do-canto]) {
+    bottom: 164px;
+  }
+
+  .painel,
+  .grande {
+    inset: 0;
+    width: auto;
+    height: auto;
+    border-radius: 0;
+    box-shadow: none;
+    transition: none;
+  }
+
+  .abrindo {
+    animation-name: painel-abre-celular;
+  }
+
+  .fechando {
+    animation-name: painel-fecha-celular;
+  }
+
+  .cab {
+    padding-top: max(16px, env(safe-area-inset-top));
+  }
+
+  .base {
+    padding-bottom: max(16px, env(safe-area-inset-bottom));
+  }
+
+  /* Acima do dock, na altura do botão do canto (que some durante o show). */
+  .barra {
+    bottom: 100px;
+    width: calc(100% - 32px);
+  }
+
+  .barraTexto {
+    flex: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .canto,
+  .painel,
+  .painel *,
+  .painel *::before,
+  .painel *::after,
+  .cantoPonto,
+  .cantoNumero {
+    animation-duration: 1ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    transition-delay: 0s !important;
+  }
+}

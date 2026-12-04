@@ -1,0 +1,263 @@
+/* =============================================================================
+   O conteúdo do cartão de conta: tela em coluna, cabeçalho (marca, título, subtítulo),
+   formulário, lista da senha nova e rodapé. O cartão, a sombra e o quadrado gigante são do
+   PalcoConta.module.css; o padding do cartão também.
+   ============================================================================= */
+
+.tela {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.cab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+  text-align: center;
+}
+
+/* A marca, pequena, acima do título. */
+.marca {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 6px;
+}
+
+.logo {
+  display: block;
+  width: auto;
+  height: 16px;
+}
+
+.titulo {
+  margin: 0;
+  color: var(--via-tinta);
+  font-size: var(--via-fs-destaque);
+  font-weight: var(--via-peso-forte);
+  line-height: var(--via-lh-titulo);
+  letter-spacing: var(--via-ls-destaque);
+  text-wrap: balance;
+  outline: none;
+}
+
+.sub {
+  max-width: 32ch;
+  margin: 0;
+  color: var(--via-tinta-2);
+  font-size: var(--via-fs-corpo);
+  line-height: var(--via-lh-corpo);
+  text-wrap: pretty;
+}
+
+.sub b {
+  color: var(--via-tinta);
+  font-weight: var(--via-peso-forte);
+  overflow-wrap: anywhere;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin: 0;
+}
+
+/* Com a lista da senha, o formulário fica mais junto: o cartão do Criar conta continua cabendo
+   numa tela de 800 px de altura. */
+.formLista {
+  gap: 16px;
+}
+
+/* Notebook de 800 px de altura: um pouco mais junto, para o pé do cartão não sair da tela. */
+@media (max-height: 820px) {
+  .formLista {
+    gap: 12px;
+  }
+}
+
+/* A lista da senha nova, logo sob o campo. Compacta: o cartão do palco tem altura justa, então
+   os itens quebram linha lado a lado. Só a cor muda quando um item marca. */
+.regras {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: -10px;
+}
+
+.regrasTitulo {
+  margin: 0;
+  color: var(--via-tinta-2);
+  font-size: var(--via-fs-meta);
+  font-weight: var(--via-peso-medio);
+  line-height: var(--via-lh-ui);
+}
+
+.regrasLista {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.regra {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--via-tinta-2);
+  font-size: var(--via-fs-meta);
+  line-height: var(--via-lh-ui);
+  transition: color 0.2s;
+}
+
+.regra[data-ok] {
+  color: var(--via-tinta);
+}
+
+/* Falta: um anel. Feito: o disco verde com o check branco. */
+.regraIcone {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 14px;
+  height: 14px;
+  /* O anel do que falta precisa aparecer no branco: a linha forte sumia (1,4:1). */
+  border: 1.5px solid var(--via-tinta-3);
+  border-radius: 50%;
+  background: transparent;
+  color: transparent;
+  transition:
+    background-color 0.2s,
+    border-color 0.2s,
+    color 0.2s;
+}
+
+.regra[data-ok] .regraIcone {
+  border-color: var(--via-sucesso);
+  background: var(--via-sucesso);
+  color: #fff;
+}
+
+/* O campo de senha com o atalho "Esqueceu a senha?": o botão vem depois do campo no DOM (a ordem
+   do Tab) e fica, por cima, na linha do rótulo. */
+.comAtalho {
+  position: relative;
+}
+
+/* "Esqueceu a senha?", na linha do rótulo da senha. Alvo de 44 px centrado na linha (de ~20 px)
+   sem empurrar nada. */
+.esqueci {
+  position: absolute;
+  top: -12px;
+  right: -8px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin: 0;
+  padding: 0 8px;
+  border: 0;
+  border-radius: var(--via-r-mini);
+  background: transparent;
+  color: var(--via-tinta-2);
+  font-size: var(--via-fs-meta);
+  font-weight: var(--via-peso-medio);
+  cursor: pointer;
+  transition: color var(--via-tr-estado);
+}
+
+.esqueci:hover {
+  color: var(--via-tinta);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.esqueci:focus-visible {
+  outline: 2px solid transparent;
+  box-shadow: var(--via-anel);
+}
+
+.esqueci:disabled,
+.esqueci[aria-disabled='true'] {
+  cursor: default;
+  opacity: 0.6;
+}
+
+.esqueci[aria-disabled='true']:hover {
+  color: var(--via-tinta-2);
+  text-decoration: none;
+}
+
+.rodape {
+  margin: -4px 0 0;
+  color: var(--via-tinta-2);
+  font-size: var(--via-fs-apoio);
+  line-height: var(--via-lh-ui);
+  text-align: center;
+}
+
+/* O link do rodapé: texto navy (o ciano nunca é texto). */
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 4px;
+  border: 0;
+  border-radius: var(--via-r-mini);
+  background: transparent;
+  color: var(--via-tinta);
+  font: inherit;
+  font-weight: var(--via-peso-forte);
+  text-decoration: underline;
+  text-decoration-color: var(--via-linha-forte);
+  text-underline-offset: 0.25em;
+  cursor: pointer;
+  transition: text-decoration-color var(--via-tr-estado);
+}
+
+.link:hover {
+  text-decoration-color: currentColor;
+}
+
+.link:focus-visible {
+  outline: 2px solid transparent;
+  box-shadow: var(--via-anel);
+}
+
+/* Esperando para reenviar: continua focável, mas sem cara de clicável. */
+.link[aria-disabled='true'] {
+  color: var(--via-tinta-2);
+  text-decoration: none;
+  cursor: default;
+}
+
+.acoes {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .regra,
+  .regraIcone,
+  .esqueci,
+  .link {
+    transition: none !important;
+  }
+}

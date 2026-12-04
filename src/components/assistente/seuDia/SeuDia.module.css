@@ -1,0 +1,402 @@
+/* =============================================================================
+   O "Seu dia" na tela inicial do painel da assistente: a saudação, as linhas do
+   dia com as ações, os cartões de tarefa e de etapa e o rodapé. Lê só os tokens
+   --via-* (src/styles/jornada.css). Texto, link e botão em navy; o ciano só no
+   anel de foco e no fundo claro do botão suave.
+   ============================================================================= */
+
+/* Sem recheio por fora: o painel (o bloco da tela inicial) já dá o espaço. */
+.secao {
+  /* Alvo de toque de 44 px aqui dentro, também no computador (a casca usa 40). */
+  --via-controle: 44px;
+  --via-controle-campo: 44px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  color: var(--via-tinta);
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.saudacao {
+  margin: 0;
+  font-size: var(--via-fs-destaque);
+  font-weight: var(--via-peso-forte);
+  line-height: var(--via-lh-titulo);
+  letter-spacing: var(--via-ls-destaque);
+  text-wrap: balance;
+}
+
+/* Recebe o foco depois de uma ação aplicada (o item some): não é controle, sem anel. */
+.saudacao:focus {
+  outline: none;
+}
+
+.vazio {
+  margin: 0;
+  font-size: var(--via-fs-corpo);
+  line-height: var(--via-lh-corpo);
+  color: var(--via-tinta-2);
+  text-wrap: pretty;
+}
+
+/* ---------- as linhas ---------- */
+
+.linhas {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Bloco no tom canvas sobre o branco do painel: o tom separa, sem sombra. */
+.linha {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  padding: 12px 14px 14px;
+  border-radius: var(--via-r-item);
+  background: var(--via-canvas);
+}
+
+.linhaTitulo {
+  margin: 0;
+  font-size: var(--via-fs-apoio);
+  font-weight: var(--via-peso-forte);
+  line-height: var(--via-lh-ui);
+  letter-spacing: var(--via-ls-rotulo);
+}
+
+.itens {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  padding: 10px 0;
+  border-top: 1px solid var(--via-linha);
+}
+
+.item:first-child {
+  padding-top: 2px;
+  border-top: 0;
+}
+
+.item:last-child {
+  padding-bottom: 0;
+}
+
+.itemTexto {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+/* Nome de cliente e título de negócio podem ser longos: quebram em vez de vazar em 390 px. */
+.itemTitulo {
+  margin: 0;
+  font-size: var(--via-fs-corpo);
+  font-weight: var(--via-peso-medio);
+  line-height: var(--via-lh-ui);
+  overflow-wrap: anywhere;
+}
+
+.itemDetalhe {
+  margin: 0;
+  font-size: var(--via-fs-apoio);
+  line-height: 1.45;
+  color: var(--via-tinta-2);
+  overflow-wrap: anywhere;
+}
+
+/* "Mais 3.": o que passou dos primeiros da lista. O resto está nas ações da linha. */
+.mais {
+  margin: 0;
+  font-size: var(--via-fs-apoio);
+  line-height: var(--via-lh-ui);
+  color: var(--via-tinta-2);
+}
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.acoes > button {
+  max-width: 100%;
+}
+
+/* ---------- rodapé ---------- */
+
+.rodape {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.desligado {
+  margin: 0;
+  font-size: var(--via-fs-apoio);
+  line-height: 1.5;
+  color: var(--via-tinta-2);
+  text-wrap: pretty;
+}
+
+/* ---------- os cartões (tarefa e etapa) ---------- */
+
+.cartao {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+  margin: 0;
+  padding: 14px;
+  border-radius: var(--via-r-item);
+  background: var(--via-branco);
+  box-shadow: inset 0 0 0 1px var(--via-linha);
+}
+
+.cartaoTitulo {
+  margin: 0;
+  font-size: var(--via-fs-corpo);
+  font-weight: var(--via-peso-forte);
+  line-height: var(--via-lh-cartao);
+  letter-spacing: var(--via-ls-cartao);
+}
+
+/* O título recebe o foco quando o cartão abre: o leitor de tela diz qual cartão é. */
+.cartaoTitulo:focus {
+  outline: none;
+}
+
+.cartaoTexto {
+  margin: 0;
+  font-size: var(--via-fs-apoio);
+  line-height: 1.5;
+  color: var(--via-tinta-2);
+}
+
+.cartaoAcoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* O formulário dentro do cartão de etapa segue o mesmo ritmo do cartão. */
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.grupo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.legenda {
+  margin: 0;
+  padding: 0;
+  font-size: var(--via-fs-apoio);
+  font-weight: var(--via-peso-medio);
+  line-height: var(--via-lh-ui);
+  letter-spacing: var(--via-ls-rotulo);
+}
+
+.escolhas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Na coluna, uma escolha por linha (o vínculo). */
+.escolhasEmColuna {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+/* A pílula inteira é o alvo: o controle nativo fica por baixo, para o teclado e o leitor. */
+.escolha {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: var(--via-controle);
+  max-width: 100%;
+  padding: 8px 16px 8px 12px;
+  border-radius: var(--via-r-pilula);
+  background: var(--via-branco);
+  box-shadow: inset 0 0 0 1px var(--via-linha-forte);
+  color: var(--via-tinta);
+  font-size: var(--via-fs-apoio);
+  font-weight: var(--via-peso-medio);
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  transition:
+    background-color var(--via-tr-estado),
+    box-shadow var(--via-tr-estado);
+}
+
+.escolha:hover {
+  background: var(--via-ciano-nevoa);
+}
+
+/* Marcada: o contorno navy e a marca cheia dizem, não só a cor. */
+.escolha[data-marcado] {
+  box-shadow: inset 0 0 0 2px var(--via-tinta);
+}
+
+.escolha:has(:focus-visible) {
+  box-shadow: var(--via-anel);
+}
+
+.escolha[data-marcado]:has(:focus-visible) {
+  box-shadow:
+    inset 0 0 0 2px var(--via-tinta),
+    var(--via-anel);
+}
+
+/* A etapa de agora: aparece para orientar, sem ser escolha. Tom, não opacidade. */
+.escolha:has(:disabled) {
+  background: var(--via-canvas);
+  box-shadow: none;
+  color: var(--via-tinta-3);
+  cursor: not-allowed;
+}
+
+.nativo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.bolinha {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 2px var(--via-borda-campo);
+}
+
+.escolha[data-marcado] .bolinha {
+  background: var(--via-tinta);
+  box-shadow:
+    inset 0 0 0 2px var(--via-tinta),
+    inset 0 0 0 5px var(--via-branco);
+}
+
+.caixinha {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: var(--via-r-chip);
+  box-shadow: inset 0 0 0 2px var(--via-borda-campo);
+  color: var(--via-branco);
+}
+
+.escolha[data-marcado] .caixinha {
+  background: var(--via-tinta);
+  box-shadow: none;
+}
+
+.agora {
+  font-weight: var(--via-peso-regular);
+}
+
+/* O motivo da perda: select nativo com o desenho do Campo do kit. */
+.campo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+
+.rotulo {
+  font-size: var(--via-fs-apoio);
+  font-weight: var(--via-peso-medio);
+  line-height: var(--via-lh-ui);
+  letter-spacing: var(--via-ls-rotulo);
+}
+
+.select {
+  width: 100%;
+  min-height: var(--via-controle-campo);
+  padding: 0 12px;
+  border: 1px solid var(--via-borda-campo);
+  border-radius: var(--via-r-controle);
+  background-color: var(--via-branco);
+  color: var(--via-tinta);
+  font-family: var(--via-fonte);
+  /* 16 px no celular: abaixo disso o iPhone aproxima a tela ao focar. */
+  font-size: var(--via-fs-campo);
+  cursor: pointer;
+  transition:
+    border-color var(--via-tr-estado),
+    box-shadow var(--via-tr-estado);
+}
+
+.select:hover {
+  border-color: var(--via-tinta-3);
+}
+
+.select:focus-visible {
+  outline: 2px solid transparent;
+  border-color: var(--via-ciano-forte);
+  box-shadow: var(--via-anel);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .escolha,
+  .select {
+    transition: none;
+  }
+}
+
+/* Alto contraste do Windows: as sombras e os fundos da marca desenhada somem, então o
+   controle nativo aparece no lugar dela, com as cores do sistema. */
+@media (forced-colors: active) {
+  .nativo {
+    position: static;
+    width: auto;
+    height: auto;
+    opacity: 1;
+  }
+
+  .bolinha,
+  .caixinha {
+    display: none;
+  }
+}

@@ -1,0 +1,891 @@
+/* =============================================================================
+   Cartões tocáveis da conversa de conectar o sistema. Feitos para o dono que
+   não é técnico: texto principal 18 px, o resto 16 px, alvos de 56 px, foco
+   sempre visível, nada que só apareça no hover. Plano: borda e sombra que só
+   assenta, sem vidro nem gradiente. Ciano só em detalhe (fundo do número, do
+   interruptor ligado nunca: ligado é navy); texto e botões são navy.
+   ============================================================================= */
+
+.cartao {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 36rem;
+  max-width: 100%;
+  padding: 20px;
+  border: 1px solid var(--via-linha);
+  border-radius: var(--via-r-card);
+  background: var(--via-branco);
+  box-shadow: 0 1px 1px color-mix(in srgb, var(--via-tinta) 6%, transparent);
+  color: var(--via-tinta);
+  font-family: var(--via-fonte);
+}
+
+.titulo {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: var(--via-peso-forte);
+  line-height: 1.4;
+  letter-spacing: var(--via-ls-cartao);
+}
+
+.principal {
+  margin: 0;
+  font-size: 1.125rem;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.apoio {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--via-tinta-2);
+  text-wrap: pretty;
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Os botões do kit (Botao) com 56 px e 16 px. Três seletores para vencer
+   `.botao[data-tamanho]` sem depender da ordem das folhas. */
+.acao[data-variante][data-tamanho] {
+  min-height: 56px;
+  padding-inline: 24px;
+  font-size: 1rem;
+}
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* ---------- sistemas ---------- */
+
+.grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sistema {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 64px;
+  padding: 10px 14px;
+  border: 1px solid var(--via-linha-forte);
+  border-radius: var(--via-r-item);
+  background: var(--via-branco);
+  color: var(--via-tinta);
+  font-family: var(--via-fonte);
+  font-size: 1.125rem;
+  font-weight: var(--via-peso-medio);
+  line-height: 1.3;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color var(--via-tr-estado),
+    border-color var(--via-tr-estado);
+}
+
+.sistema:hover:not(:disabled) {
+  background: var(--via-ciano-nevoa);
+}
+
+.sistema:active:not(:disabled) {
+  background: var(--via-ciano-claro);
+}
+
+.sistema:focus-visible {
+  outline: 2px solid transparent;
+  box-shadow: var(--via-anel);
+}
+
+.sistema[aria-pressed="true"] {
+  border-color: var(--via-tinta);
+  box-shadow: inset 0 0 0 1px var(--via-tinta);
+}
+
+.sistema[aria-pressed="true"]:focus-visible {
+  box-shadow: inset 0 0 0 1px var(--via-tinta), var(--via-anel);
+}
+
+.sistema:disabled {
+  cursor: not-allowed;
+  color: var(--via-tinta-3);
+}
+
+.sistema:disabled:not([aria-pressed="true"]) {
+  background: var(--via-canvas);
+  border-color: var(--via-linha);
+}
+
+.inicial {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--via-ciano-claro);
+  color: var(--via-tinta);
+  font-size: 1.125rem;
+  font-weight: var(--via-peso-forte);
+}
+
+.sistema[data-outro] .inicial {
+  background: var(--via-canvas);
+}
+
+.sistema:disabled:not([aria-pressed="true"]) .inicial {
+  background: var(--via-linha);
+  color: var(--via-tinta-3);
+}
+
+.nomeSistema {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- guia ---------- */
+
+.passos {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.passoGuia {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  column-gap: 14px;
+  row-gap: 10px;
+  align-items: start;
+}
+
+.numero {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--via-ciano-claro);
+  color: var(--via-tinta);
+  font-size: 1rem;
+  font-weight: var(--via-peso-forte);
+}
+
+.passoGuia .principal {
+  padding-top: 4px;
+}
+
+.imagem {
+  grid-column: 2;
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--via-linha);
+  border-radius: var(--via-r-item);
+}
+
+/* ---------- guia por partes ---------- */
+
+.guiaTopo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+
+.guiaCabeca {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.parteContador {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: var(--via-peso-medio);
+  line-height: 1.4;
+  color: var(--via-tinta-2);
+}
+
+/* botão de texto, sem peso ("Ver em vídeo", "Ver detalhes"): navy e sublinhado
+   (link é navy), com alvo de 44 px. Três seletores para vencer o `.botao`. */
+.discreto[data-variante][data-tamanho] {
+  min-height: 44px;
+  padding-inline: 12px;
+  color: var(--via-tinta);
+  font-size: 1rem;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.guiaTopo .discreto[data-variante][data-tamanho] {
+  margin: -8px -12px 0 0;
+}
+
+.partes {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.parte {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  column-gap: 14px;
+  align-items: start;
+  padding: 10px 0;
+  border-top: 1px solid var(--via-linha);
+}
+
+.parte:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.parte:last-child {
+  padding-bottom: 0;
+}
+
+/* a marca: feita com o check (verde), a de agora com anel navy e miolo ciano
+   claro (ciano só de fundo), as que faltam em cinza */
+.parteMarca {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 2px solid var(--via-borda-campo);
+  border-radius: 50%;
+  background: var(--via-branco);
+  color: var(--via-tinta-3);
+  font-size: 1rem;
+  font-weight: var(--via-peso-forte);
+  font-variant-numeric: tabular-nums;
+}
+
+.parte[data-situacao="feita"] .parteMarca {
+  border-color: var(--via-sucesso);
+  background: var(--via-sucesso);
+  color: var(--via-branco);
+}
+
+.parte[data-situacao="atual"] .parteMarca {
+  border-color: var(--via-tinta);
+  background: var(--via-ciano-claro);
+  color: var(--via-tinta);
+}
+
+/* a linha de uma parte fechada: uma linha só, cortada com reticências */
+.parteLinha {
+  margin: 0;
+  padding-top: 4px;
+  overflow: hidden;
+  font-size: 1rem;
+  line-height: 1.5;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--via-tinta-2);
+}
+
+.parte[data-situacao="falta"] .parteLinha {
+  color: var(--via-tinta-3);
+}
+
+.parteCorpo {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.parteCorpo > .principal {
+  padding-top: 2px;
+  font-weight: var(--via-peso-medio);
+}
+
+.imagemParte {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--via-linha);
+  border-radius: var(--via-r-item);
+}
+
+.copiar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.copiarLista {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.copiarLinha {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  padding: 8px 8px 8px 16px;
+  border-radius: var(--via-r-item);
+  background: var(--via-canvas);
+}
+
+.copiarValor {
+  flex: 1 1 14rem;
+  min-width: 0;
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+
+.copiarRotulo {
+  font-weight: var(--via-peso-forte);
+}
+
+.copiarAviso {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--via-tinta);
+}
+
+/* ---------- ver detalhes (erro) ---------- */
+
+.detalhes {
+  align-self: flex-start;
+}
+
+.detalhes svg {
+  transition: transform var(--via-tr-estado);
+}
+
+.detalhes[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+
+.detalhe {
+  margin: 0;
+  padding: 12px 16px;
+  border-radius: var(--via-r-item);
+  background: var(--via-canvas);
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--via-tinta-2);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- mensagem pronta ---------- */
+
+.citacao {
+  margin: 0;
+  padding: 16px;
+  border-radius: var(--via-r-item);
+  background: var(--via-canvas);
+  font-size: 1.125rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+
+.retorno {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--via-tinta);
+}
+
+.retorno:empty {
+  display: none;
+}
+
+/* ---------- arquivo ---------- */
+
+.arquivoEscolhido {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.arquivoEscolhido svg {
+  flex: none;
+  color: var(--via-sucesso);
+}
+
+.erroTexto {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--via-erro);
+}
+
+.erroTexto svg {
+  flex: none;
+  margin-top: 3px;
+}
+
+/* ---------- ganhos ---------- */
+
+.secao {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.secaoTitulo {
+  margin: 0 0 4px;
+  padding: 0;
+  font-size: 1rem;
+  font-weight: var(--via-peso-forte);
+  line-height: 1.4;
+  color: var(--via-tinta-2);
+}
+
+.linha {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 0;
+  border-top: 1px solid var(--via-linha);
+}
+
+.secao > .linha:first-of-type {
+  border-top: 0;
+}
+
+.linhaTexto {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.linhaTitulo {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: var(--via-peso-forte);
+  line-height: 1.4;
+}
+
+/* o interruptor: o rótulo "Liberar" e a trilha; o alvo inteiro tem 56 px */
+.interruptor {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 56px;
+  padding: 0 4px 0 14px;
+  border: 0;
+  border-radius: var(--via-r-pilula);
+  background: transparent;
+  color: var(--via-tinta);
+  font-family: var(--via-fonte);
+  font-size: 1rem;
+  font-weight: var(--via-peso-forte);
+  cursor: pointer;
+}
+
+.interruptor:focus-visible {
+  outline: 2px solid transparent;
+  box-shadow: var(--via-anel);
+}
+
+.interruptor:disabled {
+  cursor: not-allowed;
+  color: var(--via-tinta-3);
+}
+
+.trilha {
+  position: relative;
+  display: inline-block;
+  flex: none;
+  width: 52px;
+  height: 32px;
+  border-radius: var(--via-r-pilula);
+  /* desligado: cinza de campo, com contraste de 3:1 sobre o branco (WCAG 1.4.11) */
+  background: var(--via-borda-campo);
+  transition: background-color var(--via-tr-estado);
+}
+
+.bolinha {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--via-branco);
+  color: var(--via-tinta);
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--via-tinta) 24%, transparent);
+  transition: transform var(--via-t-toque) var(--via-ease-snap);
+}
+
+.bolinha svg {
+  opacity: 0;
+}
+
+.interruptor[aria-checked="true"] .trilha {
+  background: var(--via-tinta);
+}
+
+.interruptor[aria-checked="true"] .bolinha {
+  transform: translateX(20px);
+}
+
+.interruptor[aria-checked="true"] .bolinha svg {
+  opacity: 1;
+}
+
+.interruptor:active:not(:disabled) .trilha {
+  background: var(--via-tinta-2);
+}
+
+.interruptor[aria-checked="true"]:active:not(:disabled) .trilha {
+  background: var(--via-navy-2);
+}
+
+/* a ação com caixa: a linha inteira é o alvo (o rótulo envolve a caixa) */
+.caixaLinha {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  align-items: start;
+  gap: 14px;
+  min-height: 56px;
+  padding: 12px 0;
+  border-top: 1px solid var(--via-linha);
+  cursor: pointer;
+}
+
+.secao > .caixaLinha:first-of-type {
+  border-top: 0;
+}
+
+.caixa {
+  width: 24px;
+  height: 24px;
+  margin: 2px 0 0 2px;
+  accent-color: var(--via-tinta);
+  cursor: pointer;
+}
+
+.caixa:focus-visible {
+  outline: 2px solid transparent;
+  border-radius: 4px;
+  box-shadow: var(--via-anel);
+}
+
+.caixa:disabled {
+  cursor: not-allowed;
+}
+
+.naoLibera {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border-radius: var(--via-r-item);
+  background: var(--via-canvas);
+}
+
+.naoLibera ul {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.naoLibera li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.naoLiberaTitulo {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: var(--via-peso-forte);
+  line-height: 1.4;
+}
+
+.garantia {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0;
+  font-size: 1rem;
+  font-weight: var(--via-peso-medio);
+  line-height: 1.5;
+}
+
+.garantia svg {
+  flex: none;
+  margin-top: 3px;
+}
+
+/* ---------- conferência ---------- */
+
+.conferencia {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.conferenciaLinha {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  column-gap: 16px;
+  row-gap: 2px;
+  padding: 12px 0;
+  border-top: 1px solid var(--via-linha);
+}
+
+.conferenciaLinha:first-child {
+  border-top: 0;
+}
+
+.conferenciaNumero {
+  font-size: 1.375rem;
+  font-weight: var(--via-peso-forte);
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.conferenciaLinha .apoio {
+  grid-column: 1 / -1;
+}
+
+/* ---------- erro ---------- */
+
+.cartao[data-tom="erro"] {
+  border-color: color-mix(in srgb, var(--via-erro) 28%, var(--via-linha));
+}
+
+.erroTopo {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.erroIcone {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--via-erro-claro);
+  color: var(--via-erro);
+}
+
+.erroTopo .principal {
+  padding-top: 4px;
+}
+
+/* ---------- respostas rápidas ---------- */
+
+.respostas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  /* como os cartões: no celular, os botões ocupam a largura do balão */
+  width: 36rem;
+  max-width: 100%;
+}
+
+/* depois da resposta: a escolhida fica navy com o check, mesmo travada; as
+   outras ficam claras (o tom de desligado do kit). Quatro seletores para vencer
+   `.botao:disabled:not([aria-busy])`. */
+.acao.escolhida[data-variante][data-tamanho],
+.acao.escolhida[data-variante][data-tamanho]:disabled {
+  border-color: var(--via-tinta);
+  background: var(--via-tinta);
+  color: var(--via-tinta-inversa);
+  box-shadow: none;
+}
+
+.respostas[data-respondido] .acao:not(.escolhida)[data-variante][data-tamanho] {
+  border-color: var(--via-linha);
+  background: var(--via-canvas);
+  color: var(--via-tinta-3);
+  box-shadow: none;
+}
+
+.respostas[data-respondido] .acao[data-variante][data-tamanho]:focus-visible {
+  box-shadow: var(--via-anel);
+}
+
+/* a resposta discreta ("Fazer depois"): botão de texto, depois das outras;
+   respondida ou não, fica sem caixa (só a escolhida vira navy). Travada sem
+   escolha (respondida de outro jeito), fica apagada como as outras. */
+.respostas .acao[data-variante="discreto"][data-tamanho] {
+  color: var(--via-tinta);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.respostas[data-respondido] .acao[data-variante="discreto"]:not(.escolhida)[data-tamanho],
+.respostas .acao[data-variante="discreto"]:not(.escolhida)[data-tamanho]:disabled {
+  border-color: transparent;
+  background: transparent;
+  color: var(--via-tinta-3);
+}
+
+/* ---------- andamento com etapas ---------- */
+
+.andamento {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-block: 10px 12px;
+}
+
+.andamento p {
+  margin: 0;
+}
+
+.etapas {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.etapa {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1rem;
+  line-height: 1.4;
+  color: var(--via-tinta-2);
+}
+
+.etapaMarca {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border: 2px solid var(--via-borda-campo);
+  border-radius: 50%;
+}
+
+.etapa[data-situacao="feita"] .etapaMarca {
+  border-color: var(--via-sucesso);
+  background: var(--via-sucesso);
+  color: var(--via-branco);
+}
+
+/* a de agora: navy e mais forte; a marca é um anel navy com o miolo ciano claro */
+.etapa[data-situacao="agora"] {
+  color: var(--via-tinta);
+  font-weight: var(--via-peso-forte);
+}
+
+.etapa[data-situacao="agora"] .etapaMarca {
+  border-color: var(--via-tinta);
+  background: var(--via-ciano-claro);
+}
+
+/* ---------- celular ---------- */
+
+@media (max-width: 599px) {
+  .cartao {
+    padding: 16px;
+  }
+
+  .grade {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .respostas,
+  .acoes {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  /* no celular o "Copiar" desce para baixo do valor e ocupa a linha */
+  .copiarLinha {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 12px;
+  }
+
+  .copiarValor {
+    flex-basis: auto;
+  }
+
+  /* no celular o interruptor desce para baixo do texto: o texto fica com a largura toda */
+  .linha {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+
+  .interruptor {
+    justify-self: start;
+    margin-left: -14px;
+  }
+}
+
+/* movimento reduzido: estado final no primeiro quadro */
+@media (prefers-reduced-motion: reduce) {
+  .sistema,
+  .trilha,
+  .bolinha,
+  .detalhes svg {
+    transition: none;
+  }
+}

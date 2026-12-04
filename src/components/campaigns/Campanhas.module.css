@@ -1,0 +1,308 @@
+/* Configurações › Campanhas: as seções (campanhas, modelos e rascunhos), as células das
+   listas e as janelas de campanha e de modelo. Cada seção de lista é um `section` com o
+   CartaoTopo do kit: a Tabela já vira lista num cartão no celular (sem cartão dentro de cartão). */
+
+.pilha {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--via-esp-6);
+  min-width: 0;
+}
+
+/* O seletor das partes fica do tamanho dele (no celular o kit o estica e rola de lado). */
+.seletor {
+  justify-self: start;
+  max-width: 100%;
+}
+
+.secao {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--via-esp-4);
+  min-width: 0;
+}
+
+.botoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--via-esp-2);
+}
+
+/* ---------- células ---------- */
+
+.celulaDupla {
+  display: grid;
+  min-width: 0;
+  max-width: 36rem;
+  line-height: var(--via-lh-ui);
+}
+
+.celulaTitulo {
+  overflow: hidden;
+  color: var(--via-tinta);
+  font-weight: var(--via-peso-medio);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* A linha de apoio sob o valor da célula (o provedor sob o canal). Sem largura mínima:
+   com ela, a coluna Canal ficava larga à toa. */
+.celulaApoio {
+  color: var(--via-tinta-3);
+  font-size: var(--via-fs-meta);
+}
+
+/* O texto do modelo em até duas linhas. A célula da Tabela não quebra linha, então este
+   texto volta a quebrar, com largura certa: sem isso ele empurrava a tabela para o lado. */
+.textoDoModelo {
+  display: -webkit-box;
+  min-width: 220px;
+  max-width: 420px;
+  overflow: hidden;
+  color: var(--via-tinta-3);
+  font-size: var(--via-fs-meta);
+  white-space: normal;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+/* O erro de um rascunho que a Meta recusou: lido pelo texto, a cor só reforça. Quebra
+   linha como o texto do modelo: a célula não quebra, e o erro longo vazava por cima. */
+.celulaErro {
+  color: var(--via-erro);
+  font-size: var(--via-fs-meta);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+/* No celular, a situação e a ação principal da linha empilhadas no lado do item. */
+.ladoDaLinha {
+  display: grid;
+  justify-items: end;
+  gap: var(--via-esp-2);
+}
+
+/* O nome técnico do modelo (minúsculas e sublinhado), como a Meta mostra. */
+.codigo {
+  font-family: var(--via-fonte-mono);
+  font-size: var(--via-fs-apoio);
+}
+
+.canal {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--via-esp-1);
+  color: var(--via-tinta);
+}
+
+.texto {
+  margin: 0;
+  color: var(--via-tinta-2);
+  font-size: var(--via-fs-apoio);
+  line-height: var(--via-lh-corpo);
+}
+
+/* ---------- janelas ---------- */
+
+.formulario {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--via-esp-4);
+  min-width: 0;
+}
+
+/* Campos lado a lado a partir de 640 px. */
+.grade {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--via-esp-4);
+}
+
+@media (min-width: 640px) {
+  .grade {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* A trilha dos passos da campanha: navy no feito e no atual, cinza no que falta. */
+.trilha {
+  display: flex;
+  gap: var(--via-esp-1);
+}
+
+.passo {
+  flex: 1;
+  height: 4px;
+  border-radius: var(--via-r-pilula);
+  background: var(--via-linha);
+}
+
+.passo[data-feito] {
+  background: var(--via-tinta);
+}
+
+/* As opções de provedor: rádio de verdade (as setas andam entre elas), com a caixa inteira clicável. */
+.grupo {
+  display: grid;
+  gap: var(--via-esp-2);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.legenda {
+  margin-bottom: var(--via-esp-1);
+  padding: 0;
+  color: var(--via-tinta);
+  font-size: var(--via-fs-apoio);
+  font-weight: var(--via-peso-forte);
+  line-height: var(--via-lh-ui);
+}
+
+.opcao {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--via-esp-3);
+  padding: var(--via-esp-3);
+  border: 1px solid var(--via-linha-forte);
+  border-radius: var(--via-r-item);
+  background: var(--via-branco);
+  color: var(--via-tinta);
+  cursor: pointer;
+  transition:
+    background-color var(--via-tr-estado),
+    border-color var(--via-tr-estado);
+}
+
+.opcao:hover:not([data-desligada]) {
+  background: var(--via-ciano-nevoa);
+}
+
+.opcao:has(input:checked) {
+  border-color: var(--via-tinta);
+}
+
+.opcao:has(input:focus-visible) {
+  box-shadow: var(--via-anel);
+}
+
+.opcao[data-desligada] {
+  color: var(--via-tinta-3);
+  cursor: not-allowed;
+}
+
+.radio {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin: 2px 0 0;
+  accent-color: var(--via-tinta);
+}
+
+.radio:focus-visible {
+  outline: none;
+}
+
+.opcaoTextos {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.opcaoNome {
+  font-size: var(--via-fs-apoio);
+  font-weight: var(--via-peso-medio);
+  line-height: var(--via-lh-ui);
+}
+
+.opcaoMotivo {
+  color: var(--via-tinta-2);
+  font-size: var(--via-fs-meta);
+  line-height: var(--via-lh-ui);
+}
+
+/* Bloco de apoio dentro da janela (o alcance, o aviso da revisão): tom recuado. */
+.bloco {
+  display: grid;
+  gap: var(--via-esp-1);
+  margin: 0;
+  padding: var(--via-esp-3);
+  border-radius: var(--via-r-item);
+  background: var(--via-canvas);
+  color: var(--via-tinta);
+  font-size: var(--via-fs-apoio);
+  line-height: var(--via-lh-ui);
+}
+
+.blocoApoio {
+  color: var(--via-tinta-2);
+  font-size: var(--via-fs-meta);
+}
+
+/* O que falta para avançar: texto e ícone, a cor só reforça. */
+.motivo {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--via-esp-2);
+  margin: 0;
+  color: var(--via-erro);
+  font-size: var(--via-fs-apoio);
+  line-height: var(--via-lh-ui);
+}
+
+.motivo svg {
+  flex: none;
+  margin-top: 2px;
+}
+
+/* A revisão: rótulo à esquerda, valor à direita, a linha fina entre os dois. */
+.revisao {
+  display: grid;
+  margin: 0;
+}
+
+.revisaoLinha {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--via-esp-4);
+  padding: var(--via-esp-2) 0;
+  border-bottom: 1px solid var(--via-linha);
+  font-size: var(--via-fs-apoio);
+  line-height: var(--via-lh-ui);
+}
+
+.revisaoLinha dt {
+  color: var(--via-tinta-2);
+}
+
+.revisaoLinha dd {
+  margin: 0;
+  color: var(--via-tinta);
+  font-weight: var(--via-peso-medio);
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.subtitulo {
+  margin: 0;
+  color: var(--via-tinta);
+  font-size: var(--via-fs-apoio);
+  font-weight: var(--via-peso-forte);
+  line-height: var(--via-lh-ui);
+}
+
+.rodape {
+  gap: var(--via-esp-2);
+}
+
+@media (min-width: 640px) {
+  .rodape {
+    justify-content: space-between;
+  }
+
+  .rodape[data-fim] {
+    justify-content: flex-end;
+  }
+}

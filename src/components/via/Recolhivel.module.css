@@ -1,0 +1,104 @@
+.recolhivel {
+  min-width: 0;
+  border-radius: var(--via-r-card);
+  color: var(--via-tinta);
+  font-family: var(--via-fonte);
+}
+
+.recolhivel[data-superficie='cartao'] {
+  background: var(--via-branco);
+  box-shadow: var(--via-sombra-card);
+}
+
+.resumo {
+  display: flex;
+  align-items: center;
+  gap: var(--via-esp-3);
+  min-height: 56px;
+  padding: var(--via-esp-2) var(--via-pad-card);
+  border-radius: inherit;
+  list-style: none;
+  cursor: pointer;
+  transition: background-color var(--via-tr-estado);
+}
+
+.resumo::-webkit-details-marker {
+  display: none;
+}
+
+.recolhivel[data-superficie='nenhuma'] .resumo {
+  padding-inline: var(--via-esp-3);
+}
+
+/* Aberto, o cabeçalho perde os cantos de baixo: o corpo continua a mesma superfície. */
+.recolhivel[open] > .resumo {
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
+}
+
+.resumo:hover {
+  background: var(--via-canvas);
+}
+
+.resumo:focus-visible {
+  outline: 2px solid transparent;
+  box-shadow: var(--via-anel);
+}
+
+.titulo {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: var(--via-fs-cartao);
+  font-weight: var(--via-peso-forte);
+  line-height: var(--via-lh-cartao);
+  letter-spacing: var(--via-ls-cartao);
+}
+
+/* Com `apoio`: título e linha de apoio empilhados no lugar do título. */
+.textos {
+  display: grid;
+  flex: 1 1 auto;
+  gap: 2px;
+  min-width: 0;
+}
+
+.apoio {
+  color: var(--via-tinta-2);
+  font-size: var(--via-fs-apoio);
+  font-weight: var(--via-peso-regular);
+  line-height: var(--via-lh-ui);
+  letter-spacing: var(--via-ls-corpo);
+}
+
+.contagem {
+  flex: none;
+  color: var(--via-tinta-3);
+  font-family: var(--via-fonte-mono);
+  font-size: var(--via-fs-meta);
+  font-variant-numeric: tabular-nums;
+}
+
+.chevron {
+  flex: none;
+  color: var(--via-tinta-2);
+  transition: transform var(--via-tr-toque);
+}
+
+.recolhivel[open] > .resumo .chevron {
+  transform: rotate(180deg);
+}
+
+.corpo {
+  padding: var(--via-esp-2) var(--via-pad-card) var(--via-pad-card);
+}
+
+.recolhivel[data-superficie='nenhuma'] .corpo {
+  padding-inline: var(--via-esp-3);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .resumo,
+  .chevron {
+    transition: none;
+  }
+}

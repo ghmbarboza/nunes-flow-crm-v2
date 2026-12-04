@@ -1,0 +1,345 @@
+/* O funil vivo das telas de conta. Em telas largas, a metade esquerda é um funil navy deitado, de uma
+   forma só: começa com a altura da tela (a boca, com a frase e o placar das conversas), segue reta
+   um trecho e afina em curva até o cartão de login (PalcoConta), que fica na saída e cobre a ponta.
+   As pessoas (as conversas) andam pela linha do meio, estreitando junto com a forma, e o placar do
+   ganho fica na saída, ao lado do cartão.
+   A forma é um SVG desenhado com as medidas da tela (FunilVivo.tsx); aqui ficam as cores, a letra e
+   o que não depende delas. Sobre o navy, as cores de texto e de controle são as do palco
+   (`--via-palco-*`, jornada.css). */
+
+.funil {
+  display: none;
+}
+
+/* A mesma largura do TELA_LARGA (FunilVivo.tsx) e do `.tela` (PalcoConta.module.css). */
+@media (min-width: 1024px) {
+  .funil {
+    /* No documento o funil vem depois do palco (o Tab chega primeiro ao formulário); a grade é que o
+       põe à esquerda. A ponta passa 48px por baixo do cartão (64 = os 16 do recuo do palco + 48),
+       e o cartão, por cima, vira a saída. */
+    grid-row: 1;
+    grid-column: 1;
+    position: sticky;
+    top: 16px;
+    z-index: 0;
+    display: block;
+    align-self: start;
+    height: calc(100vh - 32px);
+    height: calc(100dvh - 32px);
+    margin: 16px -64px 16px 16px;
+    color: var(--via-palco-tinta);
+    container-type: inline-size;
+  }
+}
+
+/* A forma: parada, desenhada uma vez (o halo e a sombra também, dentro do próprio SVG), atrás de
+   tudo. Sem `filter` aqui: um filtro do CSS numa camada é refeito a cada quadro que passa por cima
+   dela, e o fluxo passa o tempo todo. */
+.forma {
+  position: absolute;
+  inset: 0;
+  /* Uma camada só dela: nada dela é redesenhado a cada quadro do fluxo, e na saída do login ela
+     fecha só com `transform`. */
+  will-change: transform;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* A sombra da forma, borrada dentro do SVG (FunilVivo). */
+.sombra {
+  fill: rgba(2, 10, 25, 0.32);
+}
+
+/* A moldura: a mesma do cartão (PalcoConta), 6px de branco translúcido por fora da forma (o traço
+   tem 12px, e a metade de dentro fica sob o navy). Junto com o contorno fino, separa o funil do
+   fundo azul. */
+.moldura {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.1);
+  stroke-width: 12;
+}
+
+.contorno {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.16);
+  stroke-width: 1.5;
+}
+
+/* ── A frase, na boca do funil ── */
+
+.topo {
+  position: relative;
+  padding: clamp(24px, 5.6vh, 60px) clamp(28px, 4.4cqi, 60px) 0;
+}
+
+.frase {
+  margin: 0;
+  font-family: var(--via-font-display);
+  font-size: clamp(2rem, 4vw, 5.25rem);
+  font-size: clamp(2rem, min(5.8cqi, 6.8vh), 5.25rem);
+  font-weight: 600;
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+}
+
+/* Cada linha só do tamanho do texto: o FunilVivo mede onde a frase acaba para o funil afinar
+   depois dela. */
+.linha {
+  display: block;
+  width: fit-content;
+}
+
+.linha[data-fecho] {
+  color: var(--via-ciano);
+}
+
+/* ── O fluxo, na linha do meio ── */
+
+.trilho {
+  position: absolute;
+  left: 0;
+  /* O fluxo muda a cada quadro: numa camada só dele, o resto do funil fica parado. */
+  will-change: transform;
+}
+
+/* Os riscos que ainda não entraram (antes da boca) e os que já chegaram ao cartão ficam de fora. */
+.fluxo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* As divisas entre as etapas: um traço fino e claro, da altura do fluxo naquele ponto. */
+.divisa {
+  stroke: rgba(255, 255, 255, 0.09);
+  stroke-width: 1;
+  stroke-dasharray: 2 5;
+}
+
+/* Cada conversa é uma pessoa: a silhueta de um contato sem foto (FunilVivo.tsx). A cor do disco diz
+   a etapa: ardósia no começo, ciano escuro em Qualificado e ciano em Proposta e Ganho. O busto é
+   branco, e navy sobre o ciano (o conteúdo sobre o ciano é sempre navy). O `data-estado` vem do
+   laço: fora, a etapa (0 a 3) ou caindo. */
+.disco {
+  fill: #7d8ca3;
+}
+
+.busto {
+  fill: rgba(255, 255, 255, 0.94);
+}
+
+/* Um aro fino e claro deixa a borda nítida sobre o navy. */
+.aro {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.28);
+  stroke-width: 1.2;
+}
+
+.pessoa[data-estado='fora'] {
+  opacity: 0;
+}
+
+.pessoa[data-estado='1'] .disco {
+  fill: #2e9aa8;
+}
+
+.pessoa[data-estado='2'] .disco,
+.pessoa[data-estado='3'] .disco {
+  fill: var(--via-ciano);
+}
+
+.pessoa[data-estado='2'] .busto,
+.pessoa[data-estado='3'] .busto {
+  fill: var(--via-tinta);
+  fill-opacity: 0.88;
+}
+
+/* Quem chegou ao fim ganha um halo ciano. */
+.pessoa[data-estado='3'] .disco {
+  stroke: rgba(11, 200, 213, 0.35);
+  stroke-width: 6;
+  paint-order: stroke;
+}
+
+/* Quem não passou de etapa perde a cor do disco enquanto some. */
+.pessoa[data-estado='caindo'] .disco {
+  fill: #4f5d75;
+}
+
+/* O anel da saída, encostado no cartão: parado é invisível; o laço o anima quando um risco chega. */
+.anel {
+  fill: none;
+  stroke: var(--via-ciano);
+  stroke-width: 2;
+  opacity: 0;
+  transform-origin: center;
+  transform-box: fill-box;
+  vector-effect: non-scaling-stroke;
+}
+
+/* ── Os nomes das etapas: embaixo do fluxo, no começo de cada etapa ── */
+
+.etapa {
+  position: absolute;
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--via-palco-tinta-2);
+}
+
+/* Funil curto (tela perto de 1024 px): a letra das etapas diminui um ponto para os nomes caberem. */
+@container (max-width: 700px) {
+  .etapa {
+    gap: 6px;
+    font-size: 0.75rem;
+  }
+}
+
+/* ── Os placares: as conversas na boca e o ganho na saída ── */
+
+.entrada {
+  position: absolute;
+  bottom: clamp(24px, 5.6vh, 60px);
+  left: clamp(28px, 4.4cqi, 60px);
+}
+
+.saida {
+  position: absolute;
+  text-align: right;
+}
+
+.placar {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.saida .placar {
+  align-items: flex-end;
+}
+
+.placarRotulo {
+  font-size: 0.875rem;
+  color: var(--via-palco-tinta-2);
+}
+
+.placarValor {
+  font-family: var(--via-font-display);
+  font-size: clamp(1.5rem, 2.4vw, 2.75rem);
+  font-size: clamp(1.5rem, 3.6cqi, 2.75rem);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  /* O "R$" nunca se separa do número. */
+  white-space: nowrap;
+}
+
+.placarValor[data-fecho] {
+  color: var(--via-ciano);
+}
+
+/* O que acabou de entrar: aparece em cima da saída do fluxo, encostado no cartão (onde a pessoa
+   chegou), sobe um pouco e some. O lugar vem do FunilVivo (`right` e `bottom`), medido com o fluxo:
+   ali a forma tem folga e não há texto. */
+.mais {
+  position: absolute;
+  padding: 3px 10px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--via-tinta);
+  background: var(--via-ciano);
+  border-radius: var(--via-r-pilula);
+  animation: entrou 2200ms var(--via-ease-out) both;
+}
+
+@keyframes entrou {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.9);
+  }
+
+  14%,
+  70% {
+    opacity: 1;
+    transform: none;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mais {
+    animation: none;
+  }
+}
+
+/* Janela baixa demais para tudo (menos de 480 de altura): os placares (e o "+ R$" do ganho) saem, e
+   a frase, as etapas e o fluxo continuam inteiros. */
+@media (min-width: 1024px) and (max-height: 479px) {
+  .entrada,
+  .saida,
+  .mais {
+    display: none;
+  }
+}
+
+/* ── O botão de pausar: discreto, embaixo, no fim do trecho reto da boca ── */
+
+.pausa {
+  position: absolute;
+  bottom: 20px;
+  display: grid;
+  place-items: center;
+  width: var(--via-controle-compacto);
+  height: var(--via-controle-compacto);
+  padding: 0;
+  color: var(--via-palco-tinta-2);
+  cursor: pointer;
+  background: var(--via-palco-superficie);
+  border: 0;
+  border-radius: 50%;
+  transition:
+    background-color var(--via-tr-estado),
+    color var(--via-tr-estado);
+}
+
+.pausa:hover {
+  color: var(--via-palco-tinta);
+  background: var(--via-palco-superficie-forte);
+}
+
+.pausa:focus-visible {
+  outline: 2px solid transparent;
+  box-shadow: var(--via-anel-escuro);
+}
+
+/* ── A saída do login: o funil fecha para dentro do cartão ──
+   A forma e as pessoas encolhem pelo JS (FunilVivo, `fechar`); aqui os textos, as divisas e o botão
+   somem rápido, para nada ser espremido junto. O "+ R$" sai na hora (a animação dele mandaria na
+   opacidade). Fechado, o funil some de vez.
+   Só opacidade aqui: `pointer-events` ou `inert` no funil mandariam redesenhar a forma inteira (o
+   halo e a sombra borrados) no primeiro quadro do movimento. O botão é desligado pelo FunilVivo. */
+.funil[data-fechando] :is(.topo, .etapa, .entrada, .saida, .divisa, .pausa) {
+  opacity: 0;
+  transition: opacity 180ms var(--via-ease-out);
+}
+
+.funil[data-fechando] .mais {
+  display: none;
+}
+
+.funil[data-fechado] {
+  visibility: hidden;
+}

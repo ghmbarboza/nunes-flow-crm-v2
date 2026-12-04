@@ -1,0 +1,421 @@
+/* =============================================================================
+   Seus dados: a 1ª etapa do onboarding. O mesmo padrão "lista" da TelaCanal
+   (Canal.module.css): coluna central, cabeçalho centrado e o cartão branco de
+   raio 28, com as duas escolhas, o importador ou o "já importou".
+   Só tokens --via-*; o ciano nunca é texto.
+   ============================================================================= */
+
+.secao {
+  width: 100%;
+  min-width: 0;
+  animation: tela-entra 0.5s var(--via-ease-out) backwards;
+}
+
+.pagina {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  width: min(100%, 42rem);
+  margin: 0 auto;
+  padding: 48px 16px 96px;
+}
+
+/* ---------- cabeçalho ---------- */
+
+.cab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+}
+
+.selo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 30px;
+  padding: 0 12px 0 8px;
+  border-radius: var(--via-r-pilula);
+  background: var(--via-branco);
+  box-shadow: inset 0 0 0 1px var(--via-linha-forte);
+  font-size: var(--via-fs-apoio);
+  font-weight: var(--via-peso-medio);
+  line-height: 1;
+  color: var(--via-tinta);
+}
+
+.selo svg {
+  display: block;
+  width: 16px;
+  height: 16px;
+}
+
+.titulo {
+  margin: 0;
+  font-size: var(--via-fs-pagina);
+  font-weight: var(--via-peso-forte);
+  line-height: var(--via-lh-titulo);
+  letter-spacing: var(--via-ls-pagina);
+  text-wrap: balance;
+  outline: none;
+}
+
+.sub {
+  max-width: 40ch;
+  margin: 0;
+  color: var(--via-tinta-2);
+  font-size: var(--via-fs-corpo);
+  text-wrap: balance;
+}
+
+/* na chegada do login o cabeçalho entra depois do cartão começar a nascer */
+.secao[data-chegada='espera'] .cab {
+  opacity: 0;
+}
+
+.secao[data-chegada='nascendo'] .cab {
+  animation: sobe 0.5s var(--via-ease-out) 0.32s backwards;
+}
+
+/* ---------- o cartão ---------- */
+
+.palco {
+  position: relative;
+}
+
+/* o lugar de onde o cartão nasce (o símbolo do login voa até ele): 96 px, centro a 72 px do topo */
+.nasceMira {
+  position: absolute;
+  top: 24px;
+  left: calc(50% - 48px);
+  width: 96px;
+  height: 96px;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.cartao {
+  position: relative;
+  border-radius: var(--via-r-painel);
+  background: var(--via-branco);
+  box-shadow: var(--via-sombra-card);
+  overflow: hidden;
+}
+
+.cartao[data-chegada='espera'] {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.cartao[data-chegada='espera'] > * {
+  visibility: hidden;
+}
+
+.cartao[data-chegada='nascendo'] {
+  animation: nasce 0.74s var(--via-ease-travessia) backwards;
+}
+
+.cartao[data-chegada='nascendo'] > * {
+  animation: aparece 0.34s var(--via-ease-out) 0.42s backwards;
+}
+
+/* a troca de vista dentro do cartão (escolha, importador, já importou) */
+.vista[data-saindo] {
+  opacity: 0;
+  transition: opacity 0.18s var(--via-ease-snap);
+}
+
+.vista:not([data-saindo]) {
+  animation: aparece 0.32s var(--via-ease-out) backwards;
+}
+
+.lista {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* ---------- as duas escolhas (as linhas da TelaCanal) ---------- */
+
+.linha {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  min-height: 84px;
+  padding: 16px 24px;
+  border: 0;
+  border-top: 1px solid var(--via-linha);
+  background: var(--via-branco);
+  color: var(--via-tinta);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  outline: 2px solid transparent;
+  transition: background-color var(--via-t-estado) var(--via-ease-out);
+}
+
+.lista > li:first-child .linha {
+  border-top: 0;
+}
+
+.linha:hover:not([aria-disabled='true']) {
+  background: var(--via-ciano-nevoa);
+}
+
+.linha:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--via-ciano-forte);
+}
+
+/* gravando a escolha: aria-disabled em vez de disabled, para o foco não cair no body */
+.linha[aria-disabled='true'] {
+  cursor: progress;
+}
+
+.seta {
+  color: var(--via-tinta-3);
+  transition:
+    transform var(--via-t-toque) var(--via-ease-out),
+    color var(--via-t-estado) var(--via-ease-out);
+}
+
+.linha:hover:not([aria-disabled='true']) .seta {
+  transform: translateX(3px);
+  color: var(--via-tinta);
+}
+
+.ladrilho {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 64px;
+  height: 44px;
+  border-radius: var(--via-r-item);
+  background: var(--via-branco);
+  box-shadow: inset 0 0 0 1px var(--via-linha);
+  color: var(--via-tinta);
+}
+
+.ladrilho svg {
+  display: block;
+}
+
+.texto {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.nome {
+  font-size: 0.9375rem;
+  font-weight: var(--via-peso-forte);
+  line-height: 1.35;
+  letter-spacing: var(--via-ls-cartao);
+}
+
+.frase {
+  color: var(--via-tinta-2);
+  font-size: 0.84375rem;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+/* ---------- o importador ---------- */
+
+.painel {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 20px 24px 24px;
+}
+
+/* as abas Planilha e Outro CRM: pílulas como o selo do cabeçalho; a atual em navy */
+.abas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--via-linha);
+}
+
+.aba {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: var(--via-r-pilula);
+  background: var(--via-branco);
+  box-shadow: inset 0 0 0 1px var(--via-linha-forte);
+  color: var(--via-tinta);
+  font: inherit;
+  font-size: var(--via-fs-apoio);
+  font-weight: var(--via-peso-medio);
+  cursor: pointer;
+  outline: 2px solid transparent;
+  transition:
+    background-color var(--via-t-estado) var(--via-ease-out),
+    color var(--via-t-estado) var(--via-ease-out);
+}
+
+.aba:hover:not([aria-selected='true']) {
+  background: var(--via-ciano-nevoa);
+}
+
+.aba[aria-selected='true'] {
+  background: var(--via-tinta);
+  box-shadow: none;
+  color: var(--via-branco);
+}
+
+.aba:focus-visible {
+  box-shadow: var(--via-anel);
+}
+
+.formulario {
+  min-width: 0;
+}
+
+/* Os importadores são os mesmos de Configurações. O que ainda é shadcn ganha aqui a
+   forma da identidade, como os formulários do canal: campo em pílula de 48 px, fundo
+   branco e 16 px (o iPhone não aproxima a tela ao focar), botões em pílula. Os campos
+   do kit ficam de fora: a caixa já desenha a borda, e pintar o <input> de dentro dava
+   borda dupla (como no campo da chave da IA, o kit vale igual no onboarding). */
+.formulario :global(input:not([type='checkbox']):not([type='radio']):not([type='file']):not([type='range']):not([data-caixa] *)) {
+  height: var(--via-controle-campo, 48px);
+  padding-inline: 20px;
+  border: 1px solid var(--via-borda-campo);
+  border-radius: var(--via-r-pilula);
+  background: var(--via-branco);
+  color: var(--via-tinta);
+  font-size: var(--via-fs-campo, 1rem);
+}
+
+.formulario :global(input)::placeholder {
+  color: var(--via-tinta-3);
+}
+
+.formulario :global(input:focus-visible:not([data-caixa] *)) {
+  border-color: var(--via-tinta);
+  outline: 2px solid transparent;
+  box-shadow: var(--via-anel);
+}
+
+.formulario :global(button[class*='rounded-md']:not([data-campo] *)) {
+  border-radius: var(--via-r-pilula);
+}
+
+/* Só a borda: o fundo branco de repouso já vem do botão. Um fundo fixo aqui vencia o
+   hover, e o texto do hover sumia no branco (o "Conectar" do cartão "Outros"). */
+.formulario :global(button[class*='border-input']) {
+  border-color: var(--via-borda-campo);
+}
+
+/* ---------- já importou ---------- */
+
+.acoes {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 32px 24px;
+}
+
+.espera {
+  padding: 24px;
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- celular ---------- */
+
+@media (max-width: 599px) {
+  .pagina {
+    gap: 24px;
+    padding: 28px 16px 64px;
+  }
+
+  .linha {
+    gap: 12px;
+    padding: 16px;
+  }
+
+  .ladrilho {
+    width: 52px;
+    height: 40px;
+  }
+
+  .painel {
+    padding: 16px 16px 20px;
+  }
+
+  .abas {
+    padding-bottom: 16px;
+  }
+
+  .aba {
+    flex: 1;
+    justify-content: center;
+  }
+
+  .acoes {
+    padding: 24px 16px;
+  }
+}
+
+/* ---------- keyframes ---------- */
+
+@keyframes tela-entra {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes aparece {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes sobe {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+/* o cartão nasce do símbolo: o quadrado navy de 96 px no topo (raio 30%) vira o cartão branco */
+@keyframes nasce {
+  0% {
+    clip-path: inset(24px calc(50% - 48px) calc(100% - 120px) calc(50% - 48px) round 29px);
+    background-color: var(--via-tinta);
+  }
+  40% {
+    background-color: var(--via-branco);
+  }
+  100% {
+    clip-path: inset(0 0 0 0 round 28px);
+    background-color: var(--via-branco);
+  }
+}
+
+/* movimento reduzido: estado final no primeiro quadro */
+@media (prefers-reduced-motion: reduce) {
+  .secao,
+  .secao * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

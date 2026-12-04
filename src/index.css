@@ -1,0 +1,779 @@
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@100..900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   VIVER DE IA — Design System Tokens
+   White-first · navy + grays · glass on light surfaces
+   ============================================================ */
+
+:root {
+  /* Navy — cor de marca */
+  --via-navy:        #0A1F3B;
+  --via-navy-deep:   #02162A;
+  --via-navy-darker: #010B1A;
+  --via-blue:        #1E3A5F;
+  --via-blue-soft:   #2A4A6E;
+
+  /* Navy alphas */
+  --via-navy-02: rgba(10,31,59,0.02);
+  --via-navy-04: rgba(10,31,59,0.04);
+  --via-navy-05: rgba(10,31,59,0.05);
+  --via-navy-06: rgba(10,31,59,0.06);
+  --via-navy-08: rgba(10,31,59,0.08);
+  --via-navy-10: rgba(10,31,59,0.10);
+  --via-navy-12: rgba(10,31,59,0.12);
+  --via-navy-14: rgba(10,31,59,0.14);
+  --via-navy-16: rgba(10,31,59,0.16);
+  --via-navy-18: rgba(10,31,59,0.18);
+  --via-navy-20: rgba(10,31,59,0.20);
+  --via-navy-25: rgba(10,31,59,0.25);
+  --via-navy-30: rgba(10,31,59,0.30);
+  --via-navy-40: rgba(10,31,59,0.40);
+  --via-navy-60: rgba(10,31,59,0.60);
+  --via-navy-80: rgba(10,31,59,0.80);
+
+  /* Grayscale */
+  --via-gray-50:  #F7F8FA;
+  --via-gray-100: #F0F2F5;
+  --via-gray-200: #E4E7EC;
+  --via-gray-300: #D0D5DD;
+  --via-gray-400: #98A2B3;
+  --via-gray-500: #667085;
+  --via-gray-600: #475467;
+  --via-gray-700: #344054;
+  --via-gray-800: #1D2939;
+  --via-gray-900: #101828;
+  --via-black: #000000;
+  --via-white: #FFFFFF;
+
+  /* Surfaces */
+  --via-bg:           var(--via-white);
+  --via-bg-2:         var(--via-gray-50);
+  --via-bg-3:         var(--via-gray-100);
+  --via-surface:      var(--via-white);
+  --via-surface-elev: var(--via-white);
+  --via-bg-soft: rgba(10,31,59,0.025);
+
+  /* Texto semântico */
+  --via-text-primary: var(--via-navy);
+  --via-text-body:    var(--via-gray-700);
+  --via-text-muted:   #5C6677;
+  --via-text-faint:   var(--via-gray-400);
+  --via-text-inverse: var(--via-white);
+  --via-text:         var(--via-gray-700);
+  --via-text-soft:    #5C6677;
+  --via-ink-2:        #5E6B82;
+  --via-ink-3:        #5F6981;
+
+  /* Bordas */
+  --via-border-hairline: var(--via-gray-200);
+  --via-border:          var(--via-gray-300);
+  --via-border-soft:     rgba(10,31,59,0.08);
+  --via-border-strong:   var(--via-navy-40);
+
+  /* Status */
+  /* Escurecido de #1F8A5B em 2026-07-31: com texto branco dava 4,33:1, abaixo
+     dos 4,5:1 do WCAG AA (axe pegou em /activities). #187A4F rende 5,3:1. */
+  --via-success: #187A4F;
+  --via-danger:  #B83A3A;
+  /* Escurecido de #B85C5C: 4,43:1 com branco, na margem do reprovado. */
+  --via-coral:   #A64B4B;
+  --via-coral-dark: #8C2C2C;
+  --via-coral-deep: #A14848;
+
+  /* Accent */
+  --via-accent:      var(--via-navy);
+  --via-accent-deep: var(--via-navy-deep);
+  --via-accent-soft: var(--via-gray-300);
+  --via-accent-warm: var(--via-navy-deep);
+
+  /* Glass */
+  --via-glass-card:   linear-gradient(180deg, rgba(255,255,255,0.94), rgba(247,248,250,0.74));
+  --via-glass-card-2: linear-gradient(180deg, rgba(255,255,255,0.88), rgba(247,248,250,0.62));
+  --via-surface-onnavy: linear-gradient(180deg, #FFFFFF 0%, #F5F7FA 100%);
+  --via-edge-hi: rgba(255,255,255,0.95);
+  --via-edge-lo: rgba(255,255,255,0.40);
+  --via-glass-sheen: linear-gradient(180deg, rgba(255,255,255,0.6), transparent);
+
+  /* Fontes */
+  --via-font:         'Geist', system-ui, -apple-system, sans-serif;
+  --via-font-display: 'Geist', system-ui, sans-serif;
+  --via-font-mono:    'Geist Mono', ui-monospace, monospace;
+  --via-fw-light:    300;
+  --via-fw-regular:  400;
+  --via-fw-medium:   500;
+  --via-fw-semibold: 600;
+  --via-fw-bold:     700;
+  --via-fw-black:    900;
+
+  /* Tipografia */
+  --via-fs-hero:    5rem;
+  --via-fs-display: 3.5rem;
+  --via-fs-h1:      2.5rem;
+  --via-fs-h2:      2rem;
+  --via-fs-h3:      1.5rem;
+  --via-fs-h4:      1.125rem;
+  --via-fs-body:    1rem;
+  --via-fs-sm:      0.875rem;
+  --via-fs-xs:      0.75rem;
+  --via-fs-label:   0.6875rem;
+  --via-ls-brand:   0.32em;
+  --via-ls-label:   0.18em;
+  --via-ls-wide:    0.08em;
+  --via-ls-tight:   -0.015em;
+  --via-ls-tighter: -0.025em;
+  --via-lh-tight:   1.02;
+  --via-lh-snug:    1.2;
+  --via-lh-normal:  1.5;
+  --via-lh-loose:   1.65;
+
+  /* Espaçamento */
+  --via-space-1:  4px;  --via-space-2:  8px;  --via-space-3:  12px;
+  --via-space-4:  16px; --via-space-5:  20px; --via-space-6:  24px;
+  --via-space-8:  32px; --via-space-10: 40px; --via-space-12: 48px;
+  --via-space-16: 64px; --via-space-20: 80px; --via-space-24: 96px;
+
+  /* Radii */
+  --via-radius-xs:   4px;  --via-radius-sm:   8px;
+  --via-radius-md:   12px; --via-radius-lg:   20px;
+  --via-radius-xl:   28px; --via-radius-2xl:  40px;
+  --via-radius-pill: 999px;
+
+  /* Sombras */
+  --via-shadow-xs: 0 1px 2px rgba(10,31,59,0.04);
+  --via-shadow-sm: 0 2px 6px rgba(10,31,59,0.05), 0 1px 2px rgba(10,31,59,0.03);
+  --via-shadow-md: 0 6px 18px rgba(10,31,59,0.07), 0 1px 3px rgba(10,31,59,0.04);
+  --via-shadow-lg: 0 16px 40px rgba(10,31,59,0.10), 0 2px 8px rgba(10,31,59,0.05);
+  --via-shadow-xl: 0 32px 80px rgba(10,31,59,0.14), 0 4px 16px rgba(10,31,59,0.06);
+  --via-shadow-glass-light:
+    inset 0 1px 0 rgba(255,255,255,0.95),
+    inset 0 -1px 0 rgba(255,255,255,0.30),
+    0 12px 32px rgba(10,31,59,0.08),
+    0 2px 8px rgba(10,31,59,0.04);
+  --via-shadow-glass-dark:
+    inset 0 1px 0 rgba(255,255,255,0.25),
+    inset 0 -1px 0 rgba(255,255,255,0.06),
+    0 16px 40px rgba(0,0,0,0.30),
+    0 4px 12px rgba(0,0,0,0.15);
+  --via-shadow-focus: 0 0 0 3px rgba(10,31,59,0.15);
+
+  /* Blur */
+  --via-blur-sm: blur(8px)  saturate(140%);
+  --via-blur-md: blur(16px) saturate(160%);
+  --via-blur-lg: blur(28px) saturate(180%);
+  --via-blur-xl: blur(48px) saturate(180%);
+
+  /* Motion */
+  --via-ease:     cubic-bezier(0.32, 0.08, 0.24, 1);
+  --via-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --via-t-fast:   120ms var(--via-ease);
+  --via-t:        180ms var(--via-ease);
+  --via-t-slow:   360ms var(--via-ease);
+
+  /* Layout */
+  --via-container: 1280px;
+  --via-content:   760px;
+  --via-narrow:    560px;
+
+  /* Mesh atmospheres */
+  --via-mesh-light:
+    radial-gradient(ellipse 60% 70% at 12% 0%,  rgba(30,58,95,0.28)  0%, transparent 55%),
+    radial-gradient(ellipse 50% 60% at 95% 8%,  rgba(46,76,118,0.22) 0%, transparent 55%),
+    radial-gradient(ellipse 70% 80% at 100% 100%, rgba(10,31,59,0.30) 0%, transparent 55%),
+    radial-gradient(ellipse 50% 60% at 5% 100%, rgba(30,58,95,0.18)  0%, transparent 55%),
+    linear-gradient(135deg, #CCD4DD 0%, #A7B2C0 100%);
+
+  --via-mesh-navy:
+    radial-gradient(ellipse 60% 70% at 12% 0%,  rgba(46,76,118,0.55) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 60% at 95% 8%,  rgba(30,58,95,0.50)  0%, transparent 60%),
+    radial-gradient(ellipse 70% 80% at 100% 100%, rgba(2,22,42,0.85) 0%, transparent 55%),
+    radial-gradient(ellipse 50% 60% at 5% 100%, rgba(46,76,118,0.40) 0%, transparent 55%),
+    linear-gradient(135deg, #0A1F3B 0%, #02162A 100%);
+
+  /* ─── Compatibilidade: tokens HSL antigos mapeados para novos valores ─── */
+  --background:             0 0% 100%;
+  --foreground:             213 96% 9%;
+  --card:                   0 0% 98%;
+  --card-foreground:        213 96% 9%;
+  --popover:                0 0% 98%;
+  --popover-foreground:     213 96% 9%;
+  /* --primary = --via-navy (#0A1F3B) para alinhar botões/links shadcn à marca VIA */
+  --primary:                214 74% 14%;
+  --primary-foreground:     0 0% 100%;
+  --secondary:              0 0% 96%;
+  --secondary-foreground:   213 96% 9%;
+  --muted:                  0 0% 89%;
+  --muted-foreground:       213 40% 30%;
+  /* O hover dos botões secundários e o destaque dos itens de lista e menu: o ciano
+     névoa (#F0FBFC, o --via-ciano-nevoa) com texto navy, como o Botao. Antes o
+     Tailwind pintava esse hover de navy, e onde o texto ou o fundo não trocava ele sumia. */
+  --accent:                 185 67% 96.5%;
+  --accent-foreground:      213 96% 9%;
+  /* Mesmo vermelho do --via-danger (#B83A3A): 5,3:1 com branco e com o fundo
+     claro. O anterior (0 84% 60%) dava 3,8:1 no texto "Remover" e reprovava no axe. */
+  --destructive:            0 52% 47%;
+  --destructive-foreground: 210 40% 98%;
+  /* Mesmo verde do --via-success (#187A4F): 5,3:1 com branco. O anterior
+     (160 84% 39%) dava 2,6:1 e reprovava no axe nos selos "Conectado/Ativo". */
+  --success:                154 67% 29%;
+  --success-foreground:     0 0% 100%;
+  --warning:                43 96% 56%;
+  /* Texto navy sobre o amarelo: branco dava 1,7:1 e reprovava no axe no selo "Pendente". */
+  --warning-foreground:     213 96% 9%;
+  --border:                 0 0% 82%;
+  --input:                  0 0% 82%;
+  /* --ring = --via-navy (#0A1F3B) — mesmo navy do --primary */
+  --ring:                   214 74% 14%;
+  --radius:                 0.75rem;
+  --sidebar-background:     213 96% 6%;
+  --sidebar-foreground:     240 20% 95%;
+  --sidebar-primary:        213 60% 12%;
+  --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-accent:         213 96% 9%;
+  --sidebar-accent-foreground: 240 20% 95%;
+  --sidebar-border:         213 96% 9%;
+  --sidebar-ring:           213 60% 12%;
+  --accent-primary:         213 60% 12%;
+  --accent-primary-hover:   213 60% 18%;
+  --accent-primary-light:   213 60% 28%;
+  --accent-warm:            213 96% 9%;
+}
+
+/* ── Dark mode ── */
+[data-theme="dark"],
+.dark {
+  --via-bg:           #0B1220;
+  --via-bg-2:         #131C30;
+  --via-bg-3:         #1B273F;
+  --via-surface:      #131C30;
+  --via-surface-elev: #1B273F;
+  --via-bg-soft:      rgba(255,255,255,0.04);
+  --via-gray-50:  #0F1729;
+  --via-gray-100: #17213A;
+  --via-text-primary: #F4F6FA;
+  --via-text-body:    #D0D5DD;
+  --via-text-muted:   #AEB8C6;
+  --via-text-faint:   #9CA5B5;
+  --via-text-inverse: var(--via-navy);
+  --via-text:      #D0D5DD;
+  --via-text-soft: #AEB8C6;
+  --via-ink-2:     #B4BBC9;
+  --via-ink-3:     #AEB8C6;
+  --via-border-hairline: rgba(255,255,255,0.10);
+  --via-border:          rgba(255,255,255,0.18);
+  --via-border-soft:     rgba(255,255,255,0.12);
+  --via-border-strong:   rgba(255,255,255,0.30);
+  --via-navy-06: rgba(255,255,255,0.07);
+  --via-navy-08: rgba(255,255,255,0.09);
+  --via-navy-10: rgba(255,255,255,0.11);
+  --via-navy-12: rgba(255,255,255,0.13);
+  --via-navy-20: rgba(255,255,255,0.22);
+  --via-glass-card:   linear-gradient(180deg, rgba(255,255,255,0.055), rgba(255,255,255,0.025));
+  --via-glass-card-2: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.018));
+  --via-edge-hi: rgba(255,255,255,0.08);
+  --via-edge-lo: rgba(255,255,255,0.05);
+  --via-glass-sheen: linear-gradient(180deg, rgba(255,255,255,0.05), transparent);
+  --via-danger: #E58A8A;
+  --via-coral-dark: #E89B9B;
+  color-scheme: dark;
+
+  /* Compat HSL dark */
+  --background:         220 20% 8%;
+  --foreground:         210 20% 92%;
+  --card:               220 18% 11%;
+  --card-foreground:    210 20% 92%;
+  --popover:            220 18% 11%;
+  --popover-foreground: 210 20% 92%;
+  --primary:            210 20% 85%;
+  --primary-foreground: 220 20% 8%;
+  --secondary:          220 16% 15%;
+  --secondary-foreground: 210 20% 92%;
+  --muted:              220 16% 15%;
+  --muted-foreground:   210 10% 55%;
+  --border:             220 14% 20%;
+  --input:              220 14% 20%;
+  --ring:               210 20% 70%;
+  --sidebar-background: 220 20% 6%;
+  --sidebar-foreground: 210 10% 55%;
+  --sidebar-primary:    210 20% 70%;
+  --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-accent:     220 16% 15%;
+  --sidebar-accent-foreground: 210 20% 92%;
+  --sidebar-border:     220 14% 20%;
+  --sidebar-ring:       210 20% 70%;
+  --accent-primary:     210 20% 70%;
+  --accent-primary-hover: 210 20% 78%;
+  /* No escuro, o hover é um cinza-azulado escuro com texto claro (o par do --secondary). */
+  --accent:             220 16% 15%;
+  --accent-foreground:  210 20% 92%;
+}
+
+/* ── Base ── */
+@layer base {
+  html { -webkit-font-smoothing: antialiased; }
+  * { @apply border-border; }
+  body {
+    font-family: var(--via-font);
+    font-weight: var(--via-fw-regular);
+    font-size: var(--via-fs-body);
+    line-height: var(--via-lh-loose);
+    color: var(--via-text-body);
+    background: var(--via-bg);
+    @apply antialiased;
+  }
+  :where(h1,h2,h3,h4) { color: var(--via-text-primary); margin: 0; }
+  h1 { font-family: var(--via-font-display); font-weight: 500; font-size: var(--via-fs-h1); line-height: var(--via-lh-tight); letter-spacing: var(--via-ls-tighter); }
+  h2 { font-family: var(--via-font-display); font-weight: 500; font-size: var(--via-fs-h2); line-height: var(--via-lh-snug);  letter-spacing: var(--via-ls-tighter); }
+  h3 { font-family: var(--via-font); font-weight: var(--via-fw-semibold); font-size: var(--via-fs-h3); line-height: var(--via-lh-snug); letter-spacing: var(--via-ls-tight); }
+  h4 { font-family: var(--via-font); font-weight: var(--via-fw-semibold); font-size: var(--via-fs-h4); }
+  p { margin: 0; }
+  a { color: var(--via-navy); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  [data-theme="dark"] a:not([class]) { color: #8FB8F6; }
+
+  /* O item em destaque nas listas de seleção, nos menus e na busca (Radix e cmdk): o
+     fundo claro do accent quase não se separa da lista, e esse destaque é o foco do
+     teclado. A barra navy à esquerda deixa claro qual item está em foco. */
+  :is([role='option'], [role='menuitem'], [role='menuitemcheckbox'], [role='menuitemradio'])[data-highlighted],
+  [cmdk-item][data-selected='true'] {
+    box-shadow: inset 3px 0 0 hsl(var(--primary));
+  }
+}
+
+/* ── Utilidades ── */
+@layer utilities {
+  .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+  .scrollbar-hide::-webkit-scrollbar { display: none; }
+
+  /* Área rolável com scrollbar discreta nos tokens VIA.
+     Usada onde o scroll precisa ser do container, não da página: dropdown de
+     notificações, lista de conversas e histórico de mensagens.
+     Firefox usa scrollbar-width/color; WebKit usa os pseudo-elementos. */
+  .via-scroll {
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--via-navy-20) transparent;
+    /* Impede que o scroll continue na página ao chegar no fim da lista. */
+    overscroll-behavior: contain;
+  }
+  .via-scroll::-webkit-scrollbar { width: 8px; height: 8px; }
+  .via-scroll::-webkit-scrollbar-track { background: transparent; }
+  .via-scroll::-webkit-scrollbar-thumb {
+    background-color: var(--via-navy-20);
+    border-radius: 999px;
+    /* Borda transparente afina o polegar sem encostar na borda do container. */
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+  .via-scroll::-webkit-scrollbar-thumb:hover { background-color: var(--via-navy-40); }
+
+  /* Variante horizontal: chips de canal que não podem quebrar linha. */
+  .via-scroll-x {
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: thin;
+    scrollbar-color: var(--via-navy-20) transparent;
+    overscroll-behavior-x: contain;
+  }
+  .via-scroll-x::-webkit-scrollbar { height: 6px; }
+  .via-scroll-x::-webkit-scrollbar-track { background: transparent; }
+  .via-scroll-x::-webkit-scrollbar-thumb {
+    background-color: var(--via-navy-20);
+    border-radius: 999px;
+  }
+  .via-scroll-x::-webkit-scrollbar-thumb:hover { background-color: var(--via-navy-40); }
+}
+
+/* ── Componentes canônicos VIA ── */
+@layer components {
+
+  /* Glass surfaces */
+  .via-glass {
+    background: linear-gradient(180deg, rgba(255,255,255,0.70) 0%, rgba(255,255,255,0.42) 100%);
+    backdrop-filter: var(--via-blur-md);
+    -webkit-backdrop-filter: var(--via-blur-md);
+    border: 1px solid rgba(255,255,255,0.80);
+    border-radius: var(--via-radius-lg);
+    box-shadow: var(--via-shadow-glass-light);
+  }
+  .via-glass-strong {
+    background: linear-gradient(180deg, rgba(255,255,255,0.85) 0%, rgba(255,255,255,0.58) 100%);
+    backdrop-filter: var(--via-blur-lg);
+    -webkit-backdrop-filter: var(--via-blur-lg);
+    border: 1px solid rgba(255,255,255,0.95);
+    border-radius: var(--via-radius-lg);
+    box-shadow: var(--via-shadow-glass-light);
+  }
+  .via-glass-dark {
+    background: linear-gradient(180deg, rgba(255,255,255,0.10) 0%, rgba(255,255,255,0.03) 100%);
+    backdrop-filter: var(--via-blur-md);
+    -webkit-backdrop-filter: var(--via-blur-md);
+    border: 1px solid rgba(255,255,255,0.18);
+    border-radius: var(--via-radius-lg);
+    box-shadow: var(--via-shadow-glass-dark);
+    color: var(--via-white);
+  }
+  [data-theme="dark"] .via-glass {
+    background: linear-gradient(180deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.03) 100%);
+    border-color: rgba(255,255,255,0.10);
+  }
+  [data-theme="dark"] .via-glass-strong {
+    background: linear-gradient(180deg, rgba(255,255,255,0.09) 0%, rgba(255,255,255,0.05) 100%);
+    border-color: rgba(255,255,255,0.14);
+  }
+
+  /* Mesh */
+  .via-mesh-light { background: var(--via-mesh-light); position: relative; }
+  .via-mesh-navy  { background: var(--via-mesh-navy);  color: var(--via-white); position: relative; }
+  .via-mesh-navy h1, .via-mesh-navy h2, .via-mesh-navy h3, .via-mesh-navy h4,
+  .via-glass-dark h1, .via-glass-dark h2, .via-glass-dark h3, .via-glass-dark h4 { color: inherit; }
+
+  /* Card */
+  .via-card {
+    background: var(--via-white);
+    border: 1px solid var(--via-border-hairline);
+    border-radius: var(--via-radius-lg);
+    padding: var(--via-space-6);
+  }
+  .via-card-dark {
+    background: var(--via-navy);
+    border-radius: var(--via-radius-lg);
+    padding: var(--via-space-6);
+    color: var(--via-white);
+  }
+
+  /* Pill canônica */
+  .via-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 11px;
+    border-radius: var(--via-radius-pill);
+    font-family: var(--via-font);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: -0.004em;
+    white-space: nowrap;
+    line-height: 1.4;
+    background: var(--via-gray-100);
+    color: var(--via-text-muted);
+    border: 1px solid var(--via-border-hairline);
+  }
+
+  /* CTA primário */
+  .via-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 22px;
+    background: linear-gradient(180deg, #0A1F3B, #02162A);
+    color: #fff;
+    border: 1px solid #02162A;
+    border-radius: var(--via-radius-pill);
+    font-family: var(--via-font);
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: -0.004em;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.15), 0 8px 18px -6px rgba(10,31,59,0.4);
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform var(--via-t);
+    border: none;
+  }
+  .via-cta:hover { transform: translateY(-1px); text-decoration: none; }
+
+  /* Hover signature · bar lateral navy */
+  .via-row { position: relative; overflow: hidden; }
+  .via-row::before {
+    content: '';
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 2px;
+    background: linear-gradient(180deg, #0A1F3B, transparent);
+    opacity: 0;
+    transition: opacity var(--via-t);
+  }
+  .via-row:hover::before { opacity: 1; }
+
+  /* Atmospheric (radial sutil em cards/heroes) */
+  .via-atmospheric {
+    background:
+      radial-gradient(ellipse 70% 60% at 0% 0%, rgba(10,31,59,0.04), transparent 60%),
+      var(--via-white);
+  }
+
+  /* Tipografia canônica */
+  .via-hero {
+    font-family: var(--via-font-display);
+    font-size: clamp(2.5rem, 6vw, var(--via-fs-hero));
+    font-weight: 500;
+    line-height: var(--via-lh-tight);
+    letter-spacing: var(--via-ls-tighter);
+    color: var(--via-text-primary);
+  }
+  .via-display {
+    font-family: var(--via-font-display);
+    font-size: clamp(2rem, 4.5vw, var(--via-fs-display));
+    font-weight: 500;
+    line-height: var(--via-lh-tight);
+    letter-spacing: var(--via-ls-tighter);
+    color: var(--via-text-primary);
+  }
+  .via-label {
+    font-family: var(--via-font);
+    font-size: var(--via-fs-label);
+    font-weight: var(--via-fw-semibold);
+    letter-spacing: var(--via-ls-label);
+    text-transform: uppercase;
+    color: var(--via-text-muted);
+  }
+  .via-wordmark {
+    font-family: var(--via-font);
+    font-weight: 300;
+    letter-spacing: var(--via-ls-brand);
+    text-transform: uppercase;
+    color: currentColor;
+  }
+
+  /* Sections LP */
+  .lp-section-light { background-color: var(--via-gray-100); color: var(--via-navy); }
+  .lp-section-dark  { background: var(--via-mesh-navy); }
+  .lp-section-spacing { @apply py-24 lg:py-32; }
+
+  /* Cards LP (compat legada) */
+  .lp-solid-card      { background: var(--via-white); border: 1px solid var(--via-gray-200); border-radius: var(--via-radius-md); }
+  .lp-solid-card-dark { background: var(--via-blue); border: 1px solid rgba(255,255,255,0.08); border-radius: var(--via-radius-md); }
+  .lp-glass-card      { background: var(--via-glass-card); backdrop-filter: var(--via-blur-md); border: 1px solid var(--via-border-soft); border-radius: var(--via-radius-lg); }
+}
+
+/* ─── Conversa de configuração (src/components/setup/conversa) ───
+   Fundo branco e os movimentos da conversa: a troca que entra, a que
+   esmaece, a plataforma "pensando". */
+@layer components {
+  /* Fundo branco, como o resto da plataforma (white-first): o que dá
+     profundidade é o painel de vidro com a sombra da marca, não o fundo. */
+  .via-conversa-fundo { background: var(--via-bg); }
+  [data-theme="dark"] .via-conversa-fundo,
+  .dark .via-conversa-fundo {
+    background:
+      radial-gradient(ellipse 55% 50% at 15% 10%, rgba(46,76,118,0.35), transparent 62%),
+      radial-gradient(ellipse 45% 45% at 88% 18%, rgba(166,75,75,0.12), transparent 62%),
+      radial-gradient(ellipse 60% 55% at 72% 96%, rgba(30,58,95,0.45), transparent 62%),
+      var(--via-bg);
+  }
+
+  /* Uma parte entra (conversa → canal → conclusão) subindo de leve. */
+  .via-fase-entrar { animation: via-conversa-entrar 520ms var(--via-ease-out) both; }
+
+  /*
+    As telas (canal, conclusão) seguem a identidade da tela de entrada: página
+    branca, um painel de vidro com a sombra da marca (a mesma do auth-wrap) e
+    uma capa em mesh navy com o título. Tudo que abre é redondo — painel,
+    cartões, campos e botões em pílula — só dentro da configuração;
+    Configurações continua com o padrão do app.
+  */
+  .via-setup-tela .via-painel {
+    overflow: hidden;
+    background: linear-gradient(180deg, rgba(255,255,255,0.88) 0%, rgba(247,248,250,0.72) 100%);
+    backdrop-filter: var(--via-blur-lg);
+    -webkit-backdrop-filter: var(--via-blur-lg);
+    border: 1px solid rgba(255,255,255,0.92);
+    border-radius: var(--via-radius-xl);
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,0.95),
+      0 32px 80px rgba(10,31,59,0.14),
+      0 4px 16px rgba(10,31,59,0.06);
+  }
+  [data-theme="dark"] .via-setup-tela .via-painel, .dark .via-setup-tela .via-painel {
+    background: linear-gradient(180deg, rgba(255,255,255,0.09) 0%, rgba(255,255,255,0.05) 100%);
+    border-color: rgba(255,255,255,0.14);
+  }
+  .via-painel-capa {
+    background: var(--via-mesh-navy);
+    color: var(--via-white);
+    padding: 1.375rem 1.5rem 1.25rem;
+  }
+  .via-painel-capa h2 { color: inherit; }
+  .via-painel-capa p { color: rgba(255,255,255,0.74); }
+  .via-setup-tela .via-card {
+    border-radius: var(--via-radius-lg);
+    background: rgba(255,255,255,0.72);
+    border-color: rgba(10,31,59,0.08);
+  }
+  [data-theme="dark"] .via-setup-tela .via-card, .dark .via-setup-tela .via-card { background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.12); }
+  .via-setup-tela input:not([type="checkbox"]):not([type="radio"]),
+  .via-setup-tela textarea,
+  .via-setup-tela code {
+    border-radius: 14px;
+  }
+  .via-setup-tela input:not([type="checkbox"]):not([type="radio"]) { height: 2.75rem; padding-left: 1rem; padding-right: 1rem; background: rgba(255,255,255,0.85); }
+  [data-theme="dark"] .via-setup-tela input:not([type="checkbox"]):not([type="radio"]), .dark .via-setup-tela input:not([type="checkbox"]):not([type="radio"]) { background: rgba(255,255,255,0.06); }
+  .via-setup-tela button.inline-flex.items-center.justify-center {
+    border-radius: var(--via-radius-pill);
+    padding-left: 1.25rem; padding-right: 1.25rem;
+    transition: transform 160ms var(--via-ease), box-shadow 160ms var(--via-ease), background-color 160ms var(--via-ease), opacity 160ms var(--via-ease);
+  }
+  .via-setup-tela button.inline-flex.items-center.justify-center:not(:disabled):hover { transform: translateY(-1px); }
+  .via-setup-tela button.inline-flex.items-center.justify-center:not(:disabled):active { transform: translateY(0) scale(0.98); }
+
+  /* As formas de conectar: linhas de uma lista só, não caixas soltas. */
+  .via-opcao {
+    display: flex; align-items: center; gap: 0.875rem; width: 100%; text-align: left;
+    padding: 0.875rem 1rem; border-radius: 18px;
+    transition: background-color 180ms var(--via-ease), transform 180ms var(--via-ease);
+  }
+  .via-opcao:hover, .via-opcao:focus-visible { background: rgba(10,31,59,0.045); outline: none; }
+  .via-opcao:focus-visible { box-shadow: var(--via-shadow-focus); }
+  .via-opcao:active { transform: scale(0.995); }
+  .via-opcao:disabled { opacity: 0.55; }
+  .via-opcao-marca {
+    width: 1.125rem; height: 1.125rem; flex: none; border-radius: 999px;
+    border: 1.5px solid rgba(10,31,59,0.28); background: transparent;
+    transition: border-color 180ms var(--via-ease), box-shadow 180ms var(--via-ease), background-color 180ms var(--via-ease);
+  }
+  .via-opcao:hover .via-opcao-marca { border-color: var(--via-navy); }
+  .via-opcao-marca[data-marcada="true"] { border-color: var(--via-navy); background: var(--via-navy); box-shadow: inset 0 0 0 3px rgba(255,255,255,0.95); }
+  /* Variante caixa (várias escolhas): quadrado com o check dentro. */
+  .via-opcao-marca.via-opcao-caixa { border-radius: 6px; }
+  .via-opcao-marca.via-opcao-caixa[data-marcada="true"] { box-shadow: none; }
+  .via-opcao-logo { display: inline-flex; width: 1.75rem; justify-content: center; flex: none; }
+
+  /* A marca de um provedor como ícone de app: quadrado arredondado na cor da marca. */
+  .via-logo-tile {
+    display: inline-grid; place-items: center; flex: none;
+    border-radius: 26%; overflow: hidden;
+    box-shadow: inset 0 0 0 1px rgba(10,31,59,0.08);
+  }
+  .via-logo-tile img { display: block; object-fit: contain; }
+  .via-logo-tile svg { display: block; }
+  .via-opcao-seta { transition: transform 200ms var(--via-ease-out), opacity 200ms var(--via-ease); opacity: 0.55; }
+  .via-opcao:hover .via-opcao-seta { transform: translateX(3px); opacity: 1; }
+
+  /* Altura que acompanha o conteúdo (grid 0fr → 1fr), sem pulo. */
+  .via-desdobrar { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 480ms var(--via-ease-out), opacity 320ms var(--via-ease); opacity: 0; }
+  .via-desdobrar[data-aberto="true"] { grid-template-rows: 1fr; opacity: 1; }
+  .via-desdobrar > * { min-height: 0; overflow: hidden; }
+
+  /* Troca de vista dentro do painel (lista ↔ formulário). */
+  .via-vista-entrar { animation: via-vista-entrar 360ms var(--via-ease-out) both; }
+  .via-vista-sair   { animation: via-vista-sair 180ms var(--via-ease) both; }
+  @keyframes via-vista-entrar { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes via-vista-sair   { from { opacity: 1; transform: translateY(0); }   to { opacity: 0; transform: translateY(-6px); } }
+
+  /* Entrada escalonada: título, painel, rodapé. */
+  .via-setup-entrar > * { animation: via-conversa-entrar 560ms var(--via-ease-out) both; }
+  .via-setup-entrar > :nth-child(2) { animation-delay: 90ms; }
+  .via-setup-entrar > :nth-child(3) { animation-delay: 180ms; }
+  .via-setup-entrar > :nth-child(4) { animation-delay: 260ms; }
+  .via-setup-entrar > :nth-child(5) { animation-delay: 340ms; }
+
+  /* A marca do provedor escolhido toma a tela: mesh navy, logo que respira, sai. */
+  .via-apresentacao {
+    position: fixed; inset: 0; z-index: 60;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.5rem;
+    background: var(--via-mesh-navy);
+    color: var(--via-white);
+    animation: via-apresentacao-entrar 420ms var(--via-ease-out) both;
+  }
+  .via-apresentacao-sair { animation: via-apresentacao-sair 360ms var(--via-ease) both; }
+  .via-apresentacao-logo {
+    position: relative; display: grid; place-items: center;
+    animation: via-apresentacao-logo 720ms var(--via-ease-out) both;
+  }
+  /* Um brilho na cor da marca atrás do ícone, respirando devagar. */
+  .via-apresentacao-logo::before {
+    content: ""; position: absolute; inset: -70%; border-radius: 999px; z-index: -1;
+    background: radial-gradient(circle, var(--via-brilho, rgba(255,255,255,0.3)) 0%, transparent 62%);
+    filter: blur(10px);
+    animation: via-apresentacao-brilho 2600ms ease-in-out 300ms infinite;
+  }
+  .via-apresentacao-logo .via-logo-tile {
+    box-shadow: 0 28px 72px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.12);
+  }
+  .via-apresentacao-nome { margin-top: 1.25rem; font-size: 1.5rem; font-weight: 500; letter-spacing: -0.015em; animation: via-conversa-entrar 520ms var(--via-ease-out) 220ms both; }
+  .via-apresentacao-sub  { font-size: 0.9375rem; color: rgba(255,255,255,0.72); animation: via-conversa-entrar 520ms var(--via-ease-out) 340ms both; }
+  @keyframes via-apresentacao-entrar { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes via-apresentacao-sair   { from { opacity: 1; } to { opacity: 0; } }
+  @keyframes via-apresentacao-logo {
+    0%   { transform: scale(0.72); opacity: 0; }
+    60%  { transform: scale(1.04); opacity: 1; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+  @keyframes via-apresentacao-brilho {
+    0%, 100% { opacity: 0.75; transform: scale(1); }
+    50%      { opacity: 1; transform: scale(1.12); }
+  }
+
+  /* O check da trilha e das conferências dá um pulo curto ao aparecer. */
+  .via-check-pop { animation: via-check-pop 420ms var(--via-ease-out) both; }
+  @keyframes via-check-pop { 0% { transform: scale(0.4); opacity: 0; } 60% { transform: scale(1.18); opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .via-fase-entrar, .via-vista-entrar, .via-vista-sair, .via-setup-entrar > *, .via-check-pop, .via-apresentacao-logo, .via-apresentacao-logo::before, .via-apresentacao-nome, .via-apresentacao-sub { animation: none; }
+    .via-desdobrar, .via-opcao, .via-opcao-marca, .via-opcao-seta { transition: none; }
+  }
+
+  /* Balão da plataforma: vidro leve; balão da pessoa: navy. */
+  .via-conversa-balao {
+    background: linear-gradient(180deg, rgba(255,255,255,0.78) 0%, rgba(255,255,255,0.52) 100%);
+    backdrop-filter: var(--via-blur-sm);
+    -webkit-backdrop-filter: var(--via-blur-sm);
+    border: 1px solid rgba(255,255,255,0.85);
+    box-shadow: var(--via-shadow-sm);
+  }
+  [data-theme="dark"] .via-conversa-balao,
+  .dark .via-conversa-balao {
+    background: linear-gradient(180deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.04) 100%);
+    border-color: rgba(255,255,255,0.12);
+  }
+  .via-conversa-balao-voce {
+    background: linear-gradient(180deg, var(--via-navy) 0%, var(--via-blue) 100%);
+    box-shadow: var(--via-shadow-md);
+  }
+
+  /* A troca que entra sobe suave; a anterior esmaece e recua. */
+  .via-conversa-entrar {
+    animation: via-conversa-entrar 560ms var(--via-ease-out) both;
+  }
+  .via-conversa-entrar-tarde { animation-delay: 140ms; }
+  .via-conversa-anterior {
+    opacity: 0.35;
+    transform: translateY(-6px) scale(0.985);
+    transform-origin: top left;
+    transition: opacity 700ms var(--via-ease-out), transform 700ms var(--via-ease-out);
+  }
+  @keyframes via-conversa-entrar {
+    from { opacity: 0; transform: translateY(18px) scale(0.985); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  /* "Pensando": três pontos que respiram, em sequência. */
+  .via-conversa-ponto {
+    animation: via-conversa-ponto 1.1s var(--via-ease) infinite;
+  }
+  @keyframes via-conversa-ponto {
+    0%, 60%, 100% { opacity: 0.35; transform: translateY(0); }
+    30%           { opacity: 1;    transform: translateY(-3px); }
+  }
+
+  /* Avatar: anel que pulsa enquanto a plataforma escreve. */
+  .via-conversa-avatar-pulso::before {
+    content: "";
+    position: absolute;
+    inset: -4px;
+    border-radius: 999px;
+    border: 1.5px solid rgba(10,31,59,0.35);
+    animation: via-conversa-pulso 1.6s var(--via-ease-out) infinite;
+  }
+  @keyframes via-conversa-pulso {
+    from { opacity: 0.8; transform: scale(0.85); }
+    to   { opacity: 0;   transform: scale(1.35); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .via-conversa-entrar, .via-conversa-ponto, .via-conversa-avatar-pulso::before { animation: none; }
+    .via-conversa-anterior { transition: none; transform: none; }
+  }
+}

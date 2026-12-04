@@ -1,0 +1,142 @@
+/* Configurações › Primeiros passos: o miolo das seções (O seu CRM, Refazer, Kit inicial,
+   Extras e Demonstração). Cada seção é um Cartao do kit; aqui ficam o texto de apoio, as
+   filas de botões e os grupos do kit. */
+
+.secoes {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--via-esp-6);
+  min-width: 0;
+}
+
+/* "O seu CRM" com o planejador aberto (`data-planejando`, de SeuCRMSettings) deixa de ser
+   caixa: as opções, o painel e a prévia são cartões e ficavam cartão dentro de cartão, e
+   o recheio tirava 48 px do planejador (a 1280 a prévia saía do lado do painel). Sem a
+   caixa, ele fica sobre o fundo da página, como no onboarding. Pelo CSS, e não trocando o
+   cartão por outro elemento: a troca remontaria o planejador no meio da edição. */
+.secaoDoCrm:has([data-planejando]) {
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+/* O miolo de uma seção: a pilha sob o topo do cartão. */
+.pilha {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--via-esp-4);
+  min-width: 0;
+}
+
+.texto {
+  margin: 0;
+  max-width: 64ch;
+  color: var(--via-tinta-2);
+  font-size: var(--via-fs-apoio);
+  line-height: var(--via-lh-corpo);
+}
+
+.botoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--via-esp-3);
+}
+
+/* A lista dos extras e o resumo do seu CRM. */
+.lista {
+  display: grid;
+  gap: var(--via-esp-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--via-tinta);
+  font-size: var(--via-fs-apoio);
+  line-height: var(--via-lh-corpo);
+}
+
+.apoio {
+  color: var(--via-tinta-2);
+}
+
+/* Um bloco do kit (Automações, Follow-up...): a legenda no desenho do rótulo do Campo. */
+.grupo {
+  display: grid;
+  gap: var(--via-esp-2);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.grupo > legend {
+  margin-bottom: var(--via-esp-1);
+  padding: 0;
+}
+
+.itens {
+  display: grid;
+  gap: var(--via-esp-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Um item marcável: a linha toda marca, e o hover mostra que ela é clicável. */
+.item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--via-esp-3);
+  margin-left: calc(-1 * var(--via-esp-2));
+  padding: var(--via-esp-2);
+  border-radius: var(--via-r-item);
+  color: var(--via-tinta);
+  font-size: var(--via-fs-apoio);
+  line-height: var(--via-lh-ui);
+  cursor: pointer;
+  transition: background-color var(--via-tr-estado);
+}
+
+.item:hover {
+  background: var(--via-canvas);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .item {
+    transition: none;
+  }
+}
+
+.item > button {
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.itemTextos {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.itemNome {
+  font-weight: var(--via-peso-medio);
+}
+
+.itemDetalhe {
+  color: var(--via-tinta-2);
+  font-size: var(--via-fs-meta);
+  line-height: var(--via-lh-corpo);
+  overflow-wrap: anywhere;
+}
+
+/* Os passos do follow-up, sob a caixa dele. */
+.passos {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0 0 0 calc(16px + var(--via-esp-3));
+  list-style: none;
+  color: var(--via-tinta-2);
+  font-size: var(--via-fs-meta);
+  line-height: var(--via-lh-corpo);
+}

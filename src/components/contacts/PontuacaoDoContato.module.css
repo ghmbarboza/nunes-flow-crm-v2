@@ -1,0 +1,105 @@
+/* A pontuação na ficha do contato: o total no topo do cartão e, embaixo, de onde
+   vieram os pontos, o mais recente primeiro. */
+
+.historico {
+  display: grid;
+  gap: var(--via-esp-3);
+  min-width: 0;
+}
+
+.subtitulo {
+  margin: 0;
+  color: var(--via-tinta);
+  font-size: var(--via-fs-corpo);
+  font-weight: var(--via-peso-medio);
+  line-height: var(--via-lh-ui);
+}
+
+.vazio {
+  margin: 0;
+  color: var(--via-tinta-3);
+  font-size: var(--via-fs-apoio);
+  line-height: var(--via-lh-corpo);
+}
+
+.lista {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Linha fina entre os itens, como nas listas do kit. */
+.item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--via-esp-4);
+  min-width: 0;
+  padding: var(--via-esp-3) 0;
+  border-top: 1px solid var(--via-linha);
+}
+
+.item:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+/* O item que recebe o foco depois do "Ver mais": o anel só aparece com o teclado. */
+.item:focus {
+  outline: none;
+}
+
+.item:focus-visible {
+  outline: 2px solid transparent;
+  box-shadow: var(--via-anel);
+}
+
+.textos {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.motivo {
+  margin: 0;
+  color: var(--via-tinta);
+  font-size: var(--via-fs-corpo);
+  line-height: var(--via-lh-ui);
+  overflow-wrap: anywhere;
+}
+
+.quando {
+  margin: 0;
+  color: var(--via-tinta-3);
+  font-size: var(--via-fs-meta);
+  line-height: var(--via-lh-ui);
+  font-variant-numeric: tabular-nums;
+}
+
+/* A variação em navy, com algarismos de mesma largura: os números se alinham na coluna. */
+.variacao {
+  flex: none;
+  color: var(--via-tinta);
+  font-size: var(--via-fs-corpo);
+  font-weight: var(--via-peso-medio);
+  line-height: var(--via-lh-ui);
+  font-variant-numeric: tabular-nums;
+}
+
+.carregando {
+  display: grid;
+  gap: var(--via-esp-3);
+}
+
+.mais {
+  justify-self: start;
+}
+
+/* A linha de apoio no fim da lista aberta. */
+.fim {
+  margin: 0;
+  color: var(--via-tinta-3);
+  font-size: var(--via-fs-apoio);
+  line-height: var(--via-lh-corpo);
+}

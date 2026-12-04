@@ -1,0 +1,910 @@
+/* =============================================================================
+   A casca da plataforma: o menu lateral navy (900 px ou mais, com a conta e o sino
+   no pé; sem topo), o topo, o dock e a folha "Mais" (abaixo de 900) e a área das
+   telas. Lê só os tokens --via-* (src/styles/jornada.css). O ciano nunca é texto:
+   no menu, o ativo é o fundo que desliza, o traço ciano na borda e o ícone ciano.
+   ============================================================================= */
+
+.provedor {
+  display: block;
+  min-height: 100dvh;
+  /* o canvas atrás da moldura: na chegada, fora do círculo que abre, a tela continua
+     no tom do Preparando (sem faixa branca) */
+  background: var(--via-canvas);
+}
+
+/* ---------- as medidas da plataforma ---------- */
+
+/* Dentro da plataforma: cantos de 10 px nos controles, linha fina no lugar da sombra
+   dos cartões e a sombra da ação principal só assentando. No `body` (e não na casca)
+   para chegar às janelas, menus e avisos, que abrem fora dela. O login e o onboarding
+   não têm a casca e seguem com as medidas da jornada. A pílula (selo, interruptor,
+   barra de progresso, número em círculo) continua redonda. */
+:global(body):has(.casca) {
+  --via-r-controle: 10px;
+  --via-r-icone: 10px;
+  --via-sombra-card: 0 0 0 1px var(--via-linha);
+  --via-sombra-acao: 0 1px 2px rgba(10, 31, 59, 0.18);
+}
+
+/* No computador, controles na medida de ferramenta (40), não de cadastro (48). */
+@media (min-width: 900px) {
+  :global(body):has(.casca) {
+    --via-controle: 40px;
+    --via-controle-campo: 40px;
+    --via-controle-principal: 44px;
+    --via-controle-compacto: 34px;
+    --via-fs-campo: 0.9375rem;
+  }
+}
+
+/* ---------- a grade ---------- */
+
+.casca {
+  --casca-topo: var(--via-topo);
+  --casca-menu: var(--via-sidebar);
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--casca-menu) minmax(0, 1fr);
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background: linear-gradient(to right, var(--via-palco) var(--casca-menu), var(--via-branco) var(--casca-menu));
+  color: var(--via-tinta);
+}
+
+.casca[data-recolhido] {
+  --casca-menu: 72px;
+}
+
+/* Recolher e abrir o menu desliza a coluna em vez de pular. */
+@media (prefers-reduced-motion: no-preference) {
+  .casca {
+    transition: grid-template-columns 300ms var(--via-ease-snap);
+  }
+}
+
+/* No computador a casca tem a altura da tela e o documento não rola: a reserva da
+   barra do html (jornada.css) seria uma faixa vazia na borda direita. */
+@media (min-width: 900px) {
+  :global(html):has(.casca) {
+    scrollbar-gutter: auto;
+  }
+
+  :global(body):has(.casca) {
+    background: var(--via-canvas);
+  }
+
+  /* No computador não há barra de topo: a conta e o sino moram no pé do menu, e a
+     tela começa no cabeçalho dela. `.casca .x`: estas regras vêm antes das de base
+     no arquivo e precisam ganhar delas. */
+  .casca {
+    --casca-topo: 0px;
+  }
+
+  .casca .topo {
+    display: none;
+  }
+
+  .casca .main {
+    background: var(--via-branco);
+  }
+
+  /* 16 em cima: a linha do título da tela (40 de altura) fica na mesma altura da linha
+     da marca no menu (16 + 40), como se fosse um topo só. As telas de altura cheia
+     (WhatsApp, Email, Configurações) descontam `--casca-topo` (aqui 0) e o respiro
+     antigo de 24: com 16, sobram 8 px e nada rola duas vezes. */
+  .casca .conteudo {
+    padding: 16px 40px 84px;
+  }
+}
+
+.coluna {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.main {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  /* o foco por Tab nunca para embaixo do botão da assistente */
+  scroll-padding-bottom: 84px;
+  outline: none;
+}
+
+/* As telas internas (fase 2) foram feitas para a largura toda. Os 84 de baixo: o botão
+   da assistente (52, em bottom 16) fica por cima do fim da tela sem cobrir nada. */
+.conteudo {
+  width: 100%;
+  padding: 24px 32px 84px;
+}
+
+/* Com o "Ver o guia em vídeo" empilhado acima do botão (16 + 52 + 12 + 40 + 12 = 132), o
+   fim da tela e o foco por Tab ficam acima dos dois. */
+:global(body:has(#canto-assistente):has([data-acima-do-canto])) .conteudo {
+  padding-bottom: 132px;
+}
+
+:global(body:has(#canto-assistente):has([data-acima-do-canto])) .main {
+  scroll-padding-bottom: 132px;
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- menu lateral ---------- */
+
+.lado {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 0;
+  padding: 16px 12px 12px;
+  overflow: hidden;
+  background: var(--via-palco);
+  color: var(--via-palco-tinta);
+}
+
+.lado[data-recolhido] {
+  align-items: center;
+  padding-inline: 12px;
+}
+
+.ladoTopo {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  height: 40px;
+  padding-left: 12px;
+}
+
+.lado[data-recolhido] .ladoTopo {
+  flex-direction: column;
+  justify-content: center;
+  height: auto;
+  padding-left: 0;
+}
+
+.marca {
+  display: block;
+  width: auto;
+  height: 21px;
+  /* a assinatura em branco sobre o navy */
+  filter: brightness(0) invert(1);
+}
+
+/* O botão de recolher só aparece com o cursor no menu (ou no foco por teclado):
+   em repouso, a marca fica sozinha no topo. */
+.ladoRecolher {
+  opacity: 0;
+  transition: opacity var(--via-tr-estado);
+}
+
+.lado:hover .ladoRecolher,
+.ladoRecolher:focus-within,
+.lado[data-recolhido] .ladoRecolher {
+  opacity: 1;
+}
+
+/* Tela de toque grande (tablet deitado) não tem hover: o botão fica sempre à vista. */
+@media (hover: none) {
+  .ladoRecolher {
+    opacity: 1;
+  }
+}
+
+.monograma {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--via-r-item);
+  background: var(--via-ciano);
+  color: var(--via-tinta);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1;
+}
+
+/* Só a navegação rola. Ela vai de borda a borda do menu (margem negativa) para o
+   traço ciano do marcador e o anel de foco não serem cortados pela rolagem. */
+.ladoNav {
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 14px;
+  width: calc(100% + 24px);
+  min-height: 0;
+  margin: 0 -12px;
+  padding: 4px 12px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-padding-block: 16px;
+  scrollbar-width: none;
+}
+
+.ladoNav::-webkit-scrollbar {
+  display: none;
+}
+
+/* O fundo da área ativa: uma peça só, que desliza entre os itens na troca de tela,
+   com o traço ciano na borda do menu. */
+.marcador {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--m-w);
+  height: var(--m-h);
+  border-radius: var(--via-r-item);
+  background: var(--via-palco-superficie-forte);
+  transform: translate(var(--m-x), var(--m-y));
+  pointer-events: none;
+}
+
+.marcador::before {
+  content: "";
+  position: absolute;
+  top: 10px;
+  bottom: 10px;
+  left: -12px;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: var(--via-ciano);
+}
+
+.marcador[data-pronto] {
+  transition:
+    transform 460ms var(--via-ease-spring),
+    width var(--via-t-revelar) var(--via-ease-snap),
+    height var(--via-t-revelar) var(--via-ease-snap);
+}
+
+.ladoGrupo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ladoTitulo {
+  display: flex;
+  align-items: center;
+  height: 26px;
+  margin: 0;
+  padding: 0 12px;
+  /* 62% de branco no navy dá cerca de 7:1 (com 42% eram 3,9:1, abaixo do mínimo). */
+  color: color-mix(in srgb, #ffffff 62%, transparent);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.ladoLista {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ladoLista > li {
+  display: block;
+}
+
+.item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  z-index: 1;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: var(--via-r-item);
+  background: transparent;
+  color: color-mix(in srgb, #ffffff 72%, transparent);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.4;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color var(--via-tr-estado),
+    color var(--via-tr-estado);
+}
+
+.item:hover {
+  background: var(--via-palco-superficie);
+  color: #ffffff;
+}
+
+.item:hover .itemIcone {
+  color: color-mix(in srgb, #ffffff 85%, transparent);
+}
+
+/* O CSS global sublinha link no hover: na navegação, nunca. */
+.item:hover,
+.dockItem:hover,
+.maisItem:hover {
+  text-decoration: none;
+}
+
+.item:focus-visible,
+.contaGatilho:focus-visible,
+.maisItem:focus-visible {
+  outline: 2px solid transparent;
+  box-shadow: var(--via-anel);
+}
+
+.itemIcone {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  color: color-mix(in srgb, #ffffff 52%, transparent);
+  transition: color var(--via-tr-estado);
+}
+
+.itemNome {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* O fundo do ativo é o marcador que desliza; aqui só o texto e o ícone acendem. */
+.item[aria-current='page'],
+.item[aria-current='page']:hover {
+  background: transparent;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.item[aria-current='page'] .itemIcone {
+  color: var(--via-ciano);
+}
+
+/* trilho recolhido: só o ícone, quadrado de 44, no meio do trilho (como o monograma) */
+.lado[data-recolhido] .item {
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+}
+
+.lado[data-recolhido] .ladoLista > li {
+  display: flex;
+  justify-content: center;
+}
+
+.ladoPe {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid var(--via-palco-linha);
+}
+
+/* ---------- a conta e o sino, no pé do menu ---------- */
+
+.ladoConta {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+  padding-top: 10px;
+  border-top: 1px solid var(--via-palco-linha);
+}
+
+.lado[data-recolhido] .ladoConta {
+  flex-direction: column-reverse;
+  align-self: stretch;
+  gap: 8px;
+}
+
+.ladoSino :global(button) {
+  border-radius: var(--via-r-item);
+  color: color-mix(in srgb, #ffffff 70%, transparent);
+}
+
+.ladoSino :global(button):hover {
+  background: var(--via-palco-superficie);
+  color: #ffffff;
+}
+
+.contaLado {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.contaLadoBotao {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 8px;
+  border: 0;
+  border-radius: var(--via-r-item);
+  background: transparent;
+  color: #ffffff;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--via-tr-estado);
+}
+
+.contaLadoBotao:hover,
+.contaLadoBotao[aria-expanded='true'] {
+  background: var(--via-palco-superficie);
+}
+
+.contaLadoBotao:focus-visible {
+  outline: 2px solid transparent;
+  box-shadow: var(--via-anel-escuro);
+}
+
+.contaLadoTexto {
+  display: grid;
+  flex: 1 1 auto;
+  min-width: 0;
+  line-height: 1.3;
+}
+
+.contaLadoNome,
+.contaLadoMeta {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.contaLadoNome {
+  font-size: 0.84375rem;
+  font-weight: 600;
+}
+
+.contaLadoMeta {
+  color: color-mix(in srgb, #ffffff 55%, transparent);
+  font-size: 0.71875rem;
+}
+
+/* A dica do trilho: presa na janela (o menu rola e recortaria uma dica de dentro dele).
+   Aparece no hover e no foco por teclado, com o mesmo atraso curto do kit. */
+.dicaFixa {
+  position: fixed;
+  z-index: var(--via-z-tooltip);
+  width: max-content;
+  max-width: 240px;
+  padding: 4px 12px;
+  border-radius: var(--via-r-chip);
+  background: var(--via-tinta);
+  color: var(--via-branco);
+  font-size: var(--via-fs-meta);
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: var(--via-ls-rotulo);
+  pointer-events: none;
+  transform: translateY(-50%);
+  animation: dica-aparece var(--via-t-estado) var(--via-ease-out) var(--via-t-estado) backwards;
+}
+
+@keyframes dica-aparece {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Tela baixa (notebook de 768 a 840): o menu fica mais junto, e a navegação rola. */
+@media (min-width: 900px) and (max-height: 840px) {
+  .ladoNav {
+    gap: 8px;
+  }
+
+  .item {
+    height: 34px;
+  }
+
+  .ladoTitulo {
+    height: 24px;
+  }
+
+  .ladoPe {
+    padding-top: 8px;
+  }
+}
+
+/* ---------- topo ---------- */
+
+.topo {
+  position: sticky;
+  top: 0;
+  z-index: var(--via-z-sticky);
+  display: flex;
+  flex: none;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 16px;
+  min-height: var(--casca-topo);
+  padding: 12px 32px;
+  background: var(--via-canvas);
+}
+
+.topoMarca {
+  display: none;
+}
+
+.marcaCelular {
+  display: block;
+  width: auto;
+  height: 22px;
+}
+
+.topoDir {
+  display: flex;
+  flex: none;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-left: auto;
+}
+
+.sino {
+  display: flex;
+  align-items: center;
+}
+
+.contaCelular {
+  position: relative;
+  display: block;
+}
+
+.contaGatilho {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+
+/* ---------- dock do celular ---------- */
+
+.dock {
+  display: none;
+}
+
+.dockItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-width: 56px;
+  min-height: 56px;
+  padding: 0;
+  border: 0;
+  border-radius: 20px;
+  background: transparent;
+  color: var(--via-tinta-3);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.dockItem:focus-visible {
+  outline: 2px solid transparent;
+  box-shadow: var(--via-anel-dentro);
+}
+
+.dockCapsula {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 30px;
+  border-radius: var(--via-r-pilula);
+  transition: background-color var(--via-tr-estado);
+}
+
+.dockCapsula svg {
+  width: 20px;
+  height: 20px;
+}
+
+.dockRotulo {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dockItem[aria-current='page'],
+.dockItem[data-ativo] {
+  color: var(--via-tinta);
+}
+
+.dockItem[aria-current='page'] .dockCapsula,
+.dockItem[data-ativo] .dockCapsula {
+  background: var(--via-ciano-claro);
+  color: var(--via-ciano-forte);
+}
+
+/* ---------- folha "Mais" ---------- */
+
+.mais {
+  position: fixed;
+  inset: 0;
+  z-index: var(--via-z-modal);
+}
+
+.maisVeu {
+  position: absolute;
+  inset: 0;
+  background: var(--via-veu);
+  animation: veu-entra var(--via-t-revelar) var(--via-ease-snap) backwards;
+}
+
+.maisFolha {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  max-height: min(85dvh, 44rem);
+  border-radius: var(--via-r-painel) var(--via-r-painel) 0 0;
+  background: var(--via-branco);
+  box-shadow: var(--via-sombra-flutuante);
+  animation: folha-entra var(--via-t-cena) var(--via-ease-travessia) backwards;
+}
+
+.maisCabeca {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 12px 4px 20px;
+}
+
+.maisTitulo {
+  margin: 0;
+  font-size: var(--via-fs-cartao);
+  font-weight: 600;
+  letter-spacing: var(--via-ls-cartao);
+}
+
+.maisCorpo {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 0 12px max(16px, env(safe-area-inset-bottom));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.maisGrupo {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.maisGrupoTitulo {
+  margin: 0;
+  padding: 8px 12px 4px;
+  color: var(--via-tinta-3);
+  font-size: 0.78125rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+.maisItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 6px 12px;
+  border-radius: var(--via-r-item);
+  color: var(--via-tinta-2);
+  text-decoration: none;
+  transition: background-color var(--via-tr-estado);
+}
+
+.maisItem:hover {
+  background: var(--via-canvas);
+}
+
+.maisItem[aria-current='page'] {
+  background: var(--via-ciano-claro);
+  color: var(--via-tinta);
+}
+
+.maisItem[aria-current='page'] .itemIcone {
+  color: var(--via-ciano-forte);
+}
+
+.maisItemTexto {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.maisItemNome {
+  color: var(--via-tinta);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.maisItem[aria-current='page'] .maisItemNome {
+  font-weight: 600;
+}
+
+.maisItemDescricao {
+  color: var(--via-tinta-3);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+
+@keyframes veu-entra {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes folha-entra {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+/* ---------- celular e tablet (< 900) ---------- */
+
+@media (max-width: 899px) {
+  .casca {
+    --casca-topo: var(--via-topo-celular);
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    height: auto;
+    min-height: 100dvh;
+    overflow: visible;
+    background: var(--via-canvas);
+  }
+
+  .lado {
+    display: none;
+  }
+
+  .main {
+    overflow: visible;
+    scrollbar-gutter: auto;
+  }
+
+  .conteudo {
+    padding: 16px 16px 200px;
+  }
+
+  /* o guia em vídeo empilhado: 164 + 40 + 16 */
+  :global(body:has(#canto-assistente):has([data-acima-do-canto])) .conteudo {
+    padding-bottom: 220px;
+  }
+
+  .topo {
+    gap: 8px;
+    padding: 0 16px;
+  }
+
+  
+
+  .topoMarca {
+    display: flex;
+    flex: 1 1 auto;
+    align-items: center;
+    min-width: 0;
+  }
+
+  .topoDir {
+    gap: 4px;
+  }
+
+  .contaCelular {
+    display: block;
+  }
+
+  .dock {
+    position: fixed;
+    right: 8px;
+    bottom: 12px;
+    left: 8px;
+    z-index: var(--via-z-dock);
+    display: grid;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    align-items: center;
+    min-height: var(--via-dock-altura);
+    padding: 8px 4px;
+    border-radius: 28px;
+    background: var(--via-branco);
+    box-shadow:
+      inset 0 0 0 1px var(--via-linha),
+      var(--via-sombra-flutuante);
+  }
+
+  .dockItem {
+    min-width: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marcador[data-pronto] {
+    transition: none;
+    animation: none;
+  }
+
+  .maisVeu,
+  .maisFolha,
+  .dicaFixa {
+    animation: none;
+  }
+
+  .casca *,
+  .casca *::before,
+  .casca *::after {
+    transition-duration: 1ms !important;
+  }
+}
+
+/* Imprimir (ou salvar em PDF) leva só a tela: sem menu, topo, dock nem o botão da
+   assistente, e sem a altura presa da janela (a tela inteira vai para o papel). */
+@media print {
+  .casca {
+    display: block;
+    height: auto;
+    overflow: visible;
+    background: #ffffff;
+  }
+
+  .lado,
+  .topo,
+  .dock,
+  :global(#canto-assistente),
+  :global([data-sem-impressao]) {
+    display: none !important;
+  }
+
+  .coluna,
+  .main {
+    display: block;
+    height: auto;
+    overflow: visible;
+  }
+
+  /* !important: a regra do guia em vídeo (132 embaixo) é mais forte que esta. */
+  .casca .conteudo {
+    padding: 0 !important;
+  }
+}

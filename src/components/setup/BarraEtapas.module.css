@@ -1,0 +1,379 @@
+/* =============================================================================
+   A barra de etapas do onboarding: marca · passos · "Continuar depois".
+   Presa no topo; a altura fica em --via-barra-etapas (4.5rem; 7.25rem abaixo
+   de 900 px), que o kit e as fases leem.
+   ============================================================================= */
+
+:global(html:has(#setup-barra)) {
+  --via-barra-etapas: 4.5rem;
+}
+
+/* com o andamento da importação, a barra ganha uma linha embaixo */
+:global(html:has(#setup-barra[data-importando])) {
+  --via-barra-etapas: 6.25rem;
+}
+
+.barra {
+  position: sticky;
+  top: 0;
+  z-index: var(--via-z-sticky);
+  display: grid;
+  grid-template-columns: minmax(10rem, 1fr) auto minmax(10rem, 1fr);
+  grid-template-areas: 'marca passos acao';
+  align-items: center;
+  gap: 24px;
+  min-height: var(--via-barra-etapas, 4.5rem);
+  padding: 0 32px;
+  background: var(--via-branco);
+  border-bottom: 1px solid var(--via-linha);
+  animation: barra-entra 0.55s var(--via-ease-out) backwards;
+  transition:
+    transform 0.5s var(--via-ease-travessia),
+    opacity 0.35s var(--via-ease-out),
+    visibility 0s;
+}
+
+/* o preparo puxa o fio: a barra sobe agora, em vez de sumir num quadro só quando a rota muda */
+.barra[data-recolhe] {
+  transform: translateY(-100%);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    transform 0.5s var(--via-ease-travessia),
+    opacity 0.3s var(--via-ease-snap) 0.1s,
+    visibility 0s linear 0.5s;
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.marca {
+  grid-area: marca;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.passos {
+  grid-area: passos;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.lista {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.passo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 10px;
+  color: var(--via-tinta-3);
+  transition:
+    color var(--via-t-estado) var(--via-ease-out),
+    background-color var(--via-t-estado) var(--via-ease-out);
+}
+
+/* o passo feito ou onde a pessoa parou é um botão: o mesmo desenho, sem a cara de botão */
+button.passo {
+  margin: 0;
+  border: 0;
+  border-radius: var(--via-r-mini);
+  background: transparent;
+  font: inherit;
+  text-align: inherit;
+  cursor: pointer;
+}
+
+button.passo:hover {
+  background: var(--via-navy-06);
+}
+
+button.passo:focus-visible {
+  outline: 2px solid transparent;
+  box-shadow: var(--via-anel);
+}
+
+.num {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px var(--via-linha-forte);
+  font-family: var(--via-fonte-mono);
+  font-size: var(--via-fs-meta);
+  font-weight: var(--via-peso-forte);
+  font-variant-numeric: tabular-nums;
+  transition:
+    background-color var(--via-t-revelar) var(--via-ease-out),
+    box-shadow var(--via-t-revelar) var(--via-ease-out);
+}
+
+.check {
+  display: none;
+  width: 13px;
+  height: 13px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.rotulo {
+  display: inline-grid;
+  font-size: var(--via-fs-apoio);
+  font-weight: var(--via-peso-medio);
+  line-height: 1.2;
+  letter-spacing: var(--via-ls-rotulo);
+  white-space: nowrap;
+}
+
+/* reserva a largura do rótulo em negrito: a trilha não muda de largura quando o atual troca */
+.rotulo::after {
+  content: attr(data-texto);
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  font-weight: var(--via-peso-forte);
+  pointer-events: none;
+  user-select: none;
+}
+
+/* feito: disco navy com o check branco */
+.passo[data-estado='feito'] {
+  color: var(--via-tinta-2);
+}
+
+.passo[data-estado='feito'] .num {
+  background: var(--via-tinta);
+  box-shadow: none;
+  color: var(--via-branco);
+}
+
+.passo[data-estado='feito'] .n {
+  display: none;
+}
+
+.passo[data-estado='feito'] .check {
+  display: block;
+}
+
+/* atual: anel ciano forte, número e rótulo navy */
+.passo[data-estado='atual'] {
+  color: var(--via-tinta);
+}
+
+.passo[data-estado='atual'] .num {
+  background: var(--via-branco);
+  box-shadow: inset 0 0 0 2px var(--via-ciano-forte);
+}
+
+.passo[data-estado='atual'] .rotulo {
+  font-weight: var(--via-peso-forte);
+}
+
+/* parou: o número sem o check, com um anel navy (o ciano fica só no atual) */
+.passo[data-estado='parou'] {
+  color: var(--via-tinta);
+}
+
+.passo[data-estado='parou'] .num {
+  background: var(--via-branco);
+  box-shadow: inset 0 0 0 1.5px var(--via-tinta);
+}
+
+.contador {
+  margin: 0;
+  color: var(--via-tinta-3);
+  font-family: var(--via-fonte-mono);
+  font-size: var(--via-fs-meta);
+  font-weight: var(--via-peso-medio);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.acao {
+  grid-area: acao;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 4px;
+}
+
+/* o andamento da importação desta aba: uma linha centrada, sob os passos */
+.barra[data-importando] {
+  grid-template-rows: minmax(4.5rem, auto) auto;
+  grid-template-areas:
+    'marca passos acao'
+    'importacao importacao importacao';
+  row-gap: 0;
+}
+
+.importacao {
+  grid-area: importacao;
+  margin: 0;
+  padding: 0 0 10px;
+  overflow: hidden;
+  color: var(--via-tinta-2);
+  font-size: var(--via-fs-meta);
+  font-weight: var(--via-peso-medio);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@keyframes barra-entra {
+  from {
+    opacity: 0;
+    transform: translateY(-100%);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- responsivo ---------- */
+/* Os sete nomes só cabem ao lado da marca e do "Continuar depois" em tela bem
+   larga; abaixo disso, só o passo atual leva o nome (o contador diz o resto). */
+@media (max-width: 1535px) {
+  .rotulo {
+    display: none;
+  }
+
+  .passo[data-estado='atual'] .rotulo {
+    display: inline-grid;
+  }
+}
+
+/* Em duas linhas (a marca e o "Continuar depois" em cima, os passos embaixo)
+   até 1023 px: com sete passos, uma linha só não cabe antes disso. */
+@media (max-width: 1023px) {
+  :global(html:has(#setup-barra)) {
+    --via-barra-etapas: 7.25rem;
+  }
+
+  :global(html:has(#setup-barra[data-importando])) {
+    --via-barra-etapas: 8.75rem;
+  }
+
+  .barra {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      'marca acao'
+      'passos passos';
+    gap: 0 12px;
+    padding: 8px 16px 4px;
+  }
+
+  .passos {
+    justify-content: space-between;
+  }
+
+  .barra[data-importando] {
+    grid-template-rows: auto auto auto;
+    grid-template-areas:
+      'marca acao'
+      'passos passos'
+      'importacao importacao';
+  }
+
+  .importacao {
+    padding: 2px 0 6px;
+  }
+
+  .passo {
+    min-width: 44px;
+    justify-content: center;
+    padding: 0 6px;
+  }
+}
+
+/* celular: só os números; o contador diz onde a pessoa está. Os sete números
+   dividem a largura que sobra ao lado do contador, sem a largura mínima de 44 px
+   (com ela, sete não cabem em 390 px): o toque usa a fatia inteira de cada um. */
+@media (max-width: 599px) {
+  .passo[data-estado='atual'] .rotulo {
+    display: none;
+  }
+
+  /* o "Voltar" fica só com a seta (44 px), ao lado de "Continuar depois": com o nome, a
+     marca encolhia até ficar ilegível. O nome continua no botão para o leitor de tela. */
+  .acao .voltar {
+    min-width: 44px;
+    padding-inline: 13px;
+  }
+
+  .voltar [data-rotulo] {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .passos {
+    gap: 8px;
+  }
+
+  .lista {
+    flex: 1 1 auto;
+    justify-content: space-between;
+    gap: 0;
+    min-width: 0;
+  }
+
+  /* cada passo fica com a sua fatia da largura (cerca de 37 px em 390): no clicável, a
+     fatia inteira é a área de toque, sem passar para a do vizinho. O número não muda. */
+  .lista > li {
+    display: flex;
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .passo {
+    flex: 1 1 auto;
+    justify-content: center;
+    min-width: 0;
+    padding: 0 2px;
+  }
+
+  .contador {
+    flex: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .barra,
+  .passo,
+  .num {
+    animation-duration: 1ms !important;
+    animation-delay: 0s !important;
+    transition-duration: 1ms !important;
+    transition-delay: 0s !important;
+  }
+}

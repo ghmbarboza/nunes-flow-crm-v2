@@ -1,0 +1,345 @@
+/* As peças de Configurações › Funil e › Formulários que o kit não tem: a pilha das seções,
+   a seção de lista, a barra do funil, as células das listas e os blocos das janelas.
+   Só tokens --via-*. */
+
+/* Seções empilhadas da página do item. */
+.secoes {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--via-esp-6);
+  min-width: 0;
+}
+
+/* Uma seção de lista: o topo e a Tabela, sem caixa (abaixo de 900 px a Tabela vira cartão). */
+.secaoDeLista {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--via-esp-4);
+  min-width: 0;
+}
+
+/* Os interruptores de uma seção, um embaixo do outro, com a linha fina entre eles. */
+.interruptores {
+  display: grid;
+  min-width: 0;
+}
+
+.interruptores > * + * {
+  border-top: 1px solid var(--via-linha);
+}
+
+.interruptores > * {
+  padding-bottom: var(--via-esp-2);
+}
+
+/* A barra do funil: a escolha do funil à esquerda e as ações dele à direita. Os botões
+   descem até a linha do gatilho (o rótulo da escolha fica em cima). */
+.barra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--via-esp-3);
+  min-width: 0;
+}
+
+.barraEscolha {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--via-esp-3);
+  min-width: 0;
+}
+
+/* A escolha do funil com largura fixa. O `min(100%, 240px)` do kit, dentro de uma barra
+   que se mede pelo conteúdo, deixava a barra estreita: o selo "Padrão" e as ações caíam
+   para a linha de baixo. Com 240 px a barra mede escolha, selo e ações na mesma linha; no
+   celular, o `max-width` não deixa passar da tela. O `.barra` na frente vence a regra do kit. */
+.barra .barraEscolha > [data-campo] {
+  flex: none;
+  width: 240px;
+  max-width: 100%;
+}
+
+/* O selo "Padrão" centrado na altura do gatilho (40 px). */
+.seloPadrao {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+}
+
+.barraAcoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--via-esp-2);
+  margin-left: auto;
+}
+
+/* Texto de apoio fora de campo (a regra do funil padrão, como a mensagem agenda). */
+.nota {
+  margin: 0;
+  max-width: 72ch;
+  color: var(--via-tinta-2);
+  font-size: var(--via-fs-apoio);
+  line-height: var(--via-lh-ui);
+}
+
+/* A etapa na lista: a bolinha da cor e o nome. */
+.etapa {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--via-esp-3);
+  min-width: 0;
+}
+
+.cor {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border-radius: var(--via-r-pilula);
+}
+
+/* O que acontece quando o negócio entra: uma linha, cortada no fim. */
+.resumo {
+  display: block;
+  max-width: 340px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* A alça de arrastar e as setas de subir e descer, lado a lado. */
+.ordem {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--via-esp-1);
+}
+
+.alca {
+  flex-shrink: 0;
+  color: var(--via-tinta-3);
+  cursor: grab;
+}
+
+/* O botão do fim da lista ("Nova etapa"). */
+.rodape {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--via-esp-3);
+}
+
+/* Endereço do formulário: copiar num toque. Texto navy; o hover sublinha. */
+.endereco {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--via-esp-2);
+  max-width: 280px;
+  padding: 4px 6px;
+  margin: 0 -6px;
+  border: 0;
+  border-radius: var(--via-r-mini);
+  background: none;
+  color: var(--via-tinta);
+  font-family: var(--via-fonte-mono);
+  font-size: 0.92em;
+  cursor: pointer;
+  transition: background-color var(--via-tr-estado);
+}
+
+.endereco:hover {
+  background: var(--via-canvas);
+  text-decoration: underline;
+}
+
+.endereco:focus-visible {
+  outline: none;
+  box-shadow: var(--via-anel);
+}
+
+.enderecoTexto {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mono {
+  font-family: var(--via-fonte-mono);
+  font-size: 0.92em;
+  overflow-wrap: anywhere;
+}
+
+/* Grupo de caixas de marcar: a legenda no desenho do rótulo do Campo. */
+.grupo {
+  display: grid;
+  gap: var(--via-esp-1);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.grupo > legend {
+  margin-bottom: var(--via-esp-1);
+  padding: 0;
+}
+
+.legenda {
+  color: var(--via-tinta);
+  font-size: var(--via-fs-apoio);
+  font-weight: var(--via-peso-medio);
+  line-height: var(--via-lh-ui);
+}
+
+.dica {
+  margin: 0;
+  color: var(--via-tinta-2);
+  font-size: var(--via-fs-apoio);
+  line-height: var(--via-lh-ui);
+}
+
+/* A caixa de marcar com o texto ao lado: a linha inteira é o alvo (40 px). */
+.marcar {
+  display: flex;
+  align-items: center;
+  gap: var(--via-esp-3);
+  min-height: 40px;
+  color: var(--via-tinta);
+  font-size: var(--via-fs-apoio);
+  line-height: var(--via-lh-ui);
+  cursor: pointer;
+}
+
+.marcar[data-alto] {
+  align-items: flex-start;
+  padding-top: 10px;
+}
+
+/* O que depende da caixa marcada, recuado sob ela. */
+.recuo {
+  display: grid;
+  gap: var(--via-esp-3);
+  padding-left: calc(16px + var(--via-esp-3));
+}
+
+/* Os blocos de uma janela comprida: a linha fina separa, sem abrir cartão. */
+.janela {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--via-esp-5);
+  min-width: 0;
+}
+
+.bloco {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--via-esp-4);
+  min-width: 0;
+}
+
+.bloco + .bloco {
+  padding-top: var(--via-esp-5);
+  border-top: 1px solid var(--via-linha);
+}
+
+/* Campos lado a lado a partir de 640 px. */
+.grade {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--via-esp-4);
+  min-width: 0;
+}
+
+@media (min-width: 640px) {
+  .grade[data-colunas='2'] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .grade[data-colunas='3'] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .inteira {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Um campo do formulário no construtor: bloco recuado (dentro da janela, sem sombra). */
+.campoDoForm {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--via-esp-3);
+  min-width: 0;
+  padding: var(--via-esp-4);
+  border-radius: var(--via-r-item);
+  background: var(--via-canvas);
+}
+
+.campoTopo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--via-esp-2);
+  min-width: 0;
+}
+
+.campoNome {
+  margin: 0;
+  overflow: hidden;
+  color: var(--via-tinta);
+  font-size: var(--via-fs-apoio);
+  font-weight: var(--via-peso-medio);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.campoBotoes {
+  display: flex;
+  flex: none;
+  gap: var(--via-esp-1);
+}
+
+/* A lista de campos do construtor. */
+.campos {
+  display: grid;
+  gap: var(--via-esp-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* O interruptor com o texto ao lado (o "Obrigatório" de cada campo). */
+.interruptorCurto {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--via-esp-2);
+  min-height: 40px;
+  color: var(--via-tinta);
+  font-size: var(--via-fs-apoio);
+}
+
+.interruptorCurto > label {
+  cursor: pointer;
+}
+
+/* O código para colar no site. */
+.codigo {
+  margin: 0;
+  padding: var(--via-esp-3);
+  overflow-x: auto;
+  border-radius: var(--via-r-item);
+  background: var(--via-canvas);
+  color: var(--via-tinta);
+  font-family: var(--via-fonte-mono);
+  font-size: var(--via-fs-meta);
+  line-height: var(--via-lh-ui);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.codigoTopo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--via-esp-2);
+}

@@ -1,0 +1,93 @@
+/* Grupos e Tags: a mesma lista leve das telas internas. Um cartão branco, a linha
+   fina entre os itens e o hover no canvas. */
+
+.lista {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border-radius: var(--via-r-card);
+  background: var(--via-branco);
+  box-shadow: var(--via-sombra-card);
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  min-height: 64px;
+  padding: 10px 12px 10px 16px;
+  border-bottom: 1px solid var(--via-linha);
+  transition: background-color var(--via-tr-estado);
+}
+
+.item:last-child {
+  border-bottom: 0;
+}
+
+.item:hover,
+.item:focus-within {
+  background: var(--via-canvas);
+}
+
+.ponto {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+/* No celular a paleta desce para a linha de baixo, inteira. */
+.cores {
+  flex: none;
+}
+
+@media (max-width: 639px) {
+  .cores {
+    order: 3;
+    flex-basis: 100%;
+    padding-left: 22px;
+  }
+}
+
+.icone {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--via-r-controle);
+  background: var(--via-canvas);
+  color: var(--via-tinta-3);
+}
+
+.textos {
+  display: grid;
+  flex: 1 1 12rem;
+  min-width: 0;
+  line-height: var(--via-lh-ui);
+}
+
+.nome {
+  overflow: hidden;
+  color: var(--via-tinta);
+  font-weight: var(--via-peso-medio);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.detalhe {
+  overflow: hidden;
+  color: var(--via-tinta-3);
+  font-size: var(--via-fs-meta);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.contagem {
+  flex: none;
+  color: var(--via-tinta-2);
+  font-size: var(--via-fs-apoio);
+  font-variant-numeric: tabular-nums;
+}

@@ -1,0 +1,121 @@
+/* O topo do negócio. Estreito (container < 560 px): as ações descem para uma linha
+   própria. Largo: ficam à direita, alinhadas ao topo. */
+.topo {
+  display: grid;
+  gap: var(--via-esp-4);
+  min-width: 0;
+}
+
+.principal {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--via-esp-3);
+  min-width: 0;
+}
+
+/* No estreito o avatar é o "m" (38 px); a regra pesa mais que a do kit de propósito. */
+.principal .avatar[data-tamanho] {
+  width: 38px;
+  height: 38px;
+}
+
+.corpo {
+  display: grid;
+  gap: var(--via-esp-2);
+  min-width: 0;
+  flex: 1;
+}
+
+.cabeca {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--via-esp-3);
+  row-gap: var(--via-esp-1);
+  min-width: 0;
+}
+
+/* Título longo quebra linha; nunca corta. */
+.titulo {
+  margin: 0;
+  min-width: 0;
+  color: var(--via-tinta);
+  font-family: var(--via-fonte);
+  font-size: var(--via-fs-destaque);
+  font-weight: var(--via-peso-medio);
+  line-height: var(--via-lh-titulo);
+  letter-spacing: var(--via-ls-destaque);
+  overflow-wrap: anywhere;
+}
+
+.valor {
+  margin: 0;
+  color: var(--via-tinta);
+  font-size: 1.25rem;
+  font-weight: var(--via-peso-medio);
+  line-height: var(--via-lh-cartao);
+  letter-spacing: var(--via-ls-cartao);
+  font-variant-numeric: tabular-nums;
+}
+
+.contato {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 14px;
+  row-gap: var(--via-esp-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  min-width: 0;
+}
+
+.item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  color: var(--via-tinta-2);
+  font-size: var(--via-fs-apoio);
+  line-height: var(--via-lh-ui);
+  overflow-wrap: anywhere;
+}
+
+.nome {
+  color: var(--via-tinta);
+  font-weight: var(--via-peso-medio);
+}
+
+.icone {
+  flex: none;
+  color: var(--via-tinta-3);
+}
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--via-esp-2);
+  min-width: 0;
+}
+
+@container negocio (min-width: 560px) {
+  .topo {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    column-gap: var(--via-esp-5);
+  }
+
+  .principal {
+    gap: var(--via-esp-4);
+  }
+
+  .principal .avatar[data-tamanho] {
+    width: var(--via-controle);
+    height: var(--via-controle);
+  }
+
+  .acoes {
+    justify-content: flex-end;
+  }
+}

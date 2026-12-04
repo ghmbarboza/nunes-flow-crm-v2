@@ -1,0 +1,120 @@
+/* Link dentro do texto das Notificações: navy, sublinhado fino; no hover o
+   sublinhado engrossa e escurece, para a pessoa ver que é clicável. */
+.link {
+  border-radius: var(--via-r-mini);
+  color: var(--via-tinta);
+  font-weight: var(--via-peso-medio);
+  text-decoration: underline;
+  text-decoration-color: var(--via-tinta-3);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition:
+    text-decoration-color var(--via-tr-estado),
+    background-color var(--via-tr-estado);
+}
+
+.link:hover {
+  background-color: var(--via-ciano-nevoa);
+  text-decoration-color: var(--via-tinta);
+  text-decoration-thickness: 2px;
+}
+
+.link:active {
+  text-decoration-color: var(--via-tinta-2);
+}
+
+.link:focus-visible {
+  outline: 2px solid transparent;
+  box-shadow: var(--via-anel);
+}
+
+/* O texto de apoio da seção (onde os avisos chegam). */
+.apoio {
+  margin: 0;
+  color: var(--via-tinta-2);
+  font-size: var(--via-fs-apoio);
+  line-height: var(--via-lh-corpo);
+}
+
+/* A lista de avisos: uma linha por aviso, com os três interruptores alinhados
+   em colunas de mesma largura. */
+.cabecalho,
+.linha {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--via-esp-3);
+  align-items: center;
+}
+
+.cabecalho {
+  display: none;
+  padding-bottom: var(--via-esp-2);
+  border-bottom: 1px solid var(--via-linha);
+  color: var(--via-tinta-3);
+  font-size: var(--via-fs-meta);
+  font-weight: var(--via-peso-medio);
+}
+
+.lista {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.linha {
+  padding: var(--via-esp-3) 0;
+  border-bottom: 1px solid var(--via-linha);
+}
+
+.linha:last-child {
+  border-bottom: 0;
+}
+
+.evento {
+  margin: 0;
+  color: var(--via-tinta);
+  font-size: var(--via-fs-apoio);
+  font-weight: var(--via-peso-medio);
+}
+
+.descricao {
+  margin: 0;
+  color: var(--via-tinta-3);
+  font-size: var(--via-fs-meta);
+}
+
+.canais {
+  display: flex;
+  gap: var(--via-esp-4);
+}
+
+.canal {
+  display: flex;
+  width: 64px;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--via-esp-1);
+  text-align: center;
+}
+
+/* No celular o nome do canal fica sob o interruptor; no computador ele vai ao cabeçalho. */
+.nomeDoCanal {
+  color: var(--via-tinta-3);
+  font-size: var(--via-fs-meta);
+}
+
+@media (min-width: 640px) {
+  .cabecalho {
+    display: grid;
+  }
+
+  .cabecalho,
+  .linha {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--via-esp-6);
+  }
+
+  .nomeDoCanal {
+    display: none;
+  }
+}

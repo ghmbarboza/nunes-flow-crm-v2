@@ -1,0 +1,143 @@
+/* O passo do webhook da API oficial e o teste da primeira mensagem (MetaSetup).
+   O resto das telas de conexão fica em Conexao.module.css. Só tokens --via-*. */
+
+.naMeta {
+  display: grid;
+  gap: var(--via-esp-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: passo;
+}
+
+.naMeta > li {
+  position: relative;
+  padding-left: var(--via-esp-8);
+  color: var(--via-tinta);
+  font-size: var(--via-fs-apoio);
+  line-height: var(--via-lh-ui);
+  counter-increment: passo;
+}
+
+.naMeta > li::before {
+  content: counter(passo);
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--via-ciano-claro);
+  color: var(--via-tinta);
+  font-size: var(--via-fs-meta);
+  font-weight: var(--via-peso-medio);
+}
+
+.sub {
+  display: block;
+  margin-top: 2px;
+  color: var(--via-tinta-2);
+  font-size: var(--via-fs-meta);
+}
+
+.termo {
+  display: inline-block;
+  padding: 0 6px;
+  border-radius: var(--via-r-mini);
+  background: var(--via-canvas);
+  box-shadow: inset 0 0 0 1px var(--via-linha);
+  font-size: 0.95em;
+  white-space: nowrap;
+}
+
+.abrir {
+  margin-top: var(--via-esp-2);
+}
+
+.ajuda {
+  display: grid;
+  gap: var(--via-esp-3);
+}
+
+.erroItem {
+  display: grid;
+  gap: 2px;
+  font-size: var(--via-fs-meta);
+  line-height: var(--via-lh-ui);
+  color: var(--via-tinta-2);
+}
+
+.erroItem > b {
+  color: var(--via-tinta);
+  font-weight: var(--via-peso-medio);
+}
+
+.conclusao {
+  display: flex;
+  align-items: center;
+  gap: var(--via-esp-5);
+}
+
+.conclusaoTextos {
+  display: grid;
+  gap: var(--via-esp-2);
+  min-width: 0;
+}
+
+.conclusaoTitulo {
+  margin: 0;
+  color: var(--via-tinta);
+  font-size: var(--via-fs-h4, 18px);
+  font-weight: var(--via-peso-medio);
+  line-height: var(--via-lh-titulo);
+}
+
+.conclusaoTexto {
+  margin: 0;
+  color: var(--via-tinta-2);
+  font-size: var(--via-fs-apoio);
+  line-height: var(--via-lh-ui);
+}
+
+.botoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--via-esp-2);
+}
+
+.numero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--via-esp-3);
+  padding: var(--via-esp-3) var(--via-esp-4);
+  border-radius: var(--via-r-item);
+  background: var(--via-canvas);
+  box-shadow: inset 0 0 0 1px var(--via-linha);
+}
+
+.numeroValor {
+  margin: 0;
+  color: var(--via-tinta);
+  font-size: var(--via-fs-h3, 22px);
+  font-weight: var(--via-peso-medio);
+  font-variant-numeric: tabular-nums;
+}
+
+.bolha {
+  display: inline-block;
+  max-width: 100%;
+  padding: 6px 10px;
+  border-radius: 10px 10px 10px 2px;
+  background: var(--via-menta);
+  color: var(--via-tinta);
+  font-size: var(--via-fs-apoio);
+  overflow-wrap: anywhere;
+}
+
+.depois {
+  justify-self: start;
+}
+

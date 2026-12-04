@@ -1,0 +1,477 @@
+/* =============================================================================
+   A prévia do CRM planejado: a plataforma em miniatura (menu branco, topo fino,
+   conteúdo no canvas), com moldura de janela no computador e de telefone abaixo
+   de 900 px. Só tokens --via-*; o ciano nunca é texto (ativo = fundo
+   ciano-claro + ícone ciano-forte, como no menu de verdade). Tudo rola por
+   dentro: a página nunca ganha rolagem lateral.
+   ============================================================================= */
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- a janela (computador) ---------- */
+
+.janela {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 880px;
+  height: 464px;
+  margin-inline: auto;
+  overflow: hidden;
+  border-radius: var(--via-r-card);
+  background: var(--via-branco);
+  box-shadow:
+    inset 0 0 0 1px var(--via-linha),
+    var(--via-sombra-card);
+  color: var(--via-tinta);
+  font-family: var(--via-fonte);
+  text-align: left;
+}
+
+.barraJanela {
+  display: flex;
+  flex: none;
+  gap: 6px;
+  align-items: center;
+  height: 28px;
+  padding: 0 14px;
+  border-bottom: 1px solid var(--via-linha);
+  background: var(--via-canvas);
+}
+
+.barraJanela > span {
+  width: 9px;
+  height: 9px;
+  border-radius: var(--via-r-pilula);
+  background: var(--via-linha-forte);
+}
+
+.app {
+  display: grid;
+  flex: 1;
+  grid-template-columns: 196px minmax(0, 1fr);
+  min-height: 0;
+}
+
+/* ---------- o menu ---------- */
+
+.menu {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 0;
+  padding: 12px 10px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-right: 1px solid var(--via-linha);
+  background: var(--via-branco);
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+  padding: 2px 8px 4px;
+  color: var(--via-tinta);
+  font-size: 0.8125rem;
+  font-weight: var(--via-peso-forte);
+}
+
+.monograma {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--via-r-chip);
+  background: var(--via-tinta);
+  color: var(--via-branco);
+  font-size: var(--via-fs-meta);
+  line-height: 1;
+}
+
+.marcaNome {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.grupo {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.grupoTitulo {
+  margin: 0;
+  padding: 4px 8px;
+  color: var(--via-tinta-3);
+  font-size: var(--via-fs-meta);
+  font-weight: var(--via-peso-medio);
+  letter-spacing: 0.01em;
+  line-height: var(--via-lh-ui);
+}
+
+.listaMenu {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item,
+.itemEnfeite {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 32px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: var(--via-r-mini);
+  background: transparent;
+  color: var(--via-tinta-2);
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: var(--via-peso-medio);
+  line-height: var(--via-lh-ui);
+  text-align: left;
+}
+
+/* O nome da área aparece sempre inteiro: o selo "Abre aqui" vai para a linha de
+   baixo, alinhado ao nome (coluna do ícone, coluna do texto). */
+.item {
+  display: grid;
+  grid-template-columns: 17px minmax(0, 1fr);
+  column-gap: 8px;
+  row-gap: 2px;
+  align-content: center;
+  padding-block: 6px;
+  cursor: pointer;
+}
+
+.item .selo {
+  grid-column: 2;
+  justify-self: start;
+}
+
+.item:hover {
+  background: var(--via-canvas);
+  color: var(--via-tinta);
+}
+
+.item:focus-visible,
+.dockItem:focus-visible {
+  outline: 2px solid transparent;
+  box-shadow: var(--via-anel-dentro);
+}
+
+/* o grupo "Mais" fica mais apagado: está lá, mas não é o foco do modelo */
+.grupo[data-grupo='mais'] .item:not([aria-current]) {
+  color: var(--via-tinta-3);
+}
+
+.item[aria-current] {
+  background: var(--via-ciano-claro);
+  color: var(--via-tinta);
+  font-weight: var(--via-peso-forte);
+}
+
+.itemIcone {
+  flex: none;
+  width: 17px;
+  height: 17px;
+  color: var(--via-tinta-3);
+}
+
+.item[aria-current] .itemIcone {
+  color: var(--via-ciano-forte);
+}
+
+.itemNome {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.selo {
+  flex: none;
+  padding: 1px 6px;
+  border-radius: var(--via-r-pilula);
+  background: var(--via-tinta);
+  color: var(--via-branco);
+  font-size: var(--via-fs-micro);
+  font-weight: var(--via-peso-forte);
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.rodape {
+  margin-top: auto;
+  padding-top: 8px;
+  border-top: 1px solid var(--via-linha);
+}
+
+.itemEnfeite {
+  color: var(--via-tinta-3);
+}
+
+/* ---------- topo e conteúdo ---------- */
+
+.coluna {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  background: var(--via-canvas);
+}
+
+.topo {
+  display: flex;
+  flex: none;
+  align-items: center;
+  height: 40px;
+  padding: 0 18px;
+  border-bottom: 1px solid var(--via-linha);
+  background: var(--via-branco);
+  color: var(--via-tinta);
+  font-size: 0.8125rem;
+  font-weight: var(--via-peso-forte);
+}
+
+.conteudo {
+  container: previa / inline-size;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  padding: 16px 18px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.tela {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.telaCabeca {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 10px;
+}
+
+.telaNome {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  min-width: 0;
+}
+
+.telaTitulo {
+  margin: 0;
+  color: var(--via-tinta);
+  font-size: var(--via-fs-cartao);
+  font-weight: var(--via-peso-forte);
+  letter-spacing: var(--via-ls-cartao);
+  line-height: var(--via-lh-cartao);
+}
+
+.ficticio {
+  padding: 2px 8px;
+  border-radius: var(--via-r-pilula);
+  background: var(--via-areia);
+  color: var(--via-tinta);
+  font-size: var(--via-fs-meta);
+  font-weight: var(--via-peso-medio);
+  white-space: nowrap;
+}
+
+.telaDescricao {
+  margin: 0 0 6px;
+  color: var(--via-tinta-2);
+  font-size: 0.8125rem;
+  line-height: var(--via-lh-ui);
+}
+
+.telaCorpo {
+  min-width: 0;
+}
+
+/* ---------- o telefone (abaixo de 900 px) ---------- */
+
+.telefone {
+  width: 100%;
+  max-width: 360px;
+  height: 560px;
+  margin-inline: auto;
+  padding: 10px;
+  border-radius: 36px;
+  background: var(--via-tinta);
+  box-shadow: var(--via-sombra-flutuante);
+  font-family: var(--via-fonte);
+  text-align: left;
+}
+
+.telefoneTela {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 28px;
+  background: var(--via-canvas);
+  color: var(--via-tinta);
+}
+
+.topoCelular {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 52px;
+  padding: 8px 18px 6px;
+  border-bottom: 1px solid var(--via-linha);
+  background: var(--via-branco);
+}
+
+.topoEmpresa {
+  overflow: hidden;
+  color: var(--via-tinta-3);
+  font-size: var(--via-fs-meta);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.topoArea {
+  overflow: hidden;
+  color: var(--via-tinta);
+  font-size: 0.875rem;
+  font-weight: var(--via-peso-forte);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.telefone .conteudo {
+  padding: 12px;
+}
+
+.mais {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mais .item {
+  min-height: 40px;
+  background: var(--via-branco);
+}
+
+.mais .item[aria-current] {
+  background: var(--via-ciano-claro);
+}
+
+.dock {
+  display: grid;
+  flex: none;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  align-items: center;
+  margin: 0 8px 8px;
+  padding: 6px 2px;
+  border-radius: 22px;
+  background: var(--via-branco);
+  box-shadow:
+    inset 0 0 0 1px var(--via-linha),
+    var(--via-sombra-card);
+}
+
+.dockItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-width: 0;
+  min-height: 52px;
+  padding: 0 2px;
+  border: 0;
+  border-radius: 16px;
+  background: transparent;
+  color: var(--via-tinta-3);
+  font: inherit;
+  cursor: pointer;
+}
+
+.dockCapsula {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 26px;
+  border-radius: var(--via-r-pilula);
+}
+
+.dockIcone {
+  width: 19px;
+  height: 19px;
+}
+
+.dockRotulo {
+  max-width: 100%;
+  overflow: hidden;
+  font-size: var(--via-fs-meta);
+  font-weight: var(--via-peso-medio);
+  line-height: 1.3;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dockItem[data-ativo] {
+  color: var(--via-tinta);
+}
+
+.dockItem[data-ativo] .dockCapsula {
+  background: var(--via-ciano-claro);
+  color: var(--via-ciano-forte);
+}
+
+/* o "Abre aqui" do dock: um ponto navy no canto do ícone (o texto é para o leitor de tela) */
+.ponto {
+  position: absolute;
+  top: 0;
+  right: 2px;
+  width: 8px;
+  height: 8px;
+  border-radius: var(--via-r-pilula);
+  background: var(--via-tinta);
+  box-shadow: 0 0 0 2px var(--via-branco);
+}
+
+/* ---------- movimento ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .item,
+  .dockCapsula {
+    transition:
+      background-color var(--via-tr-estado),
+      color var(--via-tr-estado);
+  }
+}

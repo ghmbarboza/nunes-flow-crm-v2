@@ -1,0 +1,96 @@
+/* A faixa de números. Estreito: rola de lado (o invólucro), um bloco de 140 px no
+   mínimo. Largo (container ≥ 640 px): todos na mesma linha, colunas iguais. */
+.rolagem {
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  border-radius: var(--via-r-item);
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+
+.rolagem::-webkit-scrollbar {
+  display: none;
+}
+
+/* O invólucro entra no Tab: o anel do kit mostra onde está o foco. */
+.rolagem:focus-visible {
+  outline: 2px solid transparent;
+  box-shadow: var(--via-anel);
+}
+
+.faixa {
+  display: flex;
+  gap: var(--via-esp-2);
+  margin: 0;
+  min-width: 0;
+}
+
+.bloco {
+  display: grid;
+  align-content: start;
+  gap: 2px;
+  flex: 1 0 140px;
+  min-width: 140px;
+  padding: var(--via-esp-3) 14px;
+  border: 1px solid var(--via-linha);
+  border-radius: var(--via-r-item);
+  background: var(--via-surface);
+  scroll-snap-align: start;
+}
+
+.rotulo {
+  color: var(--via-tinta-2);
+  font-size: var(--via-fs-meta);
+  line-height: var(--via-lh-ui);
+  letter-spacing: var(--via-ls-rotulo);
+}
+
+.valor {
+  margin: 0;
+  color: var(--via-tinta);
+  font-size: 1.125rem;
+  font-weight: var(--via-peso-medio);
+  line-height: var(--via-lh-cartao);
+  letter-spacing: var(--via-ls-cartao);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.bloco[data-alerta] .valor {
+  color: var(--via-erro);
+}
+
+.apoio {
+  margin: 0;
+  color: var(--via-tinta-3);
+  font-size: var(--via-fs-meta);
+  line-height: var(--via-lh-ui);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.falha {
+  margin: 0;
+  color: var(--via-tinta-2);
+  font-size: var(--via-fs-apoio);
+  line-height: var(--via-lh-ui);
+}
+
+@container negocio (min-width: 640px) {
+  .rolagem {
+    overflow: visible;
+  }
+
+  .faixa {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .bloco {
+    min-width: 0;
+  }
+}

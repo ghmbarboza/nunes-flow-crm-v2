@@ -1,0 +1,208 @@
+/* =============================================================================
+   "Oi! Eu sou a sua assistente." (dossiê B4). Fases por `data-fase`:
+   dorme | chega → acende → fala → fim → sai. Tempos em EtapaDespertar.tsx.
+   ============================================================================= */
+
+.despertar {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: calc(100vh - var(--via-barra-etapas, 4.5rem));
+  min-height: calc(100dvh - var(--via-barra-etapas, 4.5rem));
+  padding: 48px 16px 96px;
+  overflow: hidden;
+  animation: tela-entra 0.5s var(--via-ease-out) backwards;
+}
+
+.grupo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 36px;
+  text-align: center;
+}
+
+.wrap {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 9rem;
+  height: 9rem;
+}
+
+/* o halo: ciano bem diluído, nunca texto */
+.halo {
+  position: absolute;
+  inset: -70%;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--via-ciano) 16%, transparent),
+    color-mix(in srgb, var(--via-ciano-claro) 40%, transparent) 50%,
+    transparent 100%
+  );
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(0.6);
+  transition:
+    opacity 1.2s var(--via-ease-out),
+    transform 1.4s var(--via-ease-out);
+}
+
+.wrap[data-acesa] .halo {
+  opacity: 0.95;
+  transform: none;
+}
+
+.wrap[data-apaga] .halo {
+  opacity: 0;
+  transform: scale(0.9);
+  transition:
+    opacity 0.18s var(--via-ease-snap),
+    transform 0.18s var(--via-ease-snap);
+}
+
+.simbolo {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 9rem;
+  height: 9rem;
+}
+
+/* onde o viajante pousa, a troca é instantânea (sem piscar) */
+.simbolo[data-oculto] {
+  opacity: 0;
+}
+
+.wrap[data-acesa] .simbolo {
+  animation: acende 0.8s var(--via-ease-spring);
+}
+
+.texto {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  min-height: 15rem;
+  transition:
+    opacity 0.18s var(--via-ease-snap),
+    transform 0.18s var(--via-ease-snap);
+}
+
+.texto[data-sai] {
+  opacity: 0;
+  transform: translateY(-6px);
+}
+
+.titulo {
+  min-height: 1.1em;
+  margin: 0;
+  color: var(--via-tinta);
+  font-size: clamp(2.25rem, 5vw, 4rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.032em;
+  outline: none;
+}
+
+.palavras {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  column-gap: 0.26em;
+}
+
+.palavra {
+  display: inline-flex;
+  white-space: nowrap;
+}
+
+.letra {
+  display: inline-block;
+  animation: d-letra 0.6s var(--via-ease-out) backwards;
+}
+
+.sub {
+  max-width: 40ch;
+  margin: 0;
+  color: var(--via-tinta-2);
+  font-size: var(--via-fs-cartao);
+  line-height: var(--via-lh-corpo);
+  text-wrap: pretty;
+  animation: sobe 0.6s var(--via-ease-out) 0.05s backwards;
+}
+
+.acoes {
+  animation: sobe 0.6s var(--via-ease-out) 0.2s backwards;
+}
+
+.pular {
+  position: absolute;
+  right: 24px;
+  bottom: 16px;
+}
+
+@keyframes tela-entra {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes acende {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.07);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes d-letra {
+  from {
+    opacity: 0;
+    transform: translateY(0.38em);
+  }
+}
+
+@keyframes sobe {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@media (max-width: 899px) {
+  .despertar {
+    min-height: calc(100dvh - var(--via-barra-etapas, 7.25rem));
+  }
+}
+
+@media (max-width: 599px) {
+  .despertar {
+    padding: 28px 16px 64px;
+  }
+
+  .texto {
+    min-height: 16rem;
+  }
+
+  .pular {
+    right: 16px;
+  }
+}
+
+/* movimento reduzido: estado final no primeiro quadro */
+@media (prefers-reduced-motion: reduce) {
+  .despertar,
+  .despertar *,
+  .despertar *::before,
+  .despertar *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -1,0 +1,1021 @@
+/* =============================================================================
+   A conversa com a assistente (onboarding e "conectar o sistema"): duas colunas,
+   o chat abre a partir do avatar onde a assistente pousou. Porte do layout da
+   conversa de referência (dossiê §B5/§C7) com os tokens --via-* da jornada.
+   Uma folha só, de propósito: os seletores cruzam as peças (balão dentro do
+   grupo, digitando dentro da lista), e CSS Module não cruza arquivos.
+   ============================================================================= */
+
+.pagina {
+  width: min(100%, 1344px);
+  margin: 0 auto;
+  padding: 32px 32px 72px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  color: var(--via-tinta);
+  animation: tela-entra 0.5s var(--via-ease-out) backwards;
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.grade {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(320px, 30%, 420px);
+  gap: 24px;
+  align-items: start;
+}
+
+/* ---------- o painel do chat ---------- */
+
+.painel {
+  display: flex;
+  flex-direction: column;
+  height: min(48rem, calc(100vh - var(--via-barra-etapas, 4.5rem) - 6rem));
+  height: min(48rem, calc(100dvh - var(--via-barra-etapas, 4.5rem) - 6rem));
+  min-height: 32rem;
+  overflow: hidden;
+  border-radius: var(--via-r-painel);
+  background: var(--via-branco);
+  box-shadow: var(--via-sombra-card);
+}
+
+/* fechado no ponto do avatar: antes de abrir e, na conexão, depois de sair. O recolhimento
+   para num disco branco de 40 px; quando o símbolo pousa (40, por cima dele), o disco
+   some no mesmo quadro e não fica na tela durante o voo de volta ao canto. */
+.painel[data-chat="espera"],
+.painel[data-chat="saiu"] {
+  clip-path: circle(0px at var(--o));
+}
+
+.painel[data-chat="abrindo"] {
+  animation: chat-abre 0.66s var(--via-ease-out) backwards;
+}
+
+/* a saída: o chat se recolhe no avatar antes de a assistente partir para o preparo */
+.painel[data-chat="fechando"] {
+  animation: chat-fecha 0.5s var(--via-ease-travessia) forwards;
+}
+
+.cab {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 16px 12px 20px;
+  border-bottom: 1px solid var(--via-linha);
+}
+
+/* com a faixa extra (passo, barra de etapas, ajuda): ela desce para a linha de baixo */
+.cab[data-extra] {
+  flex-wrap: wrap;
+  row-gap: 12px;
+}
+
+.cabExtra {
+  flex: 1 0 100%;
+  min-width: 0;
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex: none;
+  transition: opacity 240ms var(--via-ease-out);
+}
+
+/* enquanto a assistente pousa, o avatar fica vazio; ao abrir, a foto aparece no lugar */
+.avatar[data-oculto] {
+  opacity: 0;
+  transition: none;
+}
+
+.id {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.id h2 {
+  margin: 0;
+  font-size: var(--via-fs-cartao);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: var(--via-ls-cartao);
+}
+
+.estado {
+  margin: 0;
+  font-size: 0.84375rem;
+  line-height: 1.4;
+  color: var(--via-tinta-2);
+}
+
+/* digitando: o texto continua navy (o ciano nunca é texto); o peso marca a mudança */
+.estado[data-ativo] {
+  color: var(--via-tinta);
+  font-weight: 500;
+}
+
+.contador {
+  margin-left: auto;
+  font-family: var(--via-fonte-mono);
+  font-size: var(--via-fs-meta);
+  color: var(--via-tinta-3);
+  white-space: nowrap;
+}
+
+.corpo {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  flex-direction: column;
+}
+
+.rolo {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  /* reserva o espaço da barra: quando a conversa passa da altura, os balões não andam */
+  scrollbar-gutter: stable;
+  display: flex;
+  flex-direction: column-reverse;
+  padding: 24px 24px 16px;
+  /* o fundo do chat, como o papel de parede do WhatsApp: os balões brancos se destacam */
+  background: var(--via-canvas);
+}
+
+.lista {
+  display: flex;
+  flex-direction: column;
+}
+
+.carregando {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 48px 0;
+  font-size: var(--via-fs-apoio);
+  color: var(--via-tinta-3);
+}
+
+/* um grupo = as falas desde a última resposta, e a resposta que as fecha */
+.grupo {
+  display: flex;
+  flex-direction: column;
+  /* dentro de um grupo, mensagens seguidas do mesmo autor ficam coladas */
+  gap: 3px;
+}
+
+.msg {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: min(88%, 40rem);
+  /* a pontinha sai 10 px para fora do balão: a margem guarda o lugar dela em todos */
+  padding: 0 10px;
+  animation: msg-entra 0.45s var(--via-ease-out) backwards;
+}
+
+.msg[data-turno] {
+  margin-top: 11px; /* + os 3 px do gap = 14 px entre turnos */
+}
+
+/* o primeiro balão de cada grupo abre um turno (os grupos não têm gap entre si) */
+.grupo > .msg[data-turno]:first-child {
+  margin-top: 14px;
+}
+
+.lista > .grupo:first-child > .msg:first-child {
+  margin-top: 0;
+}
+
+/* o "digitando" fica fora dos grupos: 3 px quando continua a fala, 14 px num turno novo */
+.lista > .msg {
+  margin-top: 3px;
+}
+
+.lista > .msg[data-turno] {
+  margin-top: 14px;
+}
+
+.lista > .msg:first-child {
+  margin-top: 0;
+}
+
+.msg[data-de="voce"] {
+  align-self: flex-end;
+  align-items: flex-end;
+  animation-name: msg-entra-eu;
+}
+
+/* ---------- balões no formato do WhatsApp ----------
+   A assistente à esquerda, em branco com borda suave; a pessoa à direita, em navy.
+   Sem horário e sem "vistos". O primeiro balão de cada turno tem a pontinha. */
+
+.bolha {
+  --bolha-fundo: var(--via-branco);
+  --bolha-borda: var(--via-linha);
+  position: relative;
+  max-width: 100%;
+  margin: 0;
+  padding: 8px 14px;
+  border: 1px solid var(--bolha-borda);
+  border-radius: 14px;
+  background: var(--bolha-fundo);
+  box-shadow: 0 1px 1px color-mix(in srgb, var(--via-tinta) 6%, transparent);
+}
+
+.msg[data-de="voce"] .bolha {
+  --bolha-fundo: var(--via-tinta);
+  --bolha-borda: var(--via-tinta);
+  color: var(--via-branco);
+}
+
+.msg[data-turno][data-de="plataforma"] .bolha {
+  border-top-left-radius: 0;
+}
+
+.msg[data-turno][data-de="voce"] .bolha {
+  border-top-right-radius: 0;
+}
+
+.msg[data-turno] .bolha::before,
+.msg[data-turno] .bolha::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+
+/* a pontinha: um triângulo na cor da borda e, por cima, um menor na cor do fundo */
+.msg[data-turno] .bolha::before {
+  top: -1px;
+  left: -10px;
+  width: 10px;
+  height: 14px;
+  background: var(--bolha-borda);
+  clip-path: polygon(0 0, 100% 0, 100% 100%);
+}
+
+.msg[data-turno] .bolha::after {
+  top: 0;
+  left: -8px;
+  width: 9px;
+  height: 12px;
+  background: var(--bolha-fundo);
+  clip-path: polygon(0 0, 100% 0, 100% 100%);
+}
+
+.msg[data-turno][data-de="voce"] .bolha::before {
+  left: auto;
+  right: -10px;
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+}
+
+.msg[data-turno][data-de="voce"] .bolha::after {
+  left: auto;
+  right: -8px;
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+}
+
+.texto {
+  font-size: var(--via-fs-corpo);
+  line-height: 1.5;
+  color: var(--via-tinta);
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+.msg[data-de="voce"] .texto {
+  color: var(--via-branco);
+}
+
+/* conteúdo rico: o valor para copiar, o QR e o link */
+.rico {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 14px 12px;
+}
+
+.ricoRotulo {
+  margin: 0;
+  font-size: var(--via-fs-meta);
+  font-weight: 500;
+  color: var(--via-tinta-3);
+}
+
+.valor {
+  display: block;
+  padding: 8px 10px;
+  border-radius: var(--via-r-mini);
+  background: var(--via-canvas);
+  font-family: var(--via-fonte-mono);
+  font-size: var(--via-fs-meta);
+  line-height: 1.5;
+  color: var(--via-tinta);
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+
+.qr {
+  align-items: center;
+  text-align: center;
+}
+
+.qr img {
+  width: 13rem;
+  height: 13rem;
+  padding: 8px;
+  border-radius: var(--via-r-item);
+  background: var(--via-branco);
+  transition: opacity 0.3s var(--via-ease-out);
+}
+
+.qr img[data-apagado] {
+  opacity: 0.3;
+}
+
+.qrTitulo {
+  margin: 0;
+  font-size: var(--via-fs-apoio);
+  font-weight: 500;
+}
+
+.link {
+  color: var(--via-tinta);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.link:focus-visible {
+  outline: 2px solid transparent;
+  border-radius: 4px;
+  box-shadow: var(--via-anel);
+}
+
+/* o "digitando" também vem num balão */
+.bolha[data-digitando] {
+  padding: 6px 14px;
+}
+
+.pontos {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  height: 26px;
+}
+
+.pontos i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--via-tinta-3);
+  animation: ponto 1.1s var(--via-ease) infinite;
+}
+
+.pontos i:nth-child(2) {
+  animation-delay: 0.14s;
+}
+
+.pontos i:nth-child(3) {
+  animation-delay: 0.28s;
+}
+
+/* ---------- a base: o compositor ---------- */
+
+.base {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 16px 16px;
+}
+
+.compositor {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 60px;
+  padding: 6px 6px 6px 22px;
+  border: 1px solid var(--via-borda-campo);
+  border-radius: 30px;
+  background: var(--via-branco);
+  transition:
+    border-color var(--via-t-estado) var(--via-ease-snap),
+    box-shadow var(--via-t-estado) var(--via-ease-snap);
+}
+
+.compositor:hover {
+  border-color: var(--via-tinta-3);
+}
+
+.compositor:focus-within {
+  border-color: var(--via-ciano-forte);
+  box-shadow: var(--via-anel);
+}
+
+.compositor[data-travado] {
+  border-color: var(--via-linha-forte);
+}
+
+.entrada {
+  flex: 1;
+  min-width: 0;
+  height: 46px;
+  text-overflow: ellipsis;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-family: var(--via-fonte);
+  font-size: var(--via-fs-campo);
+  line-height: 1.4;
+  color: var(--via-tinta);
+}
+
+/* resposta longa (o negócio): a caixa cresce até umas 6 linhas */
+textarea.entrada {
+  height: auto;
+  min-height: 24px;
+  max-height: 9rem;
+  padding: 11px 0;
+  resize: none;
+  overflow-y: auto;
+}
+
+.entrada::placeholder {
+  color: var(--via-tinta-3);
+}
+
+/* a chave colada no campo que mostra palavras: pontos pelo CSS, sem virar
+   "password" (o navegador não oferece "Salvar senha?"). Chrome, Safari, Edge e
+   Firefox 114+ entendem o prefixo. */
+.entrada[data-escondido] {
+  -webkit-text-security: disc;
+}
+
+.entrada:disabled {
+  cursor: not-allowed;
+}
+
+.entrada:focus,
+.entrada:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+.enviar {
+  display: grid;
+  place-items: center;
+  align-self: flex-end;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 1px;
+  flex: none;
+  border: 0;
+  border-radius: 50%;
+  background: var(--via-tinta);
+  color: var(--via-branco);
+  cursor: pointer;
+  transition: background-color var(--via-t-estado) var(--via-ease-snap);
+}
+
+/* o microfone do ditado com a mesma margem do enviar: os dois na mesma linha */
+.ditar {
+  margin-bottom: 1px;
+}
+
+/* o clique se marca só pela cor: o botão não muda de tamanho */
+.enviar:hover:not(:disabled),
+.enviar:active:not(:disabled) {
+  background: var(--via-navy-2);
+}
+
+.enviar:focus-visible {
+  outline: 2px solid transparent;
+  box-shadow: var(--via-anel);
+}
+
+.enviar:disabled {
+  background: var(--via-canvas);
+  color: var(--via-tinta-3);
+  cursor: not-allowed;
+}
+
+.limite {
+  margin: 0;
+  padding: 0 22px;
+  font-family: var(--via-fonte-mono);
+  font-size: var(--via-fs-meta);
+  color: var(--via-tinta-3);
+}
+
+.limite[data-passou] {
+  color: var(--via-erro);
+}
+
+/* ---------- "O que eu já sei" ---------- */
+
+.saber {
+  /* no DOM o painel vem antes do chat (ordem do Tab no celular); no largo, fica à direita */
+  order: 1;
+  position: sticky;
+  top: calc(var(--via-barra-etapas, 4.5rem) + 24px);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px;
+  border-radius: var(--via-r-card);
+  background: var(--via-branco);
+  box-shadow: var(--via-sombra-card);
+  /* só fade: o painel não desliza ao aparecer nem ao sumir */
+  transition: opacity 0.5s var(--via-ease-out);
+}
+
+.saber[data-oculto] {
+  opacity: 0;
+}
+
+.saberTopo {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+}
+
+.saberTopo h2 {
+  margin: 0;
+  font-size: var(--via-fs-cartao);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: var(--via-ls-cartao);
+}
+
+.saberConta {
+  font-family: var(--via-fonte-mono);
+  font-size: var(--via-fs-meta);
+  color: var(--via-tinta-2);
+  white-space: nowrap;
+}
+
+.barra {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--via-ciano-claro);
+  overflow: hidden;
+}
+
+.barra span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--via-ciano-forte);
+  transform-origin: left center;
+  transition: transform 0.7s var(--via-ease-out);
+}
+
+/* no desktop a lista já mostra o que foi aprendido: a frase fica só para o leitor
+   de tela (escondida só à vista, para o aria-live anunciar) */
+.saberUltimo {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  margin: 0;
+  font-size: var(--via-fs-meta);
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: var(--via-ls-rotulo);
+  color: var(--via-tinta-2);
+}
+
+.saberLista {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.saberLinha {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  align-items: center;
+  column-gap: 12px;
+  row-gap: 0;
+  padding: 10px 0;
+  border-top: 1px solid var(--via-linha);
+}
+
+.saberLinha:first-child {
+  border-top: 0;
+}
+
+.passo {
+  grid-row: 1 / span 2;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--via-canvas);
+  font-family: var(--via-fonte-mono);
+  font-size: var(--via-fs-meta);
+  font-weight: 600;
+  color: var(--via-tinta-3);
+  transition:
+    background-color 0.4s,
+    color 0.4s;
+}
+
+.passo svg {
+  display: none;
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.saberLinha[data-situacao="atual"] .passo {
+  background: var(--via-ciano-claro);
+  color: var(--via-tinta);
+}
+
+.saberLinha[data-situacao="feito"] .passo {
+  background: var(--via-menta);
+  color: var(--via-sucesso);
+}
+
+.saberLinha[data-situacao="feito"] .passo span {
+  display: none;
+}
+
+.saberLinha[data-situacao="feito"] .passo svg {
+  display: block;
+}
+
+.saberRotulo {
+  font-size: var(--via-fs-corpo);
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--via-tinta);
+}
+
+.saberEstado {
+  font-size: var(--via-fs-meta);
+  line-height: 1.4;
+  color: var(--via-tinta-3);
+  animation: valor-entra 0.6s var(--via-ease-out) backwards;
+}
+
+.saberLinha[data-situacao="atual"] .saberEstado {
+  color: var(--via-tinta);
+  font-weight: 500;
+}
+
+.saberLinha[data-situacao="feito"] .saberEstado {
+  color: var(--via-sucesso);
+}
+
+/* a linha com ação ("Trocar"): o botão fica à direita, nas duas linhas do texto */
+.saberLinha[data-acao] {
+  grid-template-columns: 28px minmax(0, 1fr) auto;
+}
+
+.saberLinha[data-acao] .saberRotulo,
+.saberLinha[data-acao] .saberEstado {
+  grid-column: 2;
+}
+
+.saberAcao {
+  grid-column: 3;
+  grid-row: 1 / span 2;
+  /* alvo de toque de 44 px */
+  min-height: 44px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: var(--via-r-pilula);
+  background: transparent;
+  color: var(--via-tinta);
+  font-family: var(--via-fonte);
+  font-size: var(--via-fs-apoio);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.saberAcao:hover {
+  background: var(--via-canvas);
+}
+
+.saberAcao:focus-visible {
+  outline: 2px solid transparent;
+  box-shadow: var(--via-anel);
+}
+
+/* ---------- a linha de ajuda embaixo do campo ---------- */
+
+.ajuda {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 8px;
+  margin: 0;
+  padding: 0 22px;
+  font-size: var(--via-fs-apoio);
+  line-height: 1.5;
+  color: var(--via-tinta-2);
+}
+
+/* "Ver detalhes": botão de texto navy, com alvo de toque de 44 px */
+.ajudaBotao {
+  min-height: 44px;
+  padding: 0 6px;
+  margin-inline: -6px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--via-tinta);
+  font-family: var(--via-fonte);
+  font-size: inherit;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.ajudaBotao:focus-visible {
+  outline: 2px solid transparent;
+  box-shadow: var(--via-anel);
+}
+
+.ajudaDetalhe {
+  margin: 0;
+  padding: 0 22px;
+  font-size: var(--via-fs-apoio);
+  line-height: 1.5;
+  color: var(--via-tinta-2);
+  overflow-wrap: anywhere;
+}
+
+@keyframes tela-entra {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes chat-abre {
+  from {
+    clip-path: circle(20px at var(--o));
+  }
+  to {
+    clip-path: circle(150% at var(--o));
+  }
+}
+
+@keyframes chat-fecha {
+  from {
+    clip-path: circle(150% at var(--o));
+  }
+  to {
+    clip-path: circle(20px at var(--o));
+  }
+}
+
+@keyframes msg-entra {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@keyframes msg-entra-eu {
+  from {
+    opacity: 0;
+    transform: translate(8px, 6px);
+  }
+}
+
+@keyframes ponto {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.45;
+  }
+  30% {
+    transform: translateY(-3px);
+    opacity: 1;
+  }
+}
+
+/* cada estado novo entra só com fade, sem vir do lado */
+@keyframes valor-entra {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ---------- responsivo ---------- */
+
+@media (max-width: 1279px) {
+  .grade {
+    grid-template-columns: minmax(0, 1fr) 340px;
+  }
+}
+
+@media (max-width: 899px) {
+  .pagina {
+    padding: 20px 16px 64px;
+    gap: 24px;
+  }
+
+  .grade {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .saber {
+    position: static;
+    order: 0;
+    gap: 12px;
+    padding: 20px;
+  }
+
+  .saberLista {
+    display: none;
+  }
+
+  /* no celular o painel mostra só a barra e o "Acabei de aprender" */
+  .saberUltimo {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip: auto;
+    clip-path: none;
+    white-space: normal;
+  }
+
+  .painel {
+    height: calc(100vh - var(--via-barra-etapas, 4.5rem) - 13rem);
+    height: calc(100dvh - var(--via-barra-etapas, 4.5rem) - 13rem);
+    min-height: 26rem;
+  }
+}
+
+@media (max-width: 599px) {
+  .estado {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .cab[data-fim] .contador {
+    display: none;
+  }
+
+  .rolo {
+    padding: 16px 12px 12px;
+  }
+
+  .msg {
+    max-width: 92%;
+  }
+
+  .base {
+    padding: 10px 12px 12px;
+  }
+}
+
+/* leitura ampla (a conversa de conectar o sistema): texto principal e campo em
+   18 px, nada abaixo de 16 px (estado, contador, painel "O que eu já sei") e o
+   botão de enviar com 56 px. O onboarding não usa: lá tudo fica como está. */
+.pagina[data-leitura="ampla"] .texto,
+.pagina[data-leitura="ampla"] .entrada {
+  font-size: 1.125rem;
+}
+
+.pagina[data-leitura="ampla"] :is(
+  .estado,
+  .contador,
+  .carregando,
+  .limite,
+  .ricoRotulo,
+  .valor,
+  .qrTitulo,
+  .saberConta,
+  .saberUltimo,
+  .saberRotulo,
+  .saberEstado,
+  .saberAcao,
+  .ajuda,
+  .ajudaDetalhe,
+  .passo
+) {
+  font-size: 1rem;
+}
+
+.pagina[data-leitura="ampla"] .compositor {
+  min-height: 70px;
+  border-radius: 35px;
+  padding: 6px 6px 6px 24px;
+}
+
+.pagina[data-leitura="ampla"] input.entrada {
+  height: 56px;
+}
+
+.pagina[data-leitura="ampla"] textarea.entrada {
+  padding-block: 15px;
+}
+
+.pagina[data-leitura="ampla"] .enviar {
+  width: 56px;
+  height: 56px;
+  margin-bottom: 0;
+}
+
+.pagina[data-leitura="ampla"] .ditar {
+  margin-bottom: 0;
+}
+
+.pagina[data-leitura="ampla"] .enviar svg {
+  width: 24px;
+  height: 24px;
+}
+
+/* leitura ampla no celular (a conversa de conectar o sistema): mais conversa à
+   vista. O painel "O que eu já sei" vira uma linha só ("Sistema · Bling"; a
+   faixa do passo já tem a barra), a página perde as margens largas, o
+   cabeçalho fica mais justo e os balões usam a largura toda. */
+@media (max-width: 899px) {
+  .pagina[data-leitura="ampla"] {
+    padding: 12px 16px 16px;
+    gap: 12px;
+  }
+
+  .pagina[data-leitura="ampla"] .saber {
+    padding: 10px 16px;
+    gap: 0;
+    border-radius: var(--via-r-item);
+  }
+
+  .pagina[data-leitura="ampla"] .saberTopo,
+  .pagina[data-leitura="ampla"] .saber > .barra {
+    display: none;
+  }
+
+  .pagina[data-leitura="ampla"] .painel {
+    height: calc(100vh - 9.5rem);
+    height: calc(100dvh - 9.5rem);
+    min-height: 28rem;
+  }
+}
+
+@media (max-width: 599px) {
+  .pagina[data-leitura="ampla"] .cab {
+    padding: 10px 12px 10px 14px;
+    row-gap: 8px;
+  }
+
+  .pagina[data-leitura="ampla"] .msg {
+    max-width: 100%;
+  }
+
+  /* o exemplo do campo em 18 px não cabe em 390: no celular, 16 px */
+  .pagina[data-leitura="ampla"] .entrada::placeholder {
+    font-size: 1rem;
+  }
+}
+
+/* movimento reduzido: estado final no primeiro quadro */
+@media (prefers-reduced-motion: reduce) {
+  .pagina,
+  .pagina *,
+  .pagina *::before,
+  .pagina *::after {
+    animation-duration: 1ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    transition-delay: 0s !important;
+  }
+}

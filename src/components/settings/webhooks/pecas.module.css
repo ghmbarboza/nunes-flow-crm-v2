@@ -1,0 +1,488 @@
+/* As peças dos cartões do ERP e dos Webhooks (Configurações › Integrações): as seções
+   dentro do cartão, os campos com botão ao lado, as listas de escolha, os blocos de
+   código e as células das listas. Só tokens --via-*. */
+
+/* As seções do corpo do cartão, empilhadas. */
+.secoes {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--via-esp-6);
+  min-width: 0;
+}
+
+/* Uma seção dentro do cartão: a linha fina separa, sem abrir outro cartão. */
+.secao {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--via-esp-4);
+  min-width: 0;
+}
+
+.secao + .secao {
+  padding-top: var(--via-esp-6);
+  border-top: 1px solid var(--via-linha);
+}
+
+/* Bloco dentro de um bloco (o detalhe do destino, o mapeamento): a pilha sem caixa. */
+.pilha {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--via-esp-3);
+  min-width: 0;
+}
+
+/* Uma parte de um bloco (o segredo da receita, no formulário do destino): a linha fina
+   separa, sem outra caixa dentro do bloco canvas. */
+.parte {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--via-esp-3);
+  min-width: 0;
+  padding-top: var(--via-esp-4);
+  border-top: 1px solid var(--via-linha);
+}
+
+/* O recolhível do kit sem superfície, dentro da seção: o título alinhado ao texto dela, e
+   o fundo do hover passa um pouco da borda, como no gatilho dos cartões. */
+.recolhivelNaSecao {
+  margin-inline: calc(-1 * var(--via-esp-3));
+}
+
+/* Os campos lado a lado a partir de 640 px. */
+.grade {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--via-esp-4);
+  min-width: 0;
+}
+
+@media (min-width: 640px) {
+  .grade[data-colunas='2'] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* O campo e o botão dele (copiar, criar): o botão no pé do campo; no celular, embaixo. */
+.campoComBotao {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--via-esp-2) var(--via-esp-3);
+  min-width: 0;
+}
+
+.campoComBotao > :first-child {
+  flex: 1 1 16rem;
+  min-width: 0;
+}
+
+/* Os botões no fim do bloco. */
+.botoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--via-esp-3);
+}
+
+/* Os botões no começo da linha (validar a receita, o segredo). */
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--via-esp-2) var(--via-esp-3);
+  min-width: 0;
+}
+
+.rotulo {
+  color: var(--via-tinta);
+  font-size: var(--via-fs-apoio);
+  font-weight: var(--via-peso-medio);
+  line-height: var(--via-lh-ui);
+  letter-spacing: var(--via-ls-rotulo);
+}
+
+.texto {
+  margin: 0;
+  color: var(--via-tinta-2);
+  font-size: var(--via-fs-apoio);
+  line-height: var(--via-lh-ui);
+}
+
+.erro {
+  margin: 0;
+  color: var(--via-erro);
+  font-size: var(--via-fs-apoio);
+  line-height: var(--via-lh-ui);
+}
+
+/* Grupo de escolhas (os eventos): a legenda no desenho do rótulo do Campo. */
+.grupo {
+  display: grid;
+  gap: var(--via-esp-2);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.grupo > legend {
+  margin-bottom: var(--via-esp-1);
+  padding: 0;
+}
+
+.opcoes {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0 var(--via-esp-4);
+}
+
+@media (min-width: 640px) {
+  .opcoes[data-colunas='2'] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Uma caixa de marcar com o texto: a linha toda é o alvo (44 no toque, 40 no computador). */
+.opcao {
+  display: flex;
+  align-items: center;
+  gap: var(--via-esp-3);
+  min-width: 0;
+  min-height: 44px;
+  color: var(--via-tinta);
+  font-size: var(--via-fs-apoio);
+  line-height: var(--via-lh-ui);
+  cursor: pointer;
+}
+
+@media (min-width: 900px) {
+  .opcao {
+    min-height: 40px;
+  }
+}
+
+/* Nome técnico (evento, campo, cabeçalho): mono, sem fundo de destaque. */
+.codigo {
+  color: var(--via-tinta-2);
+  font-family: var(--via-fonte-mono);
+  font-size: 0.92em;
+  overflow-wrap: anywhere;
+}
+
+/* Exemplo de corpo e de chamada: rola de lado no bloco, a página não. */
+.bloco {
+  max-width: 100%;
+  max-height: 16rem;
+  margin: 0;
+  overflow: auto;
+  padding: var(--via-esp-3);
+  border: 1px solid var(--via-linha);
+  border-radius: var(--via-r-item);
+  background: var(--via-branco);
+  color: var(--via-tinta);
+  font-family: var(--via-fonte-mono);
+  font-size: var(--via-fs-meta);
+  line-height: var(--via-lh-ui);
+}
+
+.bloco:focus-visible {
+  outline: 2px solid transparent;
+  box-shadow: var(--via-anel);
+}
+
+/* O valor técnico (endereço, chave, receita): mono no campo. */
+.mono input,
+.mono textarea {
+  font-family: var(--via-fonte-mono);
+  font-size: var(--via-fs-apoio);
+}
+
+/* A receita longa rola por dentro: o campo não empurra a tela inteira. */
+.mono textarea {
+  max-height: 32rem;
+  overflow: auto;
+}
+
+/* O exemplo que abre ao toque: o resumo é um link navy, com retorno no hover. */
+.exemplo {
+  min-width: 0;
+}
+
+.exemplo > summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  color: var(--via-tinta);
+  font-size: var(--via-fs-apoio);
+  text-decoration: underline;
+  text-decoration-color: var(--via-linha-forte);
+  text-underline-offset: 3px;
+  cursor: pointer;
+  transition: text-decoration-color var(--via-tr-estado);
+}
+
+.exemplo > summary:hover {
+  text-decoration-color: var(--via-tinta);
+}
+
+.exemplo > summary:focus-visible {
+  border-radius: var(--via-r-mini);
+  outline: 2px solid transparent;
+  box-shadow: var(--via-anel);
+}
+
+.exemplo[open] > summary {
+  margin-bottom: var(--via-esp-2);
+}
+
+/* Lista simples, uma linha fina entre os itens (os eventos que o ERP manda, as ações). */
+.lista {
+  display: grid;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lista > li {
+  display: grid;
+  gap: var(--via-esp-1);
+  min-width: 0;
+  padding-block: var(--via-esp-3);
+}
+
+.lista > li + li {
+  border-top: 1px solid var(--via-linha);
+}
+
+/* O mapeamento: o campo do CRM, a seta e o campo do ERP. Abaixo de 640 px empilha: o nome
+   do campo do CRM em cima e o campo do ERP na largura toda (lado a lado, ele ficava cortado). */
+.mapa {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--via-esp-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mapaLinha {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: var(--via-esp-1);
+  min-width: 0;
+}
+
+.seta {
+  display: none;
+  color: var(--via-tinta-3);
+}
+
+@media (min-width: 640px) {
+  .mapa {
+    gap: var(--via-esp-2);
+  }
+
+  .mapaLinha {
+    grid-template-columns: minmax(0, 11rem) auto minmax(0, 1fr);
+    gap: var(--via-esp-3);
+  }
+
+  .seta {
+    display: inline;
+  }
+}
+
+/* Células das listas: o nome e, embaixo, o detalhe em mono. */
+.celulaDupla {
+  display: grid;
+  min-width: 0;
+  max-width: 28rem;
+  line-height: var(--via-lh-ui);
+}
+
+.celulaTitulo {
+  overflow: hidden;
+  color: var(--via-tinta);
+  font-weight: var(--via-peso-medio);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.celulaApoio {
+  overflow: hidden;
+  color: var(--via-tinta-3);
+  font-family: var(--via-fonte-mono);
+  font-size: var(--via-fs-meta);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.celulaErro {
+  display: block;
+  max-width: 18rem;
+  overflow: hidden;
+  color: var(--via-tinta-2);
+  font-size: var(--via-fs-meta);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.meta {
+  color: var(--via-tinta-3);
+  font-size: var(--via-fs-meta);
+  white-space: nowrap;
+}
+
+.selos {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--via-esp-1);
+}
+
+/* O topo do detalhe do destino: o nome e o fechar na mesma linha. */
+.detalheTopo {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--via-esp-3);
+  min-width: 0;
+}
+
+.detalheTitulo {
+  margin: 0;
+  color: var(--via-tinta);
+  font-size: var(--via-fs-corpo);
+  font-weight: var(--via-peso-forte);
+  line-height: var(--via-lh-ui);
+  overflow-wrap: anywhere;
+}
+
+.detalheTitulo:focus-visible {
+  border-radius: var(--via-r-mini);
+  outline: 2px solid transparent;
+  box-shadow: var(--via-anel);
+}
+
+/* O segredo do destino: o valor e os botões numa linha que quebra no celular. */
+.segredo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--via-esp-2) var(--via-esp-3);
+  min-width: 0;
+}
+
+.valorSegredo {
+  padding: 2px var(--via-esp-2);
+  border-radius: var(--via-r-mini);
+  background: var(--via-branco);
+  color: var(--via-tinta);
+  font-family: var(--via-fonte-mono);
+  font-size: var(--via-fs-meta);
+  overflow-wrap: anywhere;
+}
+
+/* O passo a passo de uma entrega por receita, dentro da célula. */
+.trace {
+  margin: var(--via-esp-1) 0 0;
+  padding-left: var(--via-esp-4);
+  color: var(--via-tinta-2);
+  font-family: var(--via-fonte-mono);
+  font-size: var(--via-fs-meta);
+  line-height: var(--via-lh-ui);
+  white-space: normal;
+}
+
+.trace li + li {
+  margin-top: var(--via-esp-1);
+}
+
+.traceErro {
+  color: var(--via-erro);
+}
+
+/* Link discreto do rodapé: navy, sublinhado que firma no hover. */
+.link {
+  color: var(--via-tinta);
+  font-size: var(--via-fs-apoio);
+  text-decoration: underline;
+  text-decoration-color: var(--via-linha-forte);
+  text-underline-offset: 3px;
+  transition: text-decoration-color var(--via-tr-estado);
+}
+
+.link:hover {
+  text-decoration-color: var(--via-tinta);
+}
+
+.link:focus-visible {
+  border-radius: var(--via-r-mini);
+  outline: 2px solid transparent;
+  box-shadow: var(--via-anel);
+}
+
+/* Os erros da receita, um por linha, dentro do aviso. */
+.erros {
+  margin: 0;
+  padding-left: var(--via-esp-4);
+  list-style: disc;
+}
+
+/* A resposta e o passo a passo, juntos na célula. */
+.pilhaJunta {
+  display: grid;
+  gap: var(--via-esp-1);
+  min-width: 0;
+}
+
+/* Abaixo de 900 px a Tabela vira lista num cartão; aqui ela já mora dentro do cartão da
+   integração: sem a sombra, com a linha fina, para não virar cartão dentro de cartão.
+   O `ul` limita a regra à lista do celular (no computador a classe vai na rolagem). */
+ul.tabelaNoCartao {
+  border: 1px solid var(--via-linha);
+  box-shadow: none;
+}
+
+/* A lista que mora no detalhe do destino (um bloco canvas): no celular, sem a caixa
+   branca, só a linha fina entre os itens, e o texto alinhado ao do detalhe. */
+ul.tabelaNoDetalhe {
+  border-top: 1px solid var(--via-linha);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+ul.tabelaNoDetalhe > li {
+  padding-left: 0;
+}
+
+/* O destino aberto (o detalhe embaixo é dele): o fundo e a barra das conversas abertas,
+   não só o atributo. O ciano é fundo e barra, nunca texto. */
+.destinos tr[data-aberto] {
+  background: var(--via-ciano-nevoa);
+}
+
+.destinos tr[data-aberto] > td:first-child {
+  box-shadow: inset 3px 0 0 var(--via-ciano-forte);
+}
+
+.destinos li[data-aberto] {
+  background: var(--via-ciano-nevoa);
+  box-shadow: inset 3px 0 0 var(--via-ciano-forte);
+}
+
+/* O formulário do destino rola até o campo do nome: o topo preso da casca (só no celular;
+   no computador o --casca-topo é 0) e o dock do celular não podem cobrir o campo. */
+.formulario :global([data-campo]) {
+  scroll-margin-top: calc(var(--casca-topo, 0px) + 16px);
+  scroll-margin-bottom: 16px;
+}
+
+@media (max-width: 899px) {
+  .formulario :global([data-campo]) {
+    scroll-margin-bottom: calc(var(--via-dock-altura) + 16px);
+  }
+}

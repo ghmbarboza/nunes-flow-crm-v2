@@ -1,0 +1,93 @@
+/* As abas do negócio: texto navy, a ativa marcada por um traço ciano-forte embaixo
+   (o ciano é detalhe, nunca texto). No estreito, a lista rola de lado. */
+.abas {
+  display: grid;
+  gap: var(--via-esp-4);
+  min-width: 0;
+}
+
+.lista {
+  display: flex;
+  gap: var(--via-esp-1);
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  border-bottom: 1px solid var(--via-linha);
+  scrollbar-width: none;
+}
+
+.lista::-webkit-scrollbar {
+  display: none;
+}
+
+.aba {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--via-esp-2);
+  min-height: 44px;
+  padding: 0 var(--via-esp-3);
+  border-radius: var(--via-r-item) var(--via-r-item) 0 0;
+  color: var(--via-tinta-2);
+  font-size: var(--via-fs-apoio);
+  font-weight: var(--via-peso-medio);
+  white-space: nowrap;
+  transition: background-color var(--via-tr-estado), color var(--via-tr-estado);
+}
+
+.aba:hover {
+  background: var(--via-ciano-nevoa);
+  color: var(--via-tinta);
+}
+
+.aba[data-state='active'] {
+  color: var(--via-tinta);
+}
+
+.aba[data-state='active']::after {
+  content: '';
+  position: absolute;
+  right: var(--via-esp-3);
+  bottom: -1px;
+  left: var(--via-esp-3);
+  height: 2px;
+  border-radius: 2px;
+  background: var(--via-ciano-forte);
+}
+
+.aba:focus-visible {
+  outline: 2px solid var(--via-ciano-forte);
+  outline-offset: -2px;
+}
+
+.contagem {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--via-navy-08);
+  color: var(--via-tinta);
+  font-size: var(--via-fs-micro);
+  font-variant-numeric: tabular-nums;
+}
+
+.painel {
+  min-width: 0;
+  outline: none;
+}
+
+.painel:focus-visible {
+  outline: 2px solid var(--via-ciano-forte);
+  outline-offset: 4px;
+  border-radius: var(--via-r-item);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aba {
+    transition: none;
+  }
+}

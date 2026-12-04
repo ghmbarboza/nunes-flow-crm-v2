@@ -1,0 +1,54 @@
+/* Configurações › Pontuação: a lista das regras e a janela da regra. Só tokens --via-*;
+   os controles são do kit. */
+
+/* A seção da lista: o topo, a Tabela e o link para os contatos, sem caixa (abaixo de
+   900 px a Tabela já vira cartão). */
+.secaoDeLista {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--via-esp-4);
+  min-width: 0;
+}
+
+/* "Quando": o evento e, na regra antiga, o selo ao lado. Quebra se não couber. */
+.quando {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--via-esp-1) var(--via-esp-2);
+}
+
+/* No celular o detalhe é uma linha só, cortada com reticências no fim (o canal). */
+.textoDoDetalhe {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* O selo da regra que não pontua mora numa linha própria, embaixo do detalhe. */
+.seloNoDetalhe {
+  display: block;
+  margin-top: var(--via-esp-1);
+}
+
+/* O link para os contatos fica do tamanho dele, alinhado ao texto da lista. */
+.verContatos {
+  justify-self: start;
+}
+
+/* No computador a Tabela não tem recuo: a margem negativa igual ao recuo do botão discreto
+   alinha o texto do link ao texto da lista (como o "Voltar para os contatos"). No celular a
+   lista é um cartão com o mesmo recuo do botão, e o link já fica alinhado. */
+@media (min-width: 900px) {
+  .verContatos {
+    margin-left: calc(-1 * var(--via-esp-4));
+  }
+}
+
+/* A pilha da janela da regra. */
+.formulario {
+  display: grid;
+  gap: var(--via-esp-4);
+  min-width: 0;
+}

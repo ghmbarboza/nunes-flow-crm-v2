@@ -1,0 +1,76 @@
+.estado {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--via-tinta-2);
+  font-family: var(--via-fonte);
+  font-size: var(--via-fs-apoio);
+  font-weight: var(--via-peso-medio);
+  line-height: var(--via-lh-ui);
+  letter-spacing: var(--via-ls-corpo);
+}
+
+.estado[data-tamanho='meta'] {
+  gap: var(--via-esp-1);
+  font-size: var(--via-fs-meta);
+  letter-spacing: var(--via-ls-rotulo);
+}
+
+.icone {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+}
+
+.estado[data-tamanho='meta'] .icone svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* Texto na tinta; o ícone carrega a cor. Exceção: erro, cujo vermelho passa a
+   6,57:1 e pede atenção. No andamento o ícone é ciano forte (indicador). */
+.estado[data-tom='andamento'] .icone {
+  color: var(--via-ciano-forte);
+}
+
+.estado[data-tom='sucesso'] .icone {
+  color: var(--via-sucesso);
+}
+
+.estado[data-tom='atencao'] .icone {
+  color: var(--via-atencao);
+}
+
+.estado[data-tom='erro'] {
+  color: var(--via-erro);
+}
+
+.estado[data-tom='andamento'],
+.estado[data-tom='sucesso'],
+.estado[data-tom='atencao'] {
+  color: var(--via-tinta);
+}
+
+.estado[data-palco] {
+  color: var(--via-palco-tinta-2);
+}
+
+.estado[data-palco][data-tom='andamento'],
+.estado[data-palco][data-tom='sucesso'],
+.estado[data-palco][data-tom='atencao'],
+.estado[data-palco][data-tom='erro'] {
+  color: var(--via-palco-tinta);
+}
+
+.estado[data-palco] .icone {
+  color: inherit;
+}
+
+/* Sobre o navy, o indicador é o ciano da marca. */
+.estado[data-palco][data-tom='andamento'] .icone {
+  color: var(--via-ciano);
+}
+
+.estado[data-palco][data-tom='erro'] .icone {
+  color: var(--via-erro-no-escuro);
+}

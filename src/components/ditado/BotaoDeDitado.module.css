@@ -1,0 +1,70 @@
+/* O microfone do compositor: redondo, do tamanho do enviar, ícone navy. O ciano
+   é só o anel de quem está ouvindo, nunca o ícone (src/styles/jornada.css).
+   Sem margem própria: cada compositor passa a do seu enviar (className). */
+
+.ditar {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  align-self: flex-end;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--via-tinta);
+  cursor: pointer;
+  transition: background-color var(--via-tr-estado);
+}
+
+.ditar:hover:not(:disabled),
+.ditar:active:not(:disabled),
+.ditar[aria-pressed="true"] {
+  background: var(--via-navy-06);
+}
+
+.ditar:focus-visible {
+  outline: 2px solid transparent;
+  box-shadow: var(--via-anel);
+}
+
+.ditar:disabled {
+  color: var(--via-tinta-3);
+  cursor: not-allowed;
+}
+
+/* ouvindo: um anel fixo e outro que pulsa para fora */
+.ditar[aria-pressed="true"]::before,
+.ditar[aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--via-ciano-forte);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.ditar[aria-pressed="true"]::before {
+  animation: ditado-pulsa 1.4s var(--via-ease-out, ease-out) infinite;
+}
+
+@keyframes ditado-pulsa {
+  from {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.4);
+  }
+}
+
+/* movimento reduzido: o anel fixo fica, o que pulsa sai */
+@media (prefers-reduced-motion: reduce) {
+  .ditar[aria-pressed="true"]::before {
+    animation: none;
+    display: none;
+  }
+}

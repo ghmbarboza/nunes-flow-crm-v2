@@ -1,0 +1,210 @@
+/* Configurações › Automações: as regras, as cadências (sequências de e-mail e follow-up
+   de WhatsApp) e o construtor de automação. Só tokens --via-*; os controles são do kit. */
+
+/* As seções da página do item, empilhadas. */
+.secoes {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--via-esp-6);
+  min-width: 0;
+}
+
+/* O seletor das partes fica do tamanho dele (no celular o kit o estica). */
+.seletor {
+  justify-self: start;
+}
+
+/* Uma seção de lista: o topo e a Tabela, sem caixa (abaixo de 900 px a Tabela vira cartão). */
+.secaoDeLista {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--via-esp-4);
+  min-width: 0;
+}
+
+/* Campos lado a lado a partir de 640 px. */
+.grade {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--via-esp-4);
+  min-width: 0;
+}
+
+@media (min-width: 640px) {
+  .grade[data-colunas='2'] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.pilha {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--via-esp-3);
+  min-width: 0;
+}
+
+.botoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--via-esp-3);
+}
+
+/* As células de duas linhas da lista: o nome e o apoio embaixo. */
+.celulaDupla {
+  display: grid;
+  min-width: 0;
+  max-width: 36rem;
+  line-height: var(--via-lh-ui);
+}
+
+.celulaTitulo {
+  overflow: hidden;
+  color: var(--via-tinta);
+  font-weight: var(--via-peso-medio);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* O apoio em até duas linhas (o erro do histórico, a descrição, o anexo). A célula da
+   Tabela não quebra linha: sem a quebra e a largura máxima, um erro longo empurrava a
+   tabela para o lado. Erro com endereço ou código sem espaço também quebra. */
+.celulaApoio {
+  display: -webkit-box;
+  max-width: 420px;
+  overflow: hidden;
+  color: var(--via-tinta-2);
+  font-size: var(--via-fs-meta);
+  white-space: normal;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+/* Texto de apoio solto (a dica de um bloco, o "ou" entre o arquivo e o endereço). */
+.nota {
+  margin: 0;
+  color: var(--via-tinta-2);
+  font-size: var(--via-fs-apoio);
+  line-height: var(--via-lh-ui);
+}
+
+/* ---------- o construtor de automação ---------- */
+
+/* Cada bloco (quando, se, então) é um Cartao canvas; o título e o botão numa fila. */
+.blocoTopo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--via-esp-2) var(--via-esp-3);
+}
+
+.blocoTitulo {
+  display: flex;
+  align-items: center;
+  gap: var(--via-esp-2);
+  margin: 0;
+  color: var(--via-tinta);
+  font-size: var(--via-fs-corpo);
+  font-weight: var(--via-peso-forte);
+  line-height: var(--via-lh-ui);
+}
+
+/* A seta entre os blocos: decoração, o leitor de tela não ouve. */
+.seta {
+  display: flex;
+  justify-content: center;
+  color: var(--via-tinta-2);
+}
+
+/* Uma condição ou uma ação: a linha fina separa, sem abrir outro cartão. */
+.item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--via-esp-3);
+  min-width: 0;
+  padding-top: var(--via-esp-4);
+  border-top: 1px solid var(--via-linha);
+}
+
+/* Os campos de uma condição lado a lado no computador, com a lixeira no fim. */
+.linhaDoItem {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: var(--via-esp-3);
+  min-width: 0;
+}
+
+.camposDoItem {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--via-esp-3);
+  min-width: 0;
+}
+
+@media (min-width: 640px) {
+  .camposDoItem[data-colunas='3'] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* O erro do bloco inteiro ("Adicione ao menos uma ação"), no desenho do erro do Campo. */
+.erro {
+  display: flex;
+  align-items: center;
+  gap: var(--via-esp-2);
+  margin: 0;
+  color: var(--via-erro);
+  font-size: var(--via-fs-apoio);
+  line-height: var(--via-lh-ui);
+}
+
+/* ---------- o anexo da etapa do follow-up ---------- */
+
+.anexo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--via-esp-3);
+  min-width: 0;
+}
+
+.anexoAtual {
+  display: flex;
+  align-items: center;
+  gap: var(--via-esp-2);
+  min-width: 0;
+  margin: 0;
+  color: var(--via-tinta);
+  font-size: var(--via-fs-apoio);
+  line-height: var(--via-lh-ui);
+}
+
+.anexoNome {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---------- as etapas da sequência de e-mail (a gaveta) ---------- */
+
+/* O corpo da gaveta: inscrever, o topo das etapas e a lista, empilhados. */
+.gaveta {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--via-esp-4);
+  min-width: 0;
+  padding-block: var(--via-esp-4);
+}
+
+/* Cada etapa é um bloco canvas: a gaveta não é cartão, e nada fica dentro de cartão. */
+.etapasDaSequencia {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--via-esp-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}

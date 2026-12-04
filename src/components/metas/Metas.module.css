@@ -1,0 +1,180 @@
+/* Metas: a grade de cartões, o cartão da meta, o seletor de período e a janela. */
+
+/* Uma coluna no celular, duas a partir de 900 px. */
+.grade {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--via-gap-grade, var(--via-esp-4));
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 900px) {
+  .grade {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Os filtros da meta (selos de contorno), logo abaixo do topo. */
+.selos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--via-esp-2);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Valores e percentual; frase do ritmo e selo. O texto à esquerda quebra, o resto não. */
+.linha {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--via-esp-2) var(--via-esp-3);
+  min-width: 0;
+}
+
+.valores {
+  min-width: 0;
+  color: var(--via-tinta);
+  font-size: var(--via-fs-corpo);
+  font-variant-numeric: tabular-nums;
+}
+
+.percentual {
+  color: var(--via-tinta-2);
+  font-size: var(--via-fs-corpo);
+  font-weight: var(--via-peso-medio);
+  font-variant-numeric: tabular-nums;
+}
+
+.frase {
+  min-width: 0;
+  color: var(--via-tinta-2);
+  font-size: var(--via-fs-apoio);
+  font-variant-numeric: tabular-nums;
+}
+
+/* O período na barra de filtros: o tipo e, ao lado, as setas ou as datas. */
+.periodo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--via-esp-3);
+  min-width: 0;
+  max-width: 100%;
+}
+
+.setas {
+  display: flex;
+  align-items: center;
+  gap: var(--via-esp-2);
+  min-width: 0;
+}
+
+/* Largura mínima: as setas não pulam quando o rótulo muda ("2026" e "4º trimestre de 2026"). */
+.rotuloPeriodo {
+  min-width: 11rem;
+  color: var(--via-tinta);
+  font-size: var(--via-fs-corpo);
+  font-weight: var(--via-peso-medio);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.datas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--via-esp-2) var(--via-esp-3);
+  min-width: 0;
+}
+
+/* Na janela os dois campos ficam de rótulo à vista, alinhados pelo topo. */
+.datas[data-modo='janela'] {
+  align-items: start;
+}
+
+.ate {
+  color: var(--via-tinta-2);
+  font-size: var(--via-fs-apoio);
+}
+
+/* Abaixo de 640 px as duas datas cabem lado a lado só ocupando a largura: grade de duas
+   colunas, os campos esticados e o "até" fora da vista (fica para o leitor de tela). */
+@media (max-width: 639px) {
+  .periodo[data-tipo='personalizado'] {
+    flex: 1 1 100%;
+  }
+
+  .datas[data-modo='tela'] {
+    position: relative;
+    display: grid;
+    flex: 1 1 100%;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--via-esp-3);
+  }
+
+  .datas[data-modo='tela'] > [data-campo] {
+    width: 100%;
+  }
+
+  .datas[data-modo='tela'] > .ate {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+/* A janela da meta: os campos em pilha. */
+.formulario {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--via-esp-5);
+  min-width: 0;
+  padding-block: var(--via-esp-1);
+}
+
+.tipos {
+  display: grid;
+  gap: var(--via-esp-2);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.gradeTipos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--via-esp-2) var(--via-esp-4);
+}
+
+.tipo {
+  display: flex;
+  align-items: center;
+  gap: var(--via-esp-2);
+  min-height: 2.5rem;
+  color: var(--via-tinta);
+  font-size: var(--via-fs-corpo);
+  cursor: pointer;
+}
+
+@media (max-width: 899px) {
+  /* No celular o rótulo ocupa o que sobra entre as setas. */
+  .setas {
+    flex: 1 1 auto;
+  }
+
+  .rotuloPeriodo {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+}

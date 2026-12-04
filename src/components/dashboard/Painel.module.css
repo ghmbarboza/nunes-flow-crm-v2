@@ -1,0 +1,572 @@
+/* O painel (Dashboard): o quadro da evolução (os quatro indicadores em cima, o
+   gráfico de linha embaixo) e as listas com barra fina.
+
+   O ciano forte (3,4:1 no branco) é só marca: a linha, a barra, o indicador da
+   aba e o anel de foco. Texto é sempre navy ou cinza. Verde e vermelho só na
+   variação, sempre com a seta e o número. */
+
+/* ---------- o quadro ---------- */
+
+.quadro {
+  background: var(--via-white);
+  border-radius: var(--via-r-card, 20px);
+  box-shadow: var(--via-sombra-card);
+  overflow: hidden;
+}
+
+/* ---------- os indicadores (abas do gráfico) ---------- */
+
+.abas {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-bottom: 1px solid var(--via-linha);
+}
+
+.aba {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+  min-width: 0;
+  padding: 18px 20px 14px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--via-t-fast);
+}
+
+/* Divisória sem mexer na largura: uma sombra de 1px por dentro. */
+.aba + .aba {
+  box-shadow: inset 1px 0 0 var(--via-linha);
+}
+
+.aba:hover {
+  background: var(--via-canvas);
+}
+
+.aba:focus-visible {
+  outline: 2px solid var(--via-ciano-forte);
+  outline-offset: -3px;
+  border-radius: 12px;
+}
+
+/* O indicador da aba escolhida, colado no gráfico. */
+/* Nasce do meio para as pontas quando a aba é escolhida. */
+.aba::after {
+  content: "";
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  bottom: -1px;
+  height: 2px;
+  border-radius: 2px 2px 0 0;
+  background: var(--via-ciano-forte);
+  transform: scaleX(0);
+  transition: transform 380ms var(--via-ease-snap);
+}
+
+.aba[aria-selected="true"]::after {
+  transform: scaleX(1);
+}
+
+.rotulo {
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+  color: var(--via-text-muted);
+}
+
+.aba[aria-selected="true"] .rotulo {
+  color: var(--via-text-primary);
+}
+
+/* Número grande: algarismos proporcionais (tabular só em coluna). */
+.valor {
+  font-size: 28px;
+  line-height: 34px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--via-text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.detalhe {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--via-text-muted);
+}
+
+.variacao {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 6px;
+  row-gap: 2px;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--via-text-muted);
+}
+
+.sinal {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-weight: 600;
+}
+
+.subiu {
+  color: var(--via-success);
+}
+
+.caiu {
+  color: var(--via-danger);
+}
+
+.igual {
+  color: var(--via-text-muted);
+}
+
+.tendencia {
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+/* ---------- a linha pequena ---------- */
+
+.linhaPequena {
+  position: relative;
+  width: 100%;
+}
+
+.linhaPequena svg {
+  display: block;
+  overflow: visible;
+}
+
+.pontoFinal {
+  position: absolute;
+  right: -3px;
+  width: 6px;
+  height: 6px;
+  margin-top: -3px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1.5px var(--via-white);
+}
+
+/* ---------- o gráfico ---------- */
+
+.painel {
+  padding: 20px 20px 12px;
+}
+
+.cabecalho {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 16px;
+  margin-bottom: 12px;
+}
+
+.titulo {
+  margin: 0;
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 500;
+  color: var(--via-text-primary);
+}
+
+.subtitulo {
+  margin: 0;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--via-text-muted);
+}
+
+/* A altura inclui a faixa do eixo de baixo: nada de rolagem dentro do cartão. */
+.grafico {
+  height: 260px;
+}
+
+.grafico :global(.recharts-surface) {
+  border-radius: 8px;
+}
+
+.grafico :global(.recharts-surface):focus {
+  outline: none;
+}
+
+.grafico :global(.recharts-surface):focus-visible {
+  outline: 2px solid var(--via-ciano-forte);
+  outline-offset: 2px;
+}
+
+.semGrafico {
+  height: 260px;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 4px;
+  padding: 0 16px;
+  text-align: center;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--via-text-muted);
+}
+
+.semGraficoValor {
+  font-size: 28px;
+  line-height: 34px;
+  font-weight: 600;
+  color: var(--via-text-primary);
+}
+
+/* A mesma curva desenhada três vezes, recortada na horizontal: a cheia no miolo
+   e as tracejadas nas pontas que somam menos dias. A caixa de recorte de um path
+   de SVG pode ser a do traçado com o contorno (o padrão do CSS) ou a da geometria
+   (Firefox). As três cópias têm o mesmo contorno (2 px, junta redonda), então a
+   caixa é a mesma nas três e a fatia (cerca de um intervalo entre dois pontos)
+   cai no mesmo lugar em todas. */
+.serieCheia :global(.recharts-area-curve) {
+  clip-path: inset(-8px var(--corte-fim) -8px var(--corte-inicio));
+}
+
+.serieFim :global(.recharts-area-curve) {
+  clip-path: inset(-8px -8px -8px calc(100% - var(--corte-fim)));
+}
+
+.serieComeco :global(.recharts-area-curve) {
+  clip-path: inset(-8px calc(100% - var(--corte-inicio)) -8px -8px);
+}
+
+.legendaTracejado {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: 12px;
+  white-space: nowrap;
+}
+
+/* A dica: o valor manda, o período vem depois. */
+.dica {
+  min-width: 140px;
+  padding: 8px 12px;
+  background: var(--via-white);
+  border: 1px solid var(--via-border-hairline);
+  border-radius: 12px;
+  box-shadow: var(--via-shadow-md);
+}
+
+.dicaValor {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 600;
+  color: var(--via-text-primary);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* A chave da série: um traço curto da cor da linha, não um quadrado. */
+.chave {
+  flex: none;
+  width: 12px;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--via-ciano-forte);
+}
+
+.dicaUnidade {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--via-text-body);
+}
+
+.dicaPeriodo {
+  margin-top: 2px;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--via-text-muted);
+  white-space: nowrap;
+}
+
+/* ---------- as listas com barra fina ---------- */
+
+.lista {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto auto;
+  column-gap: 16px;
+  row-gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Cada linha usa as colunas da lista: os números ficam alinhados de cima a baixo. */
+.item {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: baseline;
+  row-gap: 6px;
+}
+
+.nome {
+  min-width: 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--via-text-body);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.numero {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  color: var(--via-text-primary);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.numeroFraco {
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--via-text-muted);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* A barra nasce na esquerda (reta) e termina arredondada; o tamanho é relativo à maior. */
+.trilho {
+  grid-column: 1 / -1;
+  height: 6px;
+}
+
+.barra {
+  display: block;
+  height: 6px;
+  min-width: 2px;
+  border-radius: 0 3px 3px 0;
+  background: var(--via-ciano-forte);
+  /* A largura desliza: ao aparecer (de vazia até o valor) e ao trocar o filtro,
+     uma barra depois da outra. */
+  transition: width 720ms var(--via-ease-snap);
+  transition-delay: calc(min(var(--i, 0), 8) * 55ms);
+}
+
+/* Fora da tela, a barra espera vazia (o !important vence a largura em linha), sem o
+   tracinho do mínimo. Só na tela: no papel ela sai cheia. */
+@media screen {
+  .lista:not([data-visivel]) .barra {
+    width: 0 !important;
+    min-width: 0;
+  }
+}
+
+/* O navegador não imprime fundo por padrão: sem isto, a barra e o traço da aba
+   escolhida sumiriam no papel e no PDF. */
+@media print {
+  .barra,
+  .aba::after {
+    transition: none;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
+
+.barraApagada {
+  background: var(--via-gray-400);
+}
+
+/* ---------- os números de cima de um cartão ---------- */
+
+/* Os valores ficam na mesma altura mesmo quando um rótulo quebra em duas linhas. */
+.figuras {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: end;
+  gap: 16px;
+  padding-bottom: 16px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--via-linha);
+}
+
+.figuras[data-tres] {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.figuraRotulo {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 16px;
+  color: var(--via-tinta-3);
+}
+
+.figuraValor {
+  margin: 2px 0 0;
+  font-size: 20px;
+  line-height: 26px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--via-text-primary);
+}
+
+/* ---------- celular ---------- */
+
+@media (max-width: 767px) {
+  .abas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .aba {
+    padding: 14px 14px 12px;
+  }
+
+  /* o traço da aba escolhida acompanha o respiro menor do celular */
+  .aba::after {
+    left: 14px;
+    right: 14px;
+  }
+
+  .aba + .aba {
+    box-shadow: none;
+  }
+
+  .aba:nth-child(2) {
+    box-shadow: inset 1px 0 0 var(--via-linha);
+  }
+
+  .aba:nth-child(3) {
+    box-shadow: inset 0 1px 0 var(--via-linha);
+  }
+
+  .aba:nth-child(4) {
+    box-shadow: inset 1px 0 0 var(--via-linha), inset 0 1px 0 var(--via-linha);
+  }
+
+  .valor {
+    font-size: 22px;
+    line-height: 28px;
+  }
+
+  .painel {
+    padding: 16px 12px 8px;
+  }
+
+  .grafico,
+  .semGrafico {
+    height: 220px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aba,
+  .aba::after,
+  .barra {
+    transition: none;
+  }
+}
+
+/* ---------- os cartões do painel (identidade nova) ---------- */
+
+/* Sem height: 100%: no grid o cartão já estica até a linha; fora dele, cresce só o
+   que o conteúdo pede (o do SLA, sozinho no fim, não toma a tela). */
+.cartao {
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+  border-radius: var(--via-r-card);
+  background: var(--via-branco);
+  box-shadow: var(--via-sombra-card);
+}
+
+/* Num cartão estreito (um terço da linha, de 1024 a 1100 px), o link desce para a
+   linha de baixo em vez de espremer o título. */
+.cartaoTopo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  margin-bottom: 16px;
+}
+
+.cartaoTopo > a {
+  white-space: nowrap;
+}
+
+.cartaoTitulos {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+
+.cartaoTitulo {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  color: var(--via-tinta);
+  font-size: var(--via-fs-cartao);
+  font-weight: var(--via-peso-forte);
+  letter-spacing: var(--via-ls-cartao);
+  line-height: var(--via-lh-cartao);
+}
+
+.info {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--via-tinta-3);
+  cursor: help;
+}
+
+.info:hover,
+.info:focus-visible {
+  background: var(--via-canvas);
+  color: var(--via-tinta);
+}
+
+/* As tabelas dentro dos cartões (conversão, SLA, NPS) falam a mesma língua da
+   tabela de contatos: cabeçalho pequeno em caixa alta, números em coluna. */
+.cartao :global(th) {
+  height: 34px;
+  padding-top: 0;
+  padding-bottom: 0;
+  color: var(--via-tinta-3);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.cartao :global(td) {
+  height: 40px;
+  color: var(--via-tinta-2);
+}
+
+.cartao :global(tr) {
+  border-color: var(--via-linha);
+}

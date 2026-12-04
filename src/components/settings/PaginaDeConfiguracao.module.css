@@ -1,0 +1,5 @@
+/* O título recebe o foco ao abrir o item (para o leitor de tela dizer onde a pessoa está),
+   mas não é controle: o Tab não chega nele, e o anel de foco ali só confundiria. */
+.cabecalho h1:focus {
+  outline: none;
+}

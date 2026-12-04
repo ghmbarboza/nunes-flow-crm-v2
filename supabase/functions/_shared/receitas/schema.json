@@ -1,0 +1,567 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://flowcrm.viverdeia.ai/receitas/v1.schema.json",
+  "title": "Receita de integração do FlowCRM (versao 1, com as leituras da v2)",
+  "description": "Descreve como entregar eventos do FlowCRM a uma API externa (autenticação, passos HTTP e mapeamento) e, na v2, como ler clientes, produtos e estoque do sistema do cliente, página por página. Ver RECEITAS.md. O validador de _shared/receita.ts confere também o que o JSON Schema não alcança: teste obrigatório quando há eventos, eventos ou leituras não vazios, passos compatíveis com a auth 'corpo', expressões que compilam e os campos de mapear por área.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "versao",
+    "nome",
+    "auth",
+    "eventos"
+  ],
+  "properties": {
+    "versao": {
+      "const": 1
+    },
+    "nome": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "base_url": {
+      "type": "string",
+      "pattern": "^https://[^\\s]+$"
+    },
+    "auth": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "tipo"
+          ],
+          "properties": {
+            "tipo": {
+              "const": "nenhuma"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "tipo",
+            "em",
+            "nome",
+            "segredo"
+          ],
+          "properties": {
+            "tipo": {
+              "const": "api_key"
+            },
+            "em": {
+              "enum": [
+                "header",
+                "query"
+              ]
+            },
+            "nome": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            },
+            "segredo": {
+              "$ref": "#/definitions/servicoVault"
+            },
+            "prefixo": {
+              "type": "string",
+              "maxLength": 40
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "tipo",
+            "segredo"
+          ],
+          "properties": {
+            "tipo": {
+              "const": "bearer"
+            },
+            "segredo": {
+              "$ref": "#/definitions/servicoVault"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "tipo",
+            "segredo"
+          ],
+          "properties": {
+            "tipo": {
+              "const": "basic"
+            },
+            "segredo": {
+              "$ref": "#/definitions/servicoVault"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "tipo",
+            "token_url",
+            "segredo"
+          ],
+          "properties": {
+            "tipo": {
+              "const": "oauth2_client_credentials"
+            },
+            "token_url": {
+              "type": "string",
+              "pattern": "^https://[^\\s]+$"
+            },
+            "segredo": {
+              "$ref": "#/definitions/servicoVault"
+            },
+            "scope": {
+              "type": "string",
+              "maxLength": 500
+            },
+            "credenciais_em": {
+              "enum": [
+                "corpo",
+                "header"
+              ],
+              "description": "Onde vão client_id e client_secret no pedido do token: no corpo (padrão) ou no header Basic."
+            },
+            "headers_token": {
+              "$ref": "#/definitions/headersFixos",
+              "description": "Headers fixos do pedido do token (Bling: enable-jwt)."
+            },
+            "headers_api": {
+              "$ref": "#/definitions/headersFixos",
+              "description": "Headers fixos de toda chamada da API (não do /token)."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "tipo",
+            "token_url",
+            "segredo"
+          ],
+          "properties": {
+            "tipo": {
+              "const": "oauth2_refresh"
+            },
+            "token_url": {
+              "type": "string",
+              "pattern": "^https://[^\\s]+$"
+            },
+            "segredo": {
+              "$ref": "#/definitions/servicoVault"
+            },
+            "credenciais_em": {
+              "enum": [
+                "corpo",
+                "header"
+              ],
+              "description": "Onde vão client_id e client_secret no pedido do token: no corpo (padrão) ou no header Basic."
+            },
+            "headers_token": {
+              "$ref": "#/definitions/headersFixos",
+              "description": "Headers fixos do pedido do token (Bling: enable-jwt)."
+            },
+            "headers_api": {
+              "$ref": "#/definitions/headersFixos",
+              "description": "Headers fixos de toda chamada da API (não do /token)."
+            }
+          },
+          "description": "O segredo guarda JSON {client_id, client_secret, refresh_token} e, depois da primeira renovação, access_token e expira_em (token guardado: usado enquanto faltar mais de 5 min)."
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "tipo",
+            "connection_id"
+          ],
+          "properties": {
+            "tipo": {
+              "const": "conexao"
+            },
+            "connection_id": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "tipo",
+            "segredo",
+            "campos"
+          ],
+          "description": "A chave vai dentro do corpo de toda requisição (Omie, Tiny). O segredo guarda um JSON; campos é { campo_no_corpo: chave_no_cofre }. Só com passos de corpo objeto em json ou form.",
+          "properties": {
+            "tipo": {
+              "const": "corpo"
+            },
+            "segredo": {
+              "$ref": "#/definitions/servicoVault"
+            },
+            "campos": {
+              "type": "object",
+              "minProperties": 1,
+              "propertyNames": {
+                "pattern": "^[A-Za-z0-9_.-]{1,80}$"
+              },
+              "additionalProperties": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_.-]{1,80}$"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "eventos": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[a-z_]+\\.[a-z_]+$"
+      },
+      "additionalProperties": {
+        "type": "array",
+        "maxItems": 8,
+        "items": {
+          "$ref": "#/definitions/passo"
+        }
+      },
+      "description": "Mapa evento → passos. Pode ser {} quando há leituras (sistema que só lê)."
+    },
+    "teste": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "evento",
+        "data"
+      ],
+      "properties": {
+        "evento": {
+          "type": "string",
+          "pattern": "^[a-z_]+\\.[a-z_]+$"
+        },
+        "data": {
+          "type": "object"
+        }
+      },
+      "description": "Obrigatório quando há eventos (o validador confere); numa receita só de leituras, opcional."
+    },
+    "leituras": {
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "clientes": {
+          "$ref": "#/definitions/leitura"
+        },
+        "produtos": {
+          "$ref": "#/definitions/leitura"
+        },
+        "estoque": {
+          "$ref": "#/definitions/leitura"
+        },
+        "pedidos": {
+          "$ref": "#/definitions/leitura"
+        }
+      }
+    },
+    "limites": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "timeout_ms": {
+          "type": "integer",
+          "minimum": 1000,
+          "maximum": 30000
+        },
+        "por_segundo": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 50,
+          "description": "Chamadas por segundo à mesma conta (Bling: 3); a leitura espera 1000 / por_segundo ms entre as chamadas."
+        }
+      }
+    }
+  },
+  "definitions": {
+    "servicoVault": {
+      "description": "Nome do serviço no Vault da organização (get_org_api_key). Nunca o valor do segredo.",
+      "type": "string",
+      "pattern": "^[a-z0-9_\\-]{2,60}$"
+    },
+    "expressaoOuTexto": {
+      "description": "Texto literal, ou expressão JSONata quando começa com '='.",
+      "type": "string",
+      "maxLength": 4000
+    },
+    "modelo": {
+      "description": "Modelo de corpo: objeto, lista ou string; strings que começam com '=' são expressões.",
+      "anyOf": [
+        {
+          "type": "object"
+        },
+        {
+          "type": "array"
+        },
+        {
+          "$ref": "#/definitions/expressaoOuTexto"
+        }
+      ]
+    },
+    "passo": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "metodo",
+        "url"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{0,40}$"
+        },
+        "metodo": {
+          "enum": [
+            "GET",
+            "POST",
+            "PUT",
+            "PATCH",
+            "DELETE"
+          ]
+        },
+        "url": {
+          "$ref": "#/definitions/expressaoOuTexto"
+        },
+        "query": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/definitions/expressaoOuTexto"
+          }
+        },
+        "headers": {
+          "description": "Headers extras. O executor recusa Authorization, Cookie e Proxy-Authorization em qualquer caixa: autenticação é só pelo bloco auth.",
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^[A-Za-z0-9-]{1,80}$"
+          },
+          "additionalProperties": {
+            "$ref": "#/definitions/expressaoOuTexto"
+          }
+        },
+        "corpo": {
+          "$ref": "#/definitions/modelo"
+        },
+        "corpo_formato": {
+          "enum": [
+            "json",
+            "form",
+            "graphql"
+          ],
+          "default": "json"
+        },
+        "quando": {
+          "type": "string",
+          "pattern": "^=",
+          "maxLength": 2000
+        },
+        "captura": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^[a-z][a-z0-9_]{0,40}$"
+          },
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^=",
+            "maxLength": 2000
+          }
+        },
+        "tratar": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^[1-5][0-9][0-9]$"
+          },
+          "additionalProperties": {
+            "enum": [
+              "continuar",
+              "sucesso",
+              "falhar",
+              "tentar_depois"
+            ]
+          }
+        },
+        "tratar_resposta": {
+          "type": "string",
+          "pattern": "^=",
+          "maxLength": 2000,
+          "description": "Expressão sobre resposta e status que devolve continuar, sucesso, falhar, tentar_depois ou null (o corpo decide; null deixa valer tratar e o status)."
+        },
+        "idempotencia": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        }
+      }
+    },
+    "headersFixos": {
+      "description": "Header → texto fixo (sem expressão). O validador recusa Authorization, Cookie e Proxy-Authorization em qualquer caixa.",
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[A-Za-z0-9-]{1,80}$"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "not": {
+          "pattern": "^="
+        }
+      }
+    },
+    "expressao": {
+      "type": "string",
+      "pattern": "^=",
+      "maxLength": 4000
+    },
+    "leitura": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "passo",
+        "itens",
+        "mapear"
+      ],
+      "properties": {
+        "passo": {
+          "description": "GET ou POST de pesquisa, sem quando, captura nem tratar_resposta; expressões sobre { pagina, offset, cursor, tamanho, agora }.",
+          "allOf": [
+            {
+              "$ref": "#/definitions/passo"
+            },
+            {
+              "properties": {
+                "metodo": {
+                  "enum": [
+                    "GET",
+                    "POST"
+                  ]
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "quando"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "captura"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "tratar_resposta"
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "itens": {
+          "$ref": "#/definitions/expressao",
+          "description": "Sobre { resposta, status, headers, pagina, offset, cursor, tamanho, agora } → lista."
+        },
+        "mapear": {
+          "type": "object",
+          "minProperties": 1,
+          "description": "Campo → expressão sobre { item, agora }. clientes: external_id*, nome, email, telefone, documento, cidade, criado_em; produtos: external_id*, nome*, descricao, preco, estoque, ativo; estoque: external_id*, estoque*; pedidos: external_id*, numero, cliente_external_id, valor, situacao, criado_em.",
+          "propertyNames": {
+            "enum": [
+              "external_id",
+              "nome",
+              "email",
+              "telefone",
+              "documento",
+              "cidade",
+              "criado_em",
+              "descricao",
+              "preco",
+              "estoque",
+              "ativo",
+              "numero",
+              "cliente_external_id",
+              "valor",
+              "situacao"
+            ]
+          },
+          "required": [
+            "external_id"
+          ],
+          "additionalProperties": {
+            "$ref": "#/definitions/expressao"
+          }
+        },
+        "paginacao": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "tipo"
+          ],
+          "properties": {
+            "tipo": {
+              "enum": [
+                "pagina",
+                "offset",
+                "cursor"
+              ]
+            },
+            "inicio": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000000
+            },
+            "tamanho": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000
+            },
+            "proximo": {
+              "$ref": "#/definitions/expressao",
+              "description": "Só no cursor: o próximo cursor (null, vazio ou repetido encerra)."
+            },
+            "ultima": {
+              "$ref": "#/definitions/expressao",
+              "description": "true na última página. Contexto: { resposta, headers, status, pagina, offset, cursor, tamanho, quantidade, agora }."
+            }
+          }
+        },
+        "total": {
+          "$ref": "#/definitions/expressao",
+          "description": "Número de registros (ou null)."
+        },
+        "paginas": {
+          "$ref": "#/definitions/expressao",
+          "description": "Número de páginas; exige paginacao pagina ou offset com tamanho."
+        },
+        "falha": {
+          "$ref": "#/definitions/expressao",
+          "description": "Antes de itens: devolve um motivo (chave_recusada, sem_permissao, nao_encontrado, demorou, pediu_espera, recusou_dados, rede, receita_invalida, outro) ou null."
+        }
+      }
+    }
+  }
+}

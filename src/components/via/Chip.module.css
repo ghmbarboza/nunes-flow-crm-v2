@@ -1,0 +1,123 @@
+.chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--via-controle-compacto);
+  border: 1px solid var(--via-linha-forte);
+  border-radius: var(--via-r-controle);
+  background: var(--via-branco);
+  color: var(--via-tinta);
+  font-family: var(--via-fonte);
+  font-size: var(--via-fs-apoio);
+  font-weight: var(--via-peso-medio);
+  line-height: 1.2;
+  letter-spacing: var(--via-ls-corpo);
+  white-space: nowrap;
+  transition:
+    background-color var(--via-tr-estado),
+    border-color var(--via-tr-estado),
+    color var(--via-tr-estado);
+}
+
+.chip:hover:has(button:not(:disabled)) {
+  border-color: var(--via-borda-campo);
+}
+
+/* Selecionado: fundo ciano claro, texto navy (o ciano nunca é texto). */
+.chip[data-selecionado] {
+  border-color: transparent;
+  background: var(--via-ciano-claro);
+  color: var(--via-tinta);
+}
+
+.alvo {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  align-self: stretch;
+  padding: 0 var(--via-esp-4);
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: default;
+}
+
+button.alvo {
+  cursor: pointer;
+}
+
+.chip[data-removivel] .alvo {
+  padding-right: var(--via-esp-1);
+}
+
+.alvo:focus-visible,
+.remover:focus-visible {
+  outline: 2px solid transparent;
+  box-shadow: var(--via-anel);
+}
+
+.icone {
+  display: inline-grid;
+  place-items: center;
+}
+
+.chip[data-selecionado] .icone {
+  color: var(--via-ciano-forte);
+}
+
+.total {
+  color: var(--via-tinta-3);
+  font-family: var(--via-fonte-mono);
+  font-size: var(--via-fs-meta);
+  font-variant-numeric: tabular-nums;
+}
+
+.chip[data-selecionado] .total {
+  color: inherit;
+}
+
+/* Alvo de 24 dentro da pílula de 36 (WCAG 2.5.8, tamanho mínimo). */
+.remover {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  margin-right: 6px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--via-tinta-2);
+  cursor: pointer;
+  transition:
+    background-color var(--via-tr-estado),
+    color var(--via-tr-estado);
+}
+
+.remover:hover {
+  background: var(--via-canvas);
+  color: var(--via-tinta);
+}
+
+.chip[data-selecionado] .remover {
+  color: inherit;
+}
+
+.chip[data-selecionado] .remover:hover {
+  background: var(--via-branco);
+}
+
+.alvo:disabled,
+.remover:disabled {
+  color: var(--via-tinta-3);
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chip,
+  .remover {
+    transition: none;
+  }
+}

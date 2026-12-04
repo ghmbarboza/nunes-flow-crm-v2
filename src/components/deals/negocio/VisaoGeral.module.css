@@ -1,0 +1,182 @@
+/* A Visão geral do negócio. Só tokens --via-*; o ciano nunca é texto. Sem media query:
+   as linhas quebram pelo espaço que têm (a coluna muda com a largura do negócio). */
+
+.visao {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--via-esp-5);
+  min-width: 0;
+}
+
+/* O que fazer agora */
+
+.sugestoes {
+  display: grid;
+  gap: var(--via-esp-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sugestao {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  align-items: start;
+  gap: var(--via-esp-3);
+}
+
+.numero {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--via-r-pilula);
+  background: var(--via-navy-08);
+  color: var(--via-tinta);
+  font-size: var(--via-fs-meta);
+  font-weight: var(--via-peso-forte);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Texto e ação lado a lado; sem espaço, a ação desce e fica alinhada com o texto. */
+.corpo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--via-esp-2) var(--via-esp-3);
+  min-width: 0;
+}
+
+.textos {
+  display: grid;
+  flex: 1 1 14rem;
+  gap: 2px;
+  min-width: 0;
+}
+
+.titulo {
+  margin: 0;
+  color: var(--via-tinta);
+  font-size: var(--via-fs-corpo);
+  font-weight: var(--via-peso-medio);
+  line-height: var(--via-lh-cartao);
+  letter-spacing: var(--via-ls-corpo);
+  overflow-wrap: anywhere;
+}
+
+.apoio {
+  margin: 0;
+  color: var(--via-tinta-2);
+  font-size: var(--via-fs-apoio);
+  line-height: var(--via-lh-ui);
+}
+
+.acao {
+  display: flex;
+  flex: none;
+}
+
+.emDia {
+  display: flex;
+  align-items: center;
+  gap: var(--via-esp-2);
+  margin: 0;
+  color: var(--via-tinta);
+  font-size: var(--via-fs-apoio);
+  line-height: var(--via-lh-ui);
+}
+
+.iconeEmDia {
+  flex: none;
+  color: var(--via-sucesso);
+}
+
+/* Próximas tarefas */
+
+.tarefas {
+  display: grid;
+  gap: var(--via-gap-lista);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tarefa {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--via-esp-1) var(--via-esp-3);
+  min-height: var(--via-controle-compacto);
+  padding: var(--via-esp-1) 0;
+  border-bottom: 1px solid var(--via-linha);
+}
+
+.tarefa:last-child {
+  border-bottom: 0;
+}
+
+/* Duas classes: vence o tom padrão do shadcn sem depender da ordem das folhas. */
+.tarefa .marcar {
+  width: 18px;
+  height: 18px;
+  border-color: var(--via-borda-campo);
+  border-radius: var(--via-r-chip);
+  background: var(--via-branco);
+}
+
+.tarefa .marcar[data-state='checked'] {
+  border-color: var(--via-tinta);
+  background: var(--via-tinta);
+  color: var(--via-tinta-inversa);
+}
+
+.tarefa .marcar:focus-visible {
+  outline: 2px solid transparent;
+  box-shadow: var(--via-anel);
+}
+
+.tipo {
+  display: inline-flex;
+  flex: none;
+}
+
+.nomeDaTarefa {
+  flex: 1 1 10rem;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--via-tinta);
+  font-size: var(--via-fs-apoio);
+  font-weight: var(--via-peso-medio);
+  line-height: var(--via-lh-ui);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.prazo,
+.semPrazo {
+  flex: none;
+  font-size: var(--via-fs-meta);
+  line-height: var(--via-lh-ui);
+  font-variant-numeric: tabular-nums;
+}
+
+.prazo {
+  color: var(--via-tinta-2);
+}
+
+.semPrazo {
+  color: var(--via-tinta-3);
+}
+
+.vazio {
+  margin: 0;
+  color: var(--via-tinta-2);
+  font-size: var(--via-fs-apoio);
+  line-height: var(--via-lh-ui);
+}
+
+.verTodas {
+  display: flex;
+  justify-content: flex-start;
+  margin-top: calc(var(--via-esp-2) * -1);
+}

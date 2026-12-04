@@ -1,0 +1,194 @@
+/* As peças do guia de conexão (fala da assistente, "Antes de começar", "Onde
+   acho?", espera ao vivo e passos). Usadas pelas telas da Meta, da Zernio e da
+   Evolution, no onboarding e em Configurações › Canais. Só tokens --via-*. */
+
+/* ---------- fala da assistente ---------- */
+.fala {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--via-esp-3);
+  min-width: 0;
+}
+
+.falaBalao {
+  position: relative;
+  margin: 0;
+  padding: var(--via-esp-3) var(--via-esp-4);
+  border-radius: var(--via-r-item);
+  background: var(--via-branco);
+  box-shadow: inset 0 0 0 1px var(--via-linha);
+  color: var(--via-tinta);
+  font-size: var(--via-fs-apoio);
+  line-height: var(--via-lh-ui);
+  text-wrap: pretty;
+}
+
+/* ---------- antes de começar ---------- */
+.antes {
+  display: grid;
+  gap: var(--via-esp-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.antesItem {
+  display: flex;
+  gap: var(--via-esp-3);
+  align-items: flex-start;
+}
+
+.antesIcone {
+  flex: none;
+  margin-top: 2px;
+  color: var(--via-sucesso);
+}
+
+.antesIcone[data-risco] {
+  color: var(--via-atencao);
+}
+
+.antesTitulo {
+  display: block;
+  color: var(--via-tinta);
+  font-size: var(--via-fs-apoio);
+  font-weight: var(--via-peso-medio);
+  line-height: var(--via-lh-ui);
+}
+
+.antesTexto {
+  display: block;
+  color: var(--via-tinta-2);
+  font-size: var(--via-fs-meta);
+  line-height: var(--via-lh-ui);
+}
+
+.saida {
+  padding: var(--via-esp-3) var(--via-esp-4);
+  border-radius: var(--via-r-item);
+  background: var(--via-canvas);
+  color: var(--via-tinta);
+  font-size: var(--via-fs-meta);
+  line-height: var(--via-lh-ui);
+}
+
+/* ---------- onde acho? ---------- */
+.onde {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--via-tinta);
+  font: inherit;
+  font-size: var(--via-fs-meta);
+  font-weight: var(--via-peso-medio);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.onde:hover {
+  text-decoration-thickness: 2px;
+}
+
+.onde:focus-visible {
+  outline: 2px solid transparent;
+  border-radius: var(--via-r-mini);
+  box-shadow: var(--via-anel);
+}
+
+.dicaOnde {
+  margin: 0;
+  padding: var(--via-esp-3);
+  border-radius: var(--via-r-controle);
+  background: var(--via-ciano-nevoa);
+  color: var(--via-tinta);
+  font-size: var(--via-fs-meta);
+  line-height: var(--via-lh-ui);
+  text-wrap: pretty;
+}
+
+/* ---------- espera ao vivo ---------- */
+.espera {
+  display: flex;
+  align-items: center;
+  gap: var(--via-esp-4);
+  padding: var(--via-esp-4);
+  border-radius: var(--via-r-item);
+  background: var(--via-ciano-nevoa);
+  box-shadow: inset 0 0 0 1px var(--via-ciano-claro);
+}
+
+.esperaTitulo {
+  margin: 0;
+  color: var(--via-tinta);
+  font-size: var(--via-fs-apoio);
+  font-weight: var(--via-peso-medio);
+  line-height: var(--via-lh-ui);
+}
+
+.esperaTexto {
+  margin: 2px 0 0;
+  color: var(--via-tinta-2);
+  font-size: var(--via-fs-meta);
+  line-height: var(--via-lh-ui);
+  text-wrap: pretty;
+}
+
+/* ---------- passos do guia ---------- */
+.passos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--via-esp-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.passo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--via-esp-2);
+  color: var(--via-tinta-3);
+  font-size: var(--via-fs-meta);
+  line-height: var(--via-lh-ui);
+}
+
+.passo[data-estado='atual'] {
+  color: var(--via-tinta);
+  font-weight: var(--via-peso-medio);
+}
+
+.passo[data-estado='feito'] {
+  color: var(--via-tinta-2);
+}
+
+.bola {
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px var(--via-linha-forte);
+  font-size: var(--via-fs-micro, 11px);
+  font-variant-numeric: tabular-nums;
+}
+
+.passo[data-estado='atual'] .bola {
+  background: var(--via-tinta);
+  box-shadow: none;
+  color: var(--via-branco);
+}
+
+/* Feito: o check verde no fundo menta, como os passos do assistente e do CartaoTopo. */
+.passo[data-estado='feito'] .bola {
+  background: var(--via-menta);
+  box-shadow: none;
+  color: var(--via-sucesso);
+}
+
+.traco {
+  width: 16px;
+  height: 1px;
+  background: var(--via-linha-forte);
+}

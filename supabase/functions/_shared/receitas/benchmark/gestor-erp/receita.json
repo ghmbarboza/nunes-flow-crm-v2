@@ -1,0 +1,75 @@
+{
+  "versao": 1,
+  "nome": "Gestor ERP · cliente e pedido quando o negócio é ganho",
+  "base_url": "https://api.gestorerp.com.br/v1",
+  "auth": { "tipo": "api_key", "em": "header", "nome": "X-Api-Key", "segredo": "gestor_erp" },
+  "limites": { "timeout_ms": 15000 },
+  "eventos": {
+    "deal.won": [
+      {
+        "id": "buscar_cliente",
+        "metodo": "GET",
+        "url": "/clientes",
+        "query": {
+          "cpf_cnpj": "= $documento(evento.data.contact.document)",
+          "email": "= evento.data.contact.email"
+        },
+        "captura": {
+          "cliente_id": "= resposta.total > 0 ? resposta.dados[0].id : null"
+        }
+      },
+      {
+        "id": "criar_cliente",
+        "metodo": "POST",
+        "url": "/clientes",
+        "quando": "= $not($exists(ctx.cliente_id))",
+        "corpo": {
+          "nome": "= evento.data.contact.name",
+          "cpf_cnpj": "= $documento(evento.data.contact.document)",
+          "email": "= evento.data.contact.email",
+          "telefone": "= $telefone(evento.data.contact.whatsapp)"
+        },
+        "captura": {
+          "cliente_id": "= resposta.id"
+        }
+      },
+      {
+        "id": "criar_pedido",
+        "metodo": "POST",
+        "url": "/pedidos",
+        "idempotencia": "Idempotency-Key",
+        "corpo": {
+          "cliente_id": "= ctx.cliente_id",
+          "numero_externo": "= evento.data.deal.id",
+          "data_emissao": "= $substring(evento.occurred_at, 0, 10)",
+          "itens": [
+            {
+              "descricao": "= evento.data.deal.title",
+              "quantidade": 1,
+              "valor_unitario": "= $number(evento.data.deal.value)"
+            }
+          ],
+          "observacoes": "= 'FlowCRM · negócio ' & evento.data.deal.id & ' · ' & evento.data.deal.title"
+        },
+        "captura": {
+          "pedido_id": "= $padrao(resposta.id, resposta.pedido.id)",
+          "pedido_numero": "= $padrao(resposta.numero, resposta.pedido.numero)"
+        },
+        "tratar": { "409": "sucesso" }
+      }
+    ]
+  },
+  "teste": {
+    "evento": "deal.won",
+    "data": {
+      "deal": {
+        "id": "teste-1", "title": "Pedido de teste do FlowCRM", "value": 250, "status": "won",
+        "stage": { "id": "s9", "name": "Fechamento" }
+      },
+      "contact": {
+        "id": "c1", "name": "Cliente de Teste FlowCRM", "email": "teste@flowcrm.exemplo", "whatsapp": "5511999998888",
+        "company": { "name": "Empresa de Teste" }
+      }
+    }
+  }
+}

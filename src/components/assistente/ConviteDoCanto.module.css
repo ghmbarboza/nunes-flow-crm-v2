@@ -1,0 +1,117 @@
+/* O convite do canto: balão branco colado ao botão do canto (52 px em right 16 / bottom 16;
+   no celular, bottom 100). Nunca cobre o botão: fica à esquerda dele no computador
+   e acima dele no celular, com a setinha apontando para o centro do botão. */
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.convite {
+  position: fixed;
+  /* 16 (margem) + 52 (botão) + 12 (folga) */
+  right: 80px;
+  bottom: 16px;
+  z-index: calc(var(--via-z-dock) + 1);
+  width: min(360px, calc(100vw - 96px));
+  padding: 16px 18px 14px;
+  border-radius: 12px;
+  background: var(--via-branco);
+  box-shadow: var(--via-sombra-flutuante);
+  color: var(--via-tinta);
+  animation: convite-entra var(--via-t-revelar) var(--via-ease-snap) backwards;
+}
+
+/* A setinha: um quadrado girado, no meio da altura do botão (26 px acima da base). */
+.seta {
+  position: absolute;
+  right: -6px;
+  bottom: 20px;
+  width: 12px;
+  height: 12px;
+  background: var(--via-branco);
+  border-radius: 2px;
+  transform: rotate(45deg);
+  box-shadow: 2px -2px 4px -2px rgba(10, 31, 59, 0.12);
+}
+
+/* Quem lê é o dono: título 18 px, texto 16 px, botões de 44 px. */
+.titulo {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: var(--via-ls-cartao);
+  color: var(--via-tinta);
+}
+
+.texto {
+  margin: 6px 0 0;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--via-tinta-2);
+}
+
+/* Botões com texto de 16 px (o padrão do kit é 15). */
+/* A porta de entrada da jornada do Almir: botões de 56 px, como na conversa. */
+.acoes > a,
+.acoes > button {
+  font-size: 1rem;
+}
+
+.acoes > [data-variante][data-tamanho] {
+  min-height: 56px;
+  padding-inline: 20px;
+}
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+/* Entra vindo do botão, que fica à direita. */
+@keyframes convite-entra {
+  from {
+    opacity: 0;
+    transform: translateX(6px);
+  }
+}
+
+@keyframes convite-entra-celular {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+/* Celular: acima do botão (que fica acima do dock), a setinha para baixo. */
+@media (max-width: 899px) {
+  .convite {
+    right: 16px;
+    /* 100 (base do botão) + 52 + 12 */
+    bottom: 164px;
+    width: min(360px, calc(100vw - 32px));
+    animation-name: convite-entra-celular;
+  }
+
+  .seta {
+    /* centro do botão: 42 px da borda da tela; o balão termina em 16 */
+    right: 20px;
+    bottom: -6px;
+    box-shadow: 2px 2px 4px -2px rgba(10, 31, 59, 0.12);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .convite {
+    animation: none;
+  }
+}

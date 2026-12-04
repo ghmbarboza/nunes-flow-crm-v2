@@ -1,0 +1,266 @@
+{
+  "id": "bling",
+  "nome": "Bling",
+  "nome_completo": "Bling",
+  "inicial": "B",
+  "apelidos": ["bling", "bling erp", "erp bling", "bling com br", "bling.com.br", "bling v3"],
+  "tipo": "erp",
+  "manual": {
+    "urls": [
+      "https://developer.bling.com.br/bling-api",
+      "https://developer.bling.com.br/referencia",
+      "https://developer.bling.com.br/aplicativos",
+      "https://developer.bling.com.br/migracao-jwt",
+      "https://developer.bling.com.br/limites"
+    ],
+    "resumo": "Interno (IA e equipe, nunca na tela). API v3 do Bling (REST, JSON) em https://api.bling.com.br/Api/v3, com OAuth 2.0: o dono autoriza o aplicativo no Bling (GET https://www.bling.com.br/Api/v3/oauth/authorize com response_type=code, client_id e state; redirect_uri e scope são os do cadastro do aplicativo), o aplicativo troca o código (vale 30 s) por um token em POST https://api.bling.com.br/Api/v3/oauth/token, com client_id:client_secret em base64 no header Basic (nunca no corpo), e chama a API com Authorization: Bearer. O access token vale 6 horas e o refresh token 30 dias. O header enable-jwt: 1 vai na troca, na renovação e em todas as chamadas. Respostas em {\"data\": ...}; listas de 100 em 100 (pagina e limite), sem total. Limite: 3 chamadas por segundo e 120 mil por dia por conta (429 TOO_MANY_REQUESTS). GET /contatos (pagina, limite, pesquisa, criterio, telefone...) traz id, nome, codigo, situacao, numeroDocumento, telefone e celular, sem e-mail, cidade e data. POST /contatos com nome, tipo, situacao, email, celular. GET /produtos (criterio 5 = todos) traz id, nome, preco, estoque.saldoVirtualTotal, situacao e descricaoCurta."
+  },
+  "chave": {
+    "modo": "autorizacao",
+    "nome_no_sistema": "Autorizar",
+    "passos": [
+      "Cole aqui o \"Client Id\" e o \"Client Secret\" do aplicativo que você criou.",
+      "Toque em \"Entrar com o Bling\".",
+      "Na tela do Bling, entre com o seu usuário e a sua senha.",
+      "Confira o que o Flow CRM vai poder ver e toque em \"Autorizar\".",
+      "Pronto. O Bling volta para cá sozinho."
+    ],
+    "plano": "Confira se o seu plano do Bling libera a conexão com outros programas (a \"API\")."
+  },
+  "aplicativo": {
+    "onde_criar": "No Bling, na \"Central de Extensões\", em \"Área do Integrador\".",
+    "passos": [
+      "Entre no Bling com o administrador ou com um usuário que pode cadastrar aplicativos.",
+      "Abra a \"Central de Extensões\" e toque em \"Área do Integrador\".",
+      "Toque em \"Criar aplicativo\" e escolha o tipo privado.",
+      "Preencha o nome (por exemplo, \"Flow CRM\"), a categoria e uma descrição curta.",
+      "Em \"Link de redirecionamento\", cole o link de volta que aparece aqui no Flow CRM.",
+      "Em \"Lista de escopos\", adicione os de contatos, produtos e estoque.",
+      "Salve o aplicativo.",
+      "Abra \"Informações do app\" e copie o \"Client Id\" e o \"Client Secret\"."
+    ]
+  },
+  "oauth": {
+    "authorize_url": "https://www.bling.com.br/Api/v3/oauth/authorize",
+    "token_url": "https://api.bling.com.br/Api/v3/oauth/token",
+    "credenciais_em": "header",
+    "headers_token": { "enable-jwt": "1", "Accept": "1.0" },
+    "headers_api": { "enable-jwt": "1" }
+  },
+  "suporte": {
+    "como": "Central de Ajuda do Bling.",
+    "link": "https://ajuda.bling.com.br/hc/pt-br"
+  },
+  "nao_libera": [
+    {
+      "titulo": "Lançar a venda",
+      "motivo": "Para lançar uma venda, o Bling pede a forma de pagamento e as parcelas, e isso cria uma conta a receber no seu financeiro.",
+      "o_que_fazer": "Por enquanto, lance as vendas no Bling como você já faz."
+    }
+  ],
+  "receita": {
+    "versao": 1,
+    "nome": "Bling · clientes, produtos e cliente novo",
+    "base_url": "https://api.bling.com.br/Api/v3",
+    "auth": {
+      "tipo": "oauth2_refresh",
+      "token_url": "https://api.bling.com.br/Api/v3/oauth/token",
+      "segredo": "conexao_00000000",
+      "credenciais_em": "header",
+      "headers_token": { "enable-jwt": "1", "Accept": "1.0" },
+      "headers_api": { "enable-jwt": "1" }
+    },
+    "limites": { "timeout_ms": 15000, "por_segundo": 3 },
+    "eventos": {
+      "contact.created": [
+        {
+          "id": "buscar_por_email",
+          "metodo": "GET",
+          "url": "/contatos",
+          "quando": "= $not($exists(evento.data.contact.custom_fields.external_id)) and $not(evento.data.contact.source = 'sincronizacao') and ( $e := evento.data.contact.email; $type($e) = 'string' ? $trim($e) != '' : false )",
+          "query": { "pesquisa": "= ( $e := evento.data.contact.email; $type($e) = 'string' ? $trim($e) )", "criterio": "1", "limite": "100" },
+          "captura": { "contato_id": "= ($append([], resposta.data)[$not(situacao = 'E')])[0].id" }
+        },
+        {
+          "id": "buscar_por_telefone",
+          "metodo": "GET",
+          "url": "/contatos",
+          "quando": "= $not($exists(evento.data.contact.custom_fields.external_id)) and $not(evento.data.contact.source = 'sincronizacao') and $not($exists(ctx.contato_id)) and ( $t := $telefone(evento.data.contact.whatsapp); $type($t) = 'string' ? $length($t) >= 12 : false )",
+          "query": { "telefone": "= ( $t := $telefone(evento.data.contact.whatsapp); $type($t) = 'string' ? ($substring($t, 0, 2) = '55' ? $substring($t, 2) : $t) )", "criterio": "1", "limite": "100" },
+          "captura": { "contato_id": "= ( $t := $telefone(evento.data.contact.whatsapp); ($append([], resposta.data)[$not(situacao = 'E') and ($telefone(celular) = $t or $telefone(telefone) = $t)])[0].id )" }
+        },
+        {
+          "id": "buscar_por_nome",
+          "metodo": "GET",
+          "url": "/contatos",
+          "quando": "= $not($exists(evento.data.contact.custom_fields.external_id)) and $not(evento.data.contact.source = 'sincronizacao') and $not($exists(ctx.contato_id)) and ( $n := evento.data.contact.name; $type($n) = 'string' ? $trim($n) != '' : false )",
+          "query": { "pesquisa": "= ( $n := evento.data.contact.name; $type($n) = 'string' ? $trim($n) )", "criterio": "1", "limite": "100" },
+          "captura": {
+            "contato_id": "= ( $n := evento.data.contact.name; $n := $type($n) = 'string' ? $lowercase($trim($n)) : ''; $m := $append([], resposta.data)[$not(situacao = 'E') and ($type(nome) = 'string' ? $lowercase($trim(nome)) = $n : false)]; $count($m) = 1 ? $m[0].id )",
+            "homonimos": "= ( $n := evento.data.contact.name; $n := $type($n) = 'string' ? $lowercase($trim($n)) : ''; $m := $append([], resposta.data)[$not(situacao = 'E') and ($type(nome) = 'string' ? $lowercase($trim(nome)) = $n : false)]; $count($m) > 1 ? $count($m) )"
+          }
+        },
+        {
+          "id": "incluir_contato",
+          "metodo": "POST",
+          "url": "/contatos",
+          "quando": "= $not($exists(evento.data.contact.custom_fields.external_id)) and $not(evento.data.contact.source = 'sincronizacao') and $not($exists(ctx.contato_id)) and $not($exists(ctx.homonimos))",
+          "corpo": {
+            "nome": "= ( $n := evento.data.contact.name; $n := $type($n) = 'string' ? $trim($n) : ''; $n = '' ? 'Contato do WhatsApp' : $n )",
+            "tipo": "F",
+            "situacao": "A",
+            "email": "= ( $e := evento.data.contact.email; $type($e) = 'string' ? ($trim($e) != '' ? $trim($e)) )",
+            "celular": "= ( $t := $telefone(evento.data.contact.whatsapp); $type($t) = 'string' ? ($length($t) >= 12 ? ($substring($t, 0, 2) = '55' ? $substring($t, 2) : $t)) )"
+          },
+          "captura": { "contato_id": "= resposta.data.id" }
+        }
+      ]
+    },
+    "leituras": {
+      "clientes": {
+        "passo": {
+          "id": "listar_contatos",
+          "metodo": "GET",
+          "url": "/contatos",
+          "query": { "pagina": "= $string(pagina)", "limite": "100", "criterio": "1" }
+        },
+        "falha": "= $type(resposta) = 'object' and $exists(resposta.error) ? (resposta.error.type = 'TOO_MANY_REQUESTS' ? 'pediu_espera' : (status >= 200 and status < 300 ? 'outro' : null))",
+        "itens": "= $append([], resposta.data)",
+        "mapear": {
+          "external_id": "= item.situacao = 'E' ? null : ($type(item.id) in ['string', 'number'] ? $string(item.id))",
+          "nome": "= item.nome",
+          "telefone": "= ( $ok := function($t) { $type($t) = 'string' ? $length($t) >= 12 : false }; $c := $telefone(item.celular); $f := $telefone(item.telefone); $ok($c) ? $c : ($ok($f) ? $f) )",
+          "documento": "= $documento(item.numeroDocumento)"
+        },
+        "paginacao": { "tipo": "pagina", "inicio": 1, "tamanho": 100 }
+      },
+      "produtos": {
+        "passo": {
+          "id": "listar_produtos",
+          "metodo": "GET",
+          "url": "/produtos",
+          "query": { "pagina": "= $string(pagina)", "limite": "100", "criterio": "5" }
+        },
+        "falha": "= $type(resposta) = 'object' and $exists(resposta.error) ? (resposta.error.type = 'TOO_MANY_REQUESTS' ? 'pediu_espera' : (status >= 200 and status < 300 ? 'outro' : null))",
+        "itens": "= $append([], resposta.data)",
+        "mapear": {
+          "external_id": "= item.formato = 'V' ? null : ($type(item.id) in ['string', 'number'] ? $string(item.id))",
+          "nome": "= item.nome",
+          "descricao": "= ( $d := item.descricaoCurta; $type($d) = 'string' ? $trim($replace($semHtml($replace($d, /<[^>]*>/, ' ')), /\\s+/, ' ')) )",
+          "preco": "= $numero(item.preco)",
+          "estoque": "= $numero(item.estoque.saldoVirtualTotal)",
+          "ativo": "= item.situacao = 'A' ? true : (item.situacao = 'I' ? false : null)"
+        },
+        "paginacao": { "tipo": "pagina", "inicio": 1, "tamanho": 100 }
+      },
+      "estoque": {
+        "passo": {
+          "id": "listar_produtos_zerados",
+          "metodo": "GET",
+          "url": "/produtos",
+          "query": { "pagina": "= $string(pagina)", "limite": "100", "criterio": "5", "filtroSaldoEstoque": "0" }
+        },
+        "falha": "= $type(resposta) = 'object' and $exists(resposta.error) ? (resposta.error.type = 'TOO_MANY_REQUESTS' ? 'pediu_espera' : (status >= 200 and status < 300 ? 'outro' : null))",
+        "itens": "= $append([], resposta.data)",
+        "mapear": {
+          "external_id": "= item.formato = 'V' ? null : ($type(item.id) in ['string', 'number'] ? $string(item.id))",
+          "estoque": "= $numero(item.estoque.saldoVirtualTotal)"
+        },
+        "paginacao": { "tipo": "pagina", "inicio": 1, "tamanho": 100 }
+      }
+    },
+    "teste": {
+      "evento": "contact.created",
+      "data": {
+        "contact": { "id": "c1", "name": "Cliente de Teste Flow CRM", "email": "teste@flowcrm.exemplo", "whatsapp": "5511999998888", "company": { "name": "Empresa de Teste" } }
+      }
+    }
+  },
+  "rascunho_receita": {
+    "aviso": "NÃO CONFERIDO com conta real e fora da receita ativa: o pedido de venda do Bling (POST /pedidos/vendas) marca como obrigatórias as parcelas (parcelas[] com dataVencimento, valor e formaPagamento.id), o que pede o id de uma forma de pagamento da conta e cria conta a receber no financeiro do dono. Este rascunho vai sem parcelas e não sabe se o Bling aceita. Não usar até o teste com conta real.",
+    "receita": {
+      "versao": 1,
+      "nome": "Bling · lançar a venda (rascunho)",
+      "base_url": "https://api.bling.com.br/Api/v3",
+      "auth": {
+        "tipo": "oauth2_refresh",
+        "token_url": "https://api.bling.com.br/Api/v3/oauth/token",
+        "segredo": "conexao_00000000",
+        "credenciais_em": "header",
+        "headers_token": { "enable-jwt": "1", "Accept": "1.0" },
+        "headers_api": { "enable-jwt": "1" }
+      },
+      "limites": { "timeout_ms": 15000, "por_segundo": 3 },
+      "eventos": {
+        "deal.won": [
+          {
+            "id": "buscar_contato",
+            "metodo": "GET",
+            "url": "/contatos",
+            "quando": "= ( $e := evento.data.contact.email; $type($e) = 'string' ? $trim($e) != '' : false )",
+            "query": { "pesquisa": "= ( $e := evento.data.contact.email; $type($e) = 'string' ? $trim($e) )", "criterio": "1", "limite": "100" },
+            "captura": { "contato_id": "= ($append([], resposta.data)[$not(situacao = 'E')])[0].id" }
+          },
+          {
+            "id": "incluir_contato",
+            "metodo": "POST",
+            "url": "/contatos",
+            "quando": "= $not($exists(ctx.contato_id))",
+            "corpo": {
+              "nome": "= ( $n := evento.data.contact.name; $n := $type($n) = 'string' ? $trim($n) : ''; $n = '' ? 'Cliente do Flow CRM' : $n )",
+              "tipo": "F",
+              "situacao": "A",
+              "email": "= ( $e := evento.data.contact.email; $type($e) = 'string' ? ($trim($e) != '' ? $trim($e)) )"
+            },
+            "captura": { "contato_id": "= resposta.data.id" }
+          },
+          {
+            "id": "incluir_pedido",
+            "metodo": "POST",
+            "url": "/pedidos/vendas",
+            "corpo": {
+              "contato": { "id": "= ctx.contato_id" },
+              "data": "= $substring(evento.occurred_at, 0, 10)",
+              "dataPrevista": "= $substring(evento.occurred_at, 0, 10)",
+              "itens": [ { "descricao": "= $string($padrao(evento.data.deal.title, 'Venda do Flow CRM'))", "quantidade": 1, "valor": "= $numero(evento.data.deal.value)" } ],
+              "observacoes": "= 'Flow CRM · negócio ' & evento.data.deal.id"
+            },
+            "captura": { "pedido_id": "= resposta.data.id" }
+          }
+        ]
+      },
+      "teste": {
+        "evento": "deal.won",
+        "data": {
+          "deal": { "id": "teste-1", "title": "Pedido de teste do Flow CRM", "value": 1, "status": "won", "stage": { "id": "s9", "name": "Fechamento" } },
+          "contact": { "id": "c1", "name": "Cliente de Teste Flow CRM", "email": "teste@flowcrm.exemplo", "whatsapp": "5511999998888", "company": { "name": "Empresa de Teste" } }
+        }
+      }
+    }
+  },
+  "fontes": [
+    { "url": "https://developer.bling.com.br/bling-api", "o_que": "Base https://api.bling.com.br/Api/v3; REST com JSON; OAuth 2.0 com Authorization: Bearer." },
+    { "url": "https://developer.bling.com.br/referencia", "o_que": "Referência da API v3 (lida no navegador, 06/11/2026). GET /contatos: pagina, limite (padrão 100), pesquisa (nome, CPF/CNPJ, fantasia, e-mail ou código), criterio (1 todos, 2 excluídos, 3 últimos incluídos, 4 sem movimento), telefone, numeroDocumento; itens com id, nome, codigo, situacao (A, E, I, S), numeroDocumento, telefone, celular, sem e-mail, cidade e data. POST /contatos: nome, tipo (J, F, E), situacao, email, telefone, celular; 201 com data.id. GET /produtos: pagina, limite, criterio (5 todos), tipo, filtroSaldoEstoque (padrão 1); itens com id, idProdutoPai, nome, codigo, preco, estoque.saldoVirtualTotal, situacao (A, I), formato, descricaoCurta. POST /pedidos/vendas com parcelas obrigatórias (dataVencimento, valor, formaPagamento.id)." },
+    { "url": "https://developer.bling.com.br/aplicativos", "o_que": "Cadastro: na \"Central de Extensões\", \"Área do Integrador\", \"Criar aplicativo\"; quem cadastra é a conta administradora ou um usuário com a permissão \"Cadastro de aplicativos\"; \"Link de redirecionamento\" e \"Lista de escopos\" no cadastro; Client Id e Client Secret na aba \"Informações do app\"; mudar escopos revoga todos os usuários. Autorizar: GET https://www.bling.com.br/Api/v3/oauth/authorize com response_type=code, client_id e state; redirect_uri e scope são sempre os do cadastro do aplicativo (\"Link de redirecionamento\"). O código vale 30 segundos. Token: POST https://api.bling.com.br/Api/v3/oauth/token, application/x-www-form-urlencoded, client_id:client_secret em base64 no header Basic (\"não é permitida a inserção destes parâmetros no body\"), grant_type authorization_code ou refresh_token. Access token de 6 horas (expires_in 21600) e refresh token de 30 dias." },
+    { "url": "https://developer.bling.com.br/migracao-jwt", "o_que": "enable-jwt: 1 no POST /oauth/token, na renovação e em todas as chamadas da API; token JWT maior que o opaco; 401 = token expirado (renovar com refresh_token mantendo enable-jwt); data de bloqueio do token opaco em definição." },
+    { "url": "https://developer.bling.com.br/limites", "o_que": "Por conta: 3 requisições por segundo e 120.000 por dia; passou, HTTP 429 com {\"error\":{\"type\":\"TOO_MANY_REQUESTS\",...}}. Bloqueio do IP por 10 minutos com 300 erros em 10 s ou 600 requisições em 10 s; por 60 minutos com 20 chamadas ao /oauth/token em 60 s." },
+    { "url": "https://developer.bling.com.br/como-testar", "o_que": "Na tela de autorização do Bling, o botão para confirmar é \"Autorizar\"; o parâmetro state não pode ser vazio." },
+    { "url": "https://developer.bling.com.br/perguntas-frequentes", "o_que": "Paginação pelo parâmetro pagina, até 100 registros por requisição por padrão; limite de 3 requisições por segundo e 120 mil por dia." },
+    { "url": "https://blog.bling.com.br/api-bling/", "o_que": "Blog do próprio Bling: aponta a Central de Ajuda (https://ajuda.bling.com.br/hc/pt-br) e a página de contato para suporte." }
+  ],
+  "pendencias": [
+    "filtroSaldoEstoque: a referência diz que o padrão é 1 (só saldo positivo). Se valer, o produto que zerou some da listagem de produtos e ficaria no CRM com o estoque antigo (a IA diria que tem). Por isso a receita tem a leitura estoque (E-10), uma segunda passada em /produtos com filtroSaldoEstoque=0 e criterio=5, que grava o saldoVirtualTotal (zero) dos produtos que já existem. Conferir com conta real se a listagem sem o parâmetro já traz os zerados; se trouxer, a leitura estoque só repete o que a de produtos fez.",
+    "Produtos com variações (D-14): o produto pai (formato V) fica de fora, como no Tiny; as variações entram, cada uma com o seu preço e estoque. A referência não diz se a listagem traz as variações junto com o pai (tipo T): conferir com conta real.",
+    "Busca pelo nome (D-15): só vale quando há um único contato ativo com o nome exato (sem diferença de maiúscula). Com mais de um homônimo, não sabemos qual é: a entrega não acha e não cadastra (para não duplicar nem ligar ao cliente errado).",
+    "Lançar a venda (deal.won) fora da receita: o pedido de venda pede parcelas com o id de uma forma de pagamento da conta e cria conta a receber no financeiro do dono. O rascunho fica em rascunho_receita até o teste com conta real.",
+    "Validade e prazos (doc oficial, página aplicativos): access token de 6 horas, refresh token de 30 dias, código de autorização de 30 segundos (a volta da autorização troca o código na hora).",
+    "Aplicativo próprio do cliente: cada empresa cria um aplicativo privado no Bling, com o link de volta da própria cópia, e cola o Client Id e o Client Secret no Flow CRM (ficam no cofre da empresa). O Bling usa sempre o link e os escopos do cadastro do aplicativo, mesmo que a autorização mande outros. Conferir com conta real os nomes dos escopos na \"Lista de escopos\" e se o tipo privado dispensa a instalação na Central de Extensões.",
+    "Escopos do aplicativo: escolhidos no cadastro do aplicativo (Contatos, para ler e cadastrar; Produtos, para ler). Pedidos de venda só quando \"lançar a venda\" for liberado; mudar escopos revoga todos os usuários.",
+    "Instalar antes de autorizar: a documentação diz que a autorização é pedida depois de \"Instalar aplicativo\" na Central de Extensões. Conferir com conta real se o guia (\"Entrar com o Bling\", \"Autorizar\") cobre esse passo.",
+    "Listagem de contatos sem e-mail, cidade e data de cadastro: a conferência diz \"Um deles é…\" (sem \"o mais recente\"), e o casamento com o CRM vai por telefone e documento.",
+    "Busca de cliente antes de cadastrar: pela pesquisa com o e-mail (a listagem não traz o e-mail para conferir, então vale o primeiro contato não excluído), depois pelo parâmetro telefone (a receita manda DDD + número e confere os dígitos de celular e telefone na resposta) e por fim pelo nome exato. A documentação não diz o formato que o parâmetro telefone aceita.",
+    "Produtos com criterio 5 (todos): a listagem só mostra situacao A ou I; não está claro se \"todos\" inclui os excluídos.",
+    "Erros: só o 429 TOO_MANY_REQUESTS tem o corpo descrito na documentação; os outros seguem o status HTTP (401 chave recusada, 403 sem permissão)."
+  ],
+  "conferido_com_conta_real": false
+}

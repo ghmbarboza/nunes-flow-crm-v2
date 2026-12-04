@@ -1,0 +1,62 @@
+/* A aba Conversa: uma barra com o canal (ou o seletor) e o link para as Conversas, e
+   embaixo a caixa de altura fixa com o painel, que cuida da própria rolagem. Largo e
+   estreito pela largura do negócio (container `negocio`), não da tela. */
+.aba {
+  display: grid;
+  gap: var(--via-esp-3);
+  min-width: 0;
+}
+
+.barra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--via-esp-2) var(--via-esp-3);
+  min-width: 0;
+}
+
+.canal {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--via-esp-2);
+  min-width: 0;
+}
+
+.quando {
+  color: var(--via-tinta-3);
+  font-size: var(--via-fs-meta);
+}
+
+/* O gatilho do Select ocupa a largura deste invólucro. */
+.seletor {
+  flex: 1 1 200px;
+  min-width: 0;
+  max-width: 280px;
+  color: var(--via-tinta);
+}
+
+/* O painel é `flex h-full flex-col`: a caixa dá a altura e corta o que passa. No
+   estreito, menos alta, para caber com o teclado aberto. */
+.caixa {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  height: min(70dvh, 560px);
+  overflow: hidden;
+  border: 1px solid var(--via-linha);
+  border-radius: var(--via-r-item);
+  background: var(--via-surface);
+}
+
+.caixa > * {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+@container negocio (min-width: 560px) {
+  .caixa {
+    height: clamp(420px, 62dvh, 680px);
+  }
+}

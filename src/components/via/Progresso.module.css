@@ -1,0 +1,101 @@
+.barra,
+.casas {
+  --espessura: 6px;
+  width: 100%;
+  height: var(--espessura);
+}
+
+.barra[data-espessura='media'],
+.casas[data-espessura='media'] {
+  --espessura: 8px;
+}
+
+.barra {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--via-r-pilula);
+  background: var(--via-ciano-claro);
+}
+
+.barra .preenchimento {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--valor);
+  border-radius: inherit;
+  background: var(--via-ciano-forte);
+}
+
+.casas {
+  display: flex;
+  gap: var(--via-esp-1);
+}
+
+.casa {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+  border-radius: var(--via-r-pilula);
+  background: var(--via-ciano-claro);
+}
+
+.casa .preenchimento {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--via-ciano-forte);
+}
+
+.barra[data-palco],
+.casas[data-palco] .casa {
+  background: var(--via-palco-superficie-forte);
+}
+
+/* Sobre o navy, o valor é o ciano da marca. */
+.barra[data-palco] .preenchimento,
+.casas[data-palco] .preenchimento {
+  background: var(--via-ciano);
+}
+
+/* ---------- anel ---------- */
+
+.anel {
+  position: relative;
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+}
+
+.anel svg {
+  /* O traço começa no topo e corre no sentido horário. */
+  transform: rotate(-90deg);
+}
+
+.trilhoAnel {
+  fill: none;
+  stroke: var(--via-ciano-claro);
+}
+
+.valorAnel {
+  fill: none;
+  stroke: var(--via-ciano-forte);
+  stroke-linecap: round;
+  transition: stroke-dashoffset var(--via-tr-revelar);
+}
+
+.centro {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--via-tinta);
+  font-family: var(--via-fonte-mono);
+  font-size: var(--via-fs-micro);
+  font-weight: var(--via-peso-forte);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .valorAnel {
+    transition: none;
+  }
+}

@@ -1,0 +1,55 @@
+.selo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--via-esp-1);
+  min-height: 30px;
+  padding: 0 var(--via-esp-3);
+  border: 1px solid transparent;
+  border-radius: var(--via-r-pilula);
+  color: var(--via-tinta);
+  font-family: var(--via-fonte);
+  font-size: var(--via-fs-apoio);
+  font-weight: var(--via-peso-medio);
+  line-height: 1.2;
+  letter-spacing: var(--via-ls-corpo);
+  white-space: nowrap;
+}
+
+.selo[data-compacto] {
+  min-height: 24px;
+  padding: 0 var(--via-esp-2);
+  font-size: var(--via-fs-meta);
+  letter-spacing: var(--via-ls-rotulo);
+}
+
+.selo[data-tom='lilas'] {
+  background: var(--via-lilas);
+}
+
+.selo[data-tom='menta'] {
+  background: var(--via-menta);
+}
+
+.selo[data-tom='areia'] {
+  background: var(--via-areia);
+}
+
+.selo[data-tom='ciano'] {
+  background: var(--via-ciano-claro);
+}
+
+.selo[data-tom='neutro'] {
+  background: var(--via-canvas);
+}
+
+/* Fato: atributo do item, não categoria. Contorno de linha, tinta de apoio. */
+.selo[data-variante='fato'] {
+  border-color: var(--via-linha-forte);
+  background: var(--via-branco);
+  color: var(--via-tinta-2);
+}
+
+.icone {
+  display: inline-grid;
+  place-items: center;
+}

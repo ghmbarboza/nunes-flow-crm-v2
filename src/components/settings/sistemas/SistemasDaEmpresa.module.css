@@ -1,0 +1,192 @@
+/* O cartão "Sistemas da sua empresa": no tamanho das outras telas de
+   Configurações (título 17, texto 15, estado 14, botões do kit no padrão).
+   O Cartao já separa os blocos (topo, lista, rodapé) com 16 de vão. */
+
+.topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--via-esp-3) var(--via-esp-4);
+}
+
+.cabeca {
+  flex: 1 1 320px;
+  min-width: 0;
+}
+
+.titulo {
+  margin: 0;
+  color: var(--via-tinta);
+  font-family: var(--via-fonte);
+  font-size: var(--via-fs-cartao);
+  font-weight: var(--via-peso-forte);
+  line-height: var(--via-lh-cartao);
+  letter-spacing: var(--via-ls-cartao);
+  text-wrap: balance;
+  /* O canto do anel de foco. */
+  border-radius: var(--via-r-chip);
+}
+
+/* O foco chega ao título depois de "Desconectar" (o "..." some da linha). */
+.titulo:focus-visible {
+  outline: none;
+  box-shadow: var(--via-anel);
+}
+
+.apoio {
+  max-width: 60ch;
+  margin: var(--via-esp-1) 0 0;
+  color: var(--via-tinta-2);
+  font-size: var(--via-fs-corpo);
+  line-height: var(--via-lh-corpo);
+}
+
+.lista {
+  container: sistemas / inline-size;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--via-linha);
+  border-radius: var(--via-r-item);
+}
+
+/* A inicial, os textos e o botão numa fila; a confirmação, embaixo, na largura toda. */
+.linha {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas:
+    "inicial textos acoes"
+    "confirmacao confirmacao confirmacao";
+  align-items: center;
+  column-gap: var(--via-esp-3);
+  padding: var(--via-esp-3) var(--via-esp-4);
+}
+
+.linha + .linha {
+  border-top: 1px solid var(--via-linha);
+}
+
+.inicial {
+  grid-area: inicial;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--via-linha);
+  border-radius: var(--via-r-mini);
+  background: var(--via-canvas);
+  color: var(--via-tinta);
+  font-family: var(--via-fonte);
+  font-size: var(--via-fs-corpo);
+  font-weight: var(--via-peso-forte);
+  line-height: 1;
+}
+
+.textos {
+  grid-area: textos;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.nome {
+  color: var(--via-tinta);
+  font-family: var(--via-fonte);
+  font-size: var(--via-fs-corpo);
+  font-weight: var(--via-peso-forte);
+  line-height: var(--via-lh-cartao);
+  overflow-wrap: anywhere;
+}
+
+/* O estado que quebra em duas linhas ("Parou no passo 2 de 3: Conferência"):
+   o ícone fica na altura da primeira, e não no meio das duas. */
+.textos .estado {
+  align-items: flex-start;
+}
+
+/* Depende de como o `Estado` do kit monta o ícone: o 1º span dentro dele. */
+.textos .estado > span:first-child {
+  height: calc(var(--via-fs-apoio) * var(--via-lh-ui));
+}
+
+.acoes {
+  grid-area: acoes;
+  display: flex;
+  align-items: center;
+  gap: var(--via-esp-2);
+}
+
+/* O lugar do "..." na linha que não tem: com ele, os botões de todas as linhas
+   ficam na mesma coluna. Do tamanho do BotaoIcone compacto. */
+.vagaDoMenu {
+  flex: none;
+  width: var(--via-controle-compacto);
+}
+
+.confirmacao {
+  grid-area: confirmacao;
+  display: grid;
+  gap: var(--via-esp-3);
+  margin-top: var(--via-esp-3);
+  padding: var(--via-esp-4);
+  border: 1px solid var(--via-linha);
+  border-radius: var(--via-r-item);
+  background: var(--via-canvas);
+}
+
+.pergunta {
+  margin: 0;
+  color: var(--via-tinta);
+  font-size: var(--via-fs-corpo);
+  line-height: var(--via-lh-corpo);
+}
+
+.erro {
+  margin: 0;
+  color: var(--via-erro);
+  font-size: var(--via-fs-corpo);
+  font-weight: var(--via-peso-forte);
+}
+
+.botoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--via-esp-3);
+}
+
+.preparando {
+  margin: 0;
+  color: var(--via-tinta);
+  font-size: var(--via-fs-corpo);
+  font-weight: var(--via-peso-forte);
+}
+
+/* Lista estreita (celular, coluna de tablet): o botão desce para baixo dos
+   textos, alinhado com eles, para o estado caber sem espremer. */
+@container sistemas (max-width: 520px) {
+  .linha {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+      "inicial textos"
+      ". acoes"
+      "confirmacao confirmacao";
+    align-items: start;
+    padding: var(--via-esp-3);
+  }
+
+  .inicial {
+    width: 32px;
+    height: 32px;
+  }
+
+  .acoes {
+    margin-top: var(--via-esp-2);
+  }
+
+  /* Na lista estreita o botão fica alinhado à esquerda: a vaga não serve. */
+  .vagaDoMenu {
+    display: none;
+  }
+}

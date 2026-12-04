@@ -1,0 +1,23 @@
+/* Alinhada à esquerda, como a trilha e o título: uma coluna de leitura centrada num
+   canvas largo desalinharia o h1 da trilha "Você está em" logo acima. */
+.pagina {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--via-gap-pagina);
+  width: min(100%, var(--via-conteudo-max));
+  min-width: 0;
+}
+
+.pagina[data-largura='leitura'] {
+  width: min(100%, var(--via-leitura-max));
+}
+
+.pagina[data-largura='lista'] {
+  width: min(100%, var(--via-lista-max));
+}
+
+/* Largura ampla: telas que usam a largura toda (fora da casca, mede igual). */
+.pagina[data-largura='ampla'] {
+  width: min(100%, var(--via-conteudo-amplo));
+}

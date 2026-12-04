@@ -1,0 +1,64 @@
+/* O cabeçalho das telas internas. Título no papel "destaque", contexto em metadado,
+   ações à direita e a barra de filtros embaixo, tudo alinhado à esquerda da calha. */
+
+.cabecalho {
+  display: grid;
+  gap: var(--via-esp-5);
+  min-width: 0;
+}
+
+.linha {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--via-esp-3) var(--via-esp-4);
+  min-width: 0;
+}
+
+.titulos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--via-esp-1) var(--via-esp-3);
+  min-width: 0;
+}
+
+.titulo {
+  margin: 0;
+  color: var(--via-tinta);
+  font-size: var(--via-fs-destaque);
+  font-weight: var(--via-peso-forte);
+  letter-spacing: var(--via-ls-destaque);
+  line-height: var(--via-lh-titulo);
+}
+
+.resumo {
+  margin: 0;
+  color: var(--via-tinta-3);
+  font-size: var(--via-fs-apoio);
+  font-variant-numeric: tabular-nums;
+}
+
+.acoes {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--via-esp-2);
+  margin-left: auto;
+}
+
+.ferramentas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--via-esp-3);
+  min-width: 0;
+}
+
+/* No celular o contexto sai do cabeçalho: o título e as ações cabem numa linha só. */
+@media (max-width: 639px) {
+  .resumo {
+    display: none;
+  }
+}

@@ -1,0 +1,360 @@
+/* Configurações › Canais: as contas, os outros canais e a distribuição. Cada parte é
+   um Cartao do kit; aqui ficam as linhas das listas, os modos de distribuição e o
+   rótulo dos Select do shadcn, no desenho do `Campo` ao lado. */
+
+.pilha {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--via-esp-5);
+  min-width: 0;
+}
+
+/* O seletor das partes fica do tamanho dele (no celular o kit o estica). */
+.seletor {
+  justify-self: start;
+}
+
+/* ---------- lista dentro do cartão ---------- */
+
+.lista {
+  container: canais-lista / inline-size;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--via-linha);
+  border-radius: var(--via-r-item);
+}
+
+.subtitulo {
+  margin: 0;
+  color: var(--via-tinta-2);
+  font-size: var(--via-fs-apoio);
+  font-weight: var(--via-peso-forte);
+  line-height: var(--via-lh-ui);
+}
+
+/* O ícone, os textos e as ações numa fila; papel e IA embaixo, alinhados aos textos. */
+.linha {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas:
+    "icone textos acoes"
+    ". controles controles";
+  align-items: center;
+  column-gap: var(--via-esp-3);
+  row-gap: var(--via-esp-3);
+  padding: var(--via-esp-4);
+}
+
+.linha + .linha {
+  border-top: 1px solid var(--via-linha);
+}
+
+/* A conta desligada: o texto mais claro; os controles seguem legíveis. */
+.linha[data-desligada] .nome,
+.linha[data-desligada] .icone {
+  color: var(--via-tinta-2);
+}
+
+.icone {
+  grid-area: icone;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--via-linha);
+  border-radius: var(--via-r-mini);
+  background: var(--via-canvas);
+  color: var(--via-tinta);
+}
+
+.textos {
+  grid-area: textos;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.nome {
+  color: var(--via-tinta);
+  font-size: var(--via-fs-corpo);
+  font-weight: var(--via-peso-forte);
+  line-height: var(--via-lh-cartao);
+  overflow-wrap: anywhere;
+}
+
+.detalhe {
+  color: var(--via-tinta-2);
+  font-size: var(--via-fs-apoio);
+  line-height: var(--via-lh-ui);
+  overflow-wrap: anywhere;
+}
+
+.marcas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--via-esp-2) var(--via-esp-3);
+  margin-top: var(--via-esp-1);
+}
+
+.regras {
+  display: -webkit-box;
+  margin: var(--via-esp-1) 0 0;
+  overflow: hidden;
+  color: var(--via-tinta-2);
+  font-size: var(--via-fs-apoio);
+  line-height: var(--via-lh-corpo);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.acoes {
+  grid-area: acoes;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--via-esp-2);
+}
+
+.controles {
+  grid-area: controles;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--via-esp-3) var(--via-esp-6);
+}
+
+/* Lista estreita (celular): as ações descem para baixo dos textos. */
+@container canais-lista (max-width: 560px) {
+  .linha {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+      "icone textos"
+      ". acoes"
+      ". controles";
+    align-items: start;
+    padding: var(--via-esp-3);
+  }
+
+  .acoes {
+    justify-content: flex-start;
+  }
+}
+
+/* A linha sem controles (os outros canais): uma fila só, também no celular. */
+.linha[data-simples] {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas: "icone textos acoes";
+  align-items: center;
+}
+
+/* ---------- o Select do shadcn com rótulo, no desenho do Campo ---------- */
+
+.escolha {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--via-esp-2);
+  min-width: 0;
+}
+
+.rotulo {
+  color: var(--via-tinta);
+  font-size: var(--via-fs-apoio);
+  font-weight: var(--via-peso-medio);
+  line-height: var(--via-lh-ui);
+  letter-spacing: var(--via-ls-rotulo);
+}
+
+.interruptor {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--via-esp-2);
+  min-height: var(--via-controle-campo);
+  color: var(--via-tinta);
+  font-size: var(--via-fs-corpo);
+  cursor: pointer;
+}
+
+/* Lado a lado: alinha o interruptor com a caixa do Select, abaixo do rótulo. */
+.controles .interruptor {
+  margin-top: calc(var(--via-fs-apoio) * var(--via-lh-ui) + var(--via-esp-2));
+}
+
+/* Lista estreita: o interruptor vai sempre para baixo do Select, sem a margem de alinhar
+   com a caixa dele (que só vale lado a lado) e sem o vão em cima. Depois da regra acima,
+   para valer sobre ela. */
+@container canais-lista (max-width: 560px) {
+  .controles {
+    flex-direction: column;
+  }
+
+  .controles .interruptor {
+    margin-top: 0;
+  }
+}
+
+/* ---------- modos de distribuição ---------- */
+
+.modos {
+  display: grid;
+  gap: var(--via-esp-2);
+}
+
+.modo {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--via-esp-3);
+  width: 100%;
+  padding: var(--via-esp-3) var(--via-esp-4);
+  border: 1px solid var(--via-linha);
+  border-radius: var(--via-r-item);
+  background: var(--via-branco);
+  color: var(--via-tinta);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color var(--via-tr-estado),
+    background-color var(--via-tr-estado);
+}
+
+.modo:hover {
+  border-color: var(--via-linha-forte);
+  background: var(--via-canvas);
+}
+
+.modo:active {
+  background: var(--via-navy-06);
+}
+
+.modo:focus-visible {
+  outline: none;
+  box-shadow: var(--via-anel);
+}
+
+.modo[aria-checked='true'] {
+  border-color: var(--via-tinta);
+  box-shadow: inset 0 0 0 1px var(--via-tinta);
+}
+
+.modo[aria-checked='true']:focus-visible {
+  box-shadow: inset 0 0 0 1px var(--via-tinta), var(--via-anel);
+}
+
+.marca {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  border: 1.5px solid var(--via-borda-campo);
+  border-radius: 50%;
+}
+
+.modo[aria-checked='true'] .marca {
+  border-color: var(--via-tinta);
+}
+
+.modo[aria-checked='true'] .marca::after {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--via-tinta);
+}
+
+.modoTitulo {
+  display: block;
+  font-size: var(--via-fs-corpo);
+  font-weight: var(--via-peso-forte);
+  line-height: var(--via-lh-cartao);
+}
+
+.modoDica {
+  display: block;
+  color: var(--via-tinta-2);
+  font-size: var(--via-fs-apoio);
+  line-height: var(--via-lh-corpo);
+}
+
+/* ---------- regras por canal ---------- */
+
+.regra {
+  display: grid;
+  grid-template-columns: minmax(120px, 1fr) minmax(160px, 1.2fr) minmax(120px, 0.9fr) minmax(120px, 0.9fr) auto;
+  align-items: end;
+  gap: var(--via-esp-3);
+  padding: var(--via-esp-4);
+}
+
+.regra + .regra {
+  border-top: 1px solid var(--via-linha);
+}
+
+.regraCanal {
+  display: flex;
+  align-items: center;
+  gap: var(--via-esp-2);
+  min-height: var(--via-controle-campo);
+  color: var(--via-tinta);
+  font-size: var(--via-fs-corpo);
+  font-weight: var(--via-peso-forte);
+}
+
+@container canais-lista (max-width: 760px) {
+  .regra {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    padding: var(--via-esp-3);
+  }
+
+  .regraCanal {
+    grid-column: 1 / -1;
+  }
+}
+
+.novaRegra {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  align-items: end;
+  gap: var(--via-esp-3);
+}
+
+.botoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--via-esp-3);
+}
+
+/* ---------- a nota do fim, com o link para a IA ---------- */
+
+.nota {
+  margin: 0;
+  color: var(--via-tinta-2);
+  font-size: var(--via-fs-apoio);
+  line-height: var(--via-lh-corpo);
+}
+
+/* Link no meio da frase: navy, com o sublinhado claro que escurece no hover. */
+.link {
+  color: var(--via-tinta);
+  font-weight: var(--via-peso-medio);
+  text-decoration: underline;
+  text-decoration-color: var(--via-linha-forte);
+  text-underline-offset: 3px;
+  transition: text-decoration-color var(--via-tr-estado);
+}
+
+.link:hover {
+  text-decoration-color: var(--via-tinta);
+}
+
+.link:focus-visible {
+  border-radius: var(--via-r-chip);
+  outline: none;
+  box-shadow: var(--via-anel);
+}

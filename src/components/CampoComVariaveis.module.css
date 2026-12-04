@@ -1,0 +1,51 @@
+/* O campo de mensagem com as variáveis e a prévia. O campo é o AreaTexto do kit; aqui
+   ficam o arranjo, a fila das variáveis e o bloco da prévia. Só tokens --via-*. */
+
+.campo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--via-esp-3);
+  min-width: 0;
+}
+
+/* "Inserir:" e as variáveis numa fila que quebra linha no celular. */
+.variaveis {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--via-esp-2);
+}
+
+.rotuloDasVariaveis {
+  color: var(--via-tinta-2);
+  font-size: var(--via-fs-apoio);
+  line-height: var(--via-lh-ui);
+}
+
+/* A prévia num bloco canvas, como os blocos de apoio das janelas (nada de cartão dentro
+   de cartão). O texto mantém as quebras de linha que o cliente vai ver. */
+.previa {
+  display: grid;
+  gap: var(--via-esp-1);
+  min-width: 0;
+  padding: var(--via-esp-3);
+  border-radius: var(--via-r-item);
+  background: var(--via-canvas);
+}
+
+.previaRotulo {
+  margin: 0;
+  color: var(--via-tinta-2);
+  font-size: var(--via-fs-meta);
+  font-weight: var(--via-peso-medio);
+  line-height: var(--via-lh-ui);
+}
+
+.previaTexto {
+  margin: 0;
+  color: var(--via-tinta);
+  font-size: var(--via-fs-apoio);
+  line-height: var(--via-lh-corpo);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

@@ -1,0 +1,102 @@
+/* =============================================================================
+   Seu CRM: a fase do onboarding entre a conversa e os dados. A tela é o
+   planejador (objetivos, prévia e ajustes); aqui só a moldura: a coluna central,
+   mais larga que as outras fases porque a prévia mostra a plataforma em miniatura,
+   e as margens das outras fases (TelaDados.module.css). Só tokens --via-*.
+   ============================================================================= */
+
+.secao {
+  width: 100%;
+  min-width: 0;
+  animation: tela-entra 0.5s var(--via-ease-out) backwards;
+}
+
+.pagina {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  width: min(100%, 65rem);
+  margin: 0 auto;
+  padding: 48px 16px 96px;
+}
+
+/* ---------- espera: o lugar do planejador (cabeçalho centrado e o cartão) ---------- */
+
+.espera {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.esperaCartao {
+  width: 100%;
+  margin-top: 16px;
+}
+
+/* ---------- erro ao abrir (a leitura do funil falhou) ---------- */
+
+.erro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  width: min(100%, 36rem);
+  margin: 0 auto;
+  padding: 32px 24px;
+  border-radius: var(--via-r-painel);
+  background: var(--via-branco);
+  box-shadow: var(--via-sombra-card);
+  text-align: center;
+}
+
+/* sem erro, o cartão não tem caixa: só a região viva vazia fica no lugar */
+.erro:not([data-visivel]) {
+  display: contents;
+}
+
+.erroTexto {
+  margin: 0;
+  color: var(--via-tinta);
+  font-size: var(--via-fs-corpo);
+  text-wrap: balance;
+}
+
+.erroAcoes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+/* ---------- celular ---------- */
+
+@media (max-width: 599px) {
+  .pagina {
+    gap: 24px;
+    padding: 28px 16px 64px;
+  }
+
+  .erro {
+    padding: 24px 16px;
+  }
+
+  .erroAcoes {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+  }
+}
+
+@keyframes tela-entra {
+  from {
+    opacity: 0;
+  }
+}
+
+/* movimento reduzido: estado final no primeiro quadro */
+@media (prefers-reduced-motion: reduce) {
+  .secao {
+    animation: none;
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "versao": 1,
+  "nome": "HubSpot · contato sincronizado e negócio ganho",
+  "base_url": "https://api.hubapi.com",
+  "auth": {
+    "tipo": "oauth2_refresh",
+    "token_url": "https://api.hubapi.com/oauth/v1/token",
+    "segredo": "hubspot"
+  },
+  "eventos": {
+    "contact.updated": [
+      {
+        "id": "buscar_contato",
+        "metodo": "POST",
+        "url": "/crm/v3/objects/contacts/search",
+        "corpo": {
+          "filterGroups": [
+            {
+              "filters": [
+                {
+                  "propertyName": "email",
+                  "operator": "EQ",
+                  "value": "= evento.data.contact.email"
+                }
+              ]
+            }
+          ],
+          "properties": [
+            "email"
+          ],
+          "limit": 1
+        },
+        "captura": {
+          "contato_id": "= resposta.total > 0 ? resposta.results[0].id : null",
+          "existia": "= resposta.total > 0 ? true : null"
+        }
+      },
+      {
+        "id": "criar_contato",
+        "metodo": "POST",
+        "url": "/crm/v3/objects/contacts",
+        "quando": "= $not($exists(ctx.existia))",
+        "corpo": {
+          "properties": {
+            "email": "= evento.data.contact.email",
+            "firstname": "= $substringBefore(evento.data.contact.name, ' ')",
+            "lastname": "= $substringAfter(evento.data.contact.name, ' ')",
+            "phone": "= $telefone(evento.data.contact.whatsapp)",
+            "company": "= evento.data.contact.company.name"
+          }
+        },
+        "captura": {
+          "contato_id": "= resposta.id"
+        },
+        "tratar": {
+          "409": "continuar"
+        }
+      },
+      {
+        "id": "atualizar_contato",
+        "metodo": "PATCH",
+        "url": "= '/crm/v3/objects/contacts/' & ctx.contato_id",
+        "quando": "= $exists(ctx.existia)",
+        "corpo": {
+          "properties": {
+            "firstname": "= $substringBefore(evento.data.contact.name, ' ')",
+            "lastname": "= $substringAfter(evento.data.contact.name, ' ')",
+            "phone": "= $telefone(evento.data.contact.whatsapp)",
+            "company": "= evento.data.contact.company.name"
+          }
+        }
+      }
+    ],
+    "deal.won": [
+      {
+        "id": "buscar_contato",
+        "metodo": "POST",
+        "url": "/crm/v3/objects/contacts/search",
+        "corpo": {
+          "filterGroups": [
+            {
+              "filters": [
+                {
+                  "propertyName": "email",
+                  "operator": "EQ",
+                  "value": "= evento.data.contact.email"
+                }
+              ]
+            }
+          ],
+          "limit": 1
+        },
+        "captura": {
+          "contato_id": "= resposta.total > 0 ? resposta.results[0].id : null"
+        }
+      },
+      {
+        "id": "criar_negocio",
+        "metodo": "POST",
+        "url": "/crm/v3/objects/deals",
+        "corpo": {
+          "properties": {
+            "dealname": "= evento.data.deal.title",
+            "amount": "= $string(evento.data.deal.value)",
+            "dealstage": "closedwon",
+            "pipeline": "default",
+            "closedate": "= evento.occurred_at"
+          },
+          "associations": "= $exists(ctx.contato_id) ? [ { 'to': { 'id': ctx.contato_id }, 'types': [ { 'associationCategory': 'HUBSPOT_DEFINED', 'associationTypeId': 3 } ] } ] : []"
+        },
+        "captura": {
+          "negocio_id": "= resposta.id"
+        }
+      }
+    ]
+  },
+  "teste": {
+    "evento": "contact.updated",
+    "data": {
+      "contact": {
+        "id": "c1",
+        "name": "Teste FlowCRM",
+        "email": "teste-flowcrm@exemplo.com",
+        "whatsapp": "5511999998888",
+        "company": {
+          "name": "Empresa de Teste"
+        }
+      }
+    }
+  }
+}

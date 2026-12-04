@@ -1,0 +1,792 @@
+/* =============================================================================
+   Canal (o padrão "lista" do dossiê, B2 e C2).
+   Coluna central, cabeçalho centrado, cartão branco de raio 28 em acordeão:
+   a lista de provedores, o painel do escolhido e o bloco de sucesso.
+   Só tokens --via-*; o ciano nunca é texto.
+   ============================================================================= */
+
+.secao {
+  width: 100%;
+  min-width: 0;
+  animation: tela-entra 0.5s var(--via-ease-out) backwards;
+}
+
+.pagina {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  width: min(100%, 42rem);
+  margin: 0 auto;
+  padding: 48px 16px 96px;
+}
+
+/* No celular, o "Ver o guia em vídeo" fica a 100 px do fundo (a altura do dock da
+   casca, que o onboarding não tem). Com ele na tela, a folga deixa o fim do cartão
+   e o "Fazer depois" rolarem para cima dele. */
+@media (max-width: 899px) {
+  :global(body:has([data-acima-do-canto])) .pagina {
+    padding-bottom: 168px;
+  }
+}
+
+/* ---------- cabeçalho ---------- */
+
+.cab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+}
+
+.seloCanal {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 30px;
+  padding: 0 12px 0 8px;
+  border-radius: var(--via-r-pilula);
+  background: var(--via-branco);
+  box-shadow: inset 0 0 0 1px var(--via-linha-forte);
+  font-size: var(--via-fs-apoio);
+  font-weight: var(--via-peso-medio);
+  line-height: 1;
+  color: var(--via-tinta);
+}
+
+.seloCanal svg {
+  display: block;
+  width: 16px;
+  height: 16px;
+  color: var(--via-whatsapp);
+}
+
+.titulo {
+  margin: 0;
+  font-size: var(--via-fs-pagina);
+  font-weight: var(--via-peso-forte);
+  line-height: var(--via-lh-titulo);
+  letter-spacing: var(--via-ls-pagina);
+  text-wrap: balance;
+  outline: none;
+}
+
+.sub {
+  max-width: 40ch;
+  margin: 0;
+  color: var(--via-tinta-2);
+  font-size: var(--via-fs-corpo);
+  text-wrap: balance;
+}
+
+/* na chegada do login o cabeçalho entra depois do cartão começar a nascer */
+.secao[data-chegada='espera'] .cab {
+  opacity: 0;
+}
+
+.secao[data-chegada='nascendo'] .cab {
+  animation: sobe 0.5s var(--via-ease-out) 0.32s backwards;
+}
+
+/* escondido também para o teclado e o clique: invisível, "Fazer depois" não pode ser acionado */
+.secao[data-chegada='espera'] .depois {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.secao[data-chegada='nascendo'] .depois {
+  animation: aparece 0.4s var(--via-ease-out) 0.6s backwards;
+}
+
+/* ---------- o cartão ---------- */
+
+.palco {
+  position: relative;
+}
+
+/* o lugar de onde o cartão nasce (o símbolo do login voa até ele): 96 px, centro a 72 px do topo */
+.nasceMira {
+  position: absolute;
+  top: 24px;
+  left: calc(50% - 48px);
+  width: 96px;
+  height: 96px;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.cartao {
+  position: relative;
+  border-radius: var(--via-r-painel);
+  background: var(--via-branco);
+  box-shadow: var(--via-sombra-card);
+  overflow: hidden;
+}
+
+.cartao[data-chegada='espera'] {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.cartao[data-chegada='espera'] > * {
+  visibility: hidden;
+}
+
+.cartao[data-chegada='nascendo'] {
+  animation: nasce 0.74s var(--via-ease-travessia) backwards;
+}
+
+.cartao[data-chegada='nascendo'] > * {
+  animation: aparece 0.34s var(--via-ease-out) 0.42s backwards;
+}
+
+/* a troca de vista dentro do cartão (lista, painel, sucesso) */
+.vista[data-saindo] {
+  opacity: 0;
+  transition: opacity 0.18s var(--via-ease-snap);
+}
+
+.vista:not([data-saindo]) {
+  animation: aparece 0.32s var(--via-ease-out) backwards;
+}
+
+/* O olho da lista e, à direita, o "Qual escolher?". O link tem 44 px de alvo, mas a
+   margem negativa o deixa com a altura do texto: a linha mantém o respiro de antes. */
+.olhoLinha {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 22px 14px 12px 24px;
+}
+
+.olhoLinha > button {
+  margin-block: -12px;
+}
+
+/* o olho também é usado sozinho (a chave da IA): lá ele leva o próprio respiro */
+.olho {
+  margin: 0;
+  padding: 22px 24px 10px;
+  color: var(--via-tinta-3);
+  font-size: var(--via-fs-meta);
+  font-weight: var(--via-peso-medio);
+  letter-spacing: var(--via-ls-rotulo);
+}
+
+.olhoLinha > .olho {
+  min-width: 0;
+  padding: 0;
+}
+
+.lista {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* ---------- linhas ---------- */
+
+.linha {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  min-height: 84px;
+  padding: 16px 24px;
+  border: 0;
+  border-top: 1px solid var(--via-linha);
+  background: var(--via-branco);
+  color: var(--via-tinta);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  outline: 2px solid transparent;
+  transition: background-color var(--via-t-estado) var(--via-ease-out);
+}
+
+.linha:hover:not([aria-disabled='true']) {
+  background: var(--via-ciano-nevoa);
+}
+
+.linha:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--via-ciano-forte);
+}
+
+/* gravando a escolha: aria-disabled em vez de disabled, para o foco não cair no body */
+.linha[aria-disabled='true'] {
+  cursor: progress;
+}
+
+.seta {
+  color: var(--via-tinta-3);
+  transition:
+    transform var(--via-t-toque) var(--via-ease-out),
+    color var(--via-t-estado) var(--via-ease-out);
+}
+
+.linha:hover:not([aria-disabled='true']) .seta {
+  transform: translateX(3px);
+  color: var(--via-tinta);
+}
+
+.ladrilho {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 64px;
+  height: 44px;
+  border-radius: var(--via-r-item);
+  background: var(--via-branco);
+  box-shadow: inset 0 0 0 1px var(--via-linha);
+}
+
+.ladrilho img,
+.ladrilho svg {
+  display: block;
+}
+
+.texto {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.nome {
+  font-size: 0.9375rem;
+  font-weight: var(--via-peso-forte);
+  line-height: 1.35;
+  letter-spacing: var(--via-ls-cartao);
+}
+
+.frase {
+  color: var(--via-tinta-2);
+  font-size: 0.84375rem;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.selos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  margin-top: 6px;
+}
+
+/* ---------- o painel do provedor ---------- */
+
+.painel {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 20px 24px 24px;
+}
+
+.painelCab {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--via-linha);
+}
+
+.formulario {
+  min-width: 0;
+}
+
+/* Os formulários do canal são os mesmos de Configurações (shadcn). Dentro do
+   painel do onboarding eles ganham a forma da identidade: campo em pílula de
+   48 px com o contorno de campo, fundo branco e 16 px (o iPhone não aproxima a
+   tela ao focar), e botões em pílula. Fora do onboarding nada muda. */
+.formulario :global(input:not([type='checkbox']):not([type='radio']):not([type='file']):not([type='range'])) {
+  height: var(--via-controle-campo, 48px);
+  padding-inline: 20px;
+  border: 1px solid var(--via-borda-campo);
+  border-radius: var(--via-r-pilula);
+  background: var(--via-branco);
+  color: var(--via-tinta);
+  font-size: var(--via-fs-campo, 1rem);
+}
+
+.formulario :global(textarea) {
+  border: 1px solid var(--via-borda-campo);
+  border-radius: var(--via-r-item);
+  background: var(--via-branco);
+  color: var(--via-tinta);
+  font-size: var(--via-fs-campo, 1rem);
+}
+
+.formulario :global(input)::placeholder,
+.formulario :global(textarea)::placeholder {
+  color: var(--via-tinta-3);
+}
+
+.formulario :global(input:focus-visible),
+.formulario :global(textarea:focus-visible) {
+  border-color: var(--via-tinta);
+  outline: 2px solid transparent;
+  box-shadow: var(--via-anel);
+}
+
+.formulario :global(input[readonly]),
+.formulario :global(textarea[readonly]) {
+  background: var(--via-canvas);
+}
+
+.formulario :global(button[class*='rounded-md']) {
+  border-radius: var(--via-r-pilula);
+}
+
+/* Só a borda: o fundo branco de repouso já vem do botão. Um fundo fixo aqui vencia o
+   hover, e o texto do hover sumia no branco. */
+.formulario :global(button[class*='border-input']) {
+  border-color: var(--via-borda-campo);
+}
+
+.painelPe {
+  margin: 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--via-linha);
+  color: var(--via-tinta-2);
+  font-size: var(--via-fs-apoio);
+}
+
+.link {
+  display: inline;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--via-tinta);
+  font: inherit;
+  font-weight: var(--via-peso-medio);
+  text-decoration: underline;
+  text-decoration-color: var(--via-linha-forte);
+  text-underline-offset: 4px;
+  cursor: pointer;
+  outline: 2px solid transparent;
+  border-radius: var(--via-r-chip);
+  transition:
+    text-decoration-color var(--via-t-estado) var(--via-ease-out),
+    opacity var(--via-t-estado) var(--via-ease-out);
+}
+
+.link:hover:not(:disabled) {
+  text-decoration-color: currentColor;
+}
+
+.link:focus-visible {
+  box-shadow: var(--via-anel);
+}
+
+.link:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+/* "Fazer depois", sob o cartão */
+.depois {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  color: var(--via-tinta-2);
+  font-size: var(--via-fs-apoio);
+  text-align: center;
+  text-wrap: balance;
+}
+
+.depois .link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 12px;
+}
+
+/* ---------- sucesso ---------- */
+
+.sucesso {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 40px 24px 32px;
+  text-align: center;
+}
+
+.checkLugar {
+  display: grid;
+  place-items: center;
+  width: 96px;
+  height: 96px;
+  margin-bottom: 12px;
+}
+
+/* a cena da fusão fica por cima, exatamente aqui: o check de baixo some */
+.sucesso[data-fusao] .checkLugar {
+  visibility: hidden;
+}
+
+.sucesso[data-fusao] .sucessoTexto {
+  opacity: 0;
+  transform: translateY(-6px);
+  transition:
+    opacity 0.18s var(--via-ease-snap),
+    transform 0.18s var(--via-ease-snap);
+}
+
+.sucessoTexto {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.sucessoTexto > * {
+  animation: sobe 0.5s var(--via-ease-out) backwards;
+}
+
+.sucessoTexto > :nth-child(2) {
+  animation-delay: 0.06s;
+}
+
+.sucessoTexto > :nth-child(3) {
+  animation-delay: 0.14s;
+}
+
+.sucessoTexto > :nth-child(4) {
+  animation-delay: 0.22s;
+}
+
+.sucessoTitulo {
+  margin: 0;
+  font-size: var(--via-fs-destaque);
+  font-weight: var(--via-peso-forte);
+  line-height: var(--via-lh-titulo);
+  letter-spacing: var(--via-ls-destaque);
+  text-wrap: balance;
+  outline: none;
+}
+
+.sucessoFrase {
+  max-width: 40ch;
+  margin: 0;
+  color: var(--via-tinta-2);
+  text-wrap: pretty;
+}
+
+.acoes {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+/* ---------- a chave da IA (antes da lista, quando a empresa não tem) ---------- */
+
+.chave {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 0 24px 24px;
+}
+
+.chavePassos {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 20px;
+  border-radius: var(--via-r-card);
+  background: var(--via-canvas);
+}
+
+.chavePassosTitulo {
+  margin: 0;
+  font-size: var(--via-fs-cartao);
+  font-weight: var(--via-peso-forte);
+  line-height: 1.35;
+  letter-spacing: var(--via-ls-cartao);
+}
+
+/* lista numerada com o número num círculo (navy sobre ciano claro: o ciano nunca é texto) */
+.chaveLista {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: passo;
+}
+
+.chaveLista li {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  align-items: start;
+  gap: 12px;
+  color: var(--via-tinta-2);
+  font-size: var(--via-fs-corpo);
+  line-height: 1.5;
+  text-wrap: pretty;
+  counter-increment: passo;
+}
+
+.chaveLista li::before {
+  content: counter(passo);
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin-top: -2px;
+  border-radius: var(--via-r-pilula);
+  background: var(--via-ciano-claro);
+  color: var(--via-tinta);
+  font-size: var(--via-fs-meta);
+  font-weight: var(--via-peso-forte);
+  line-height: 1;
+}
+
+/* "sk-ant-" inteiro: o hífen não vira ponto de quebra de linha */
+.semQuebra {
+  white-space: nowrap;
+}
+
+.chaveConsole {
+  margin-top: 2px;
+}
+
+.chaveForm {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.chaveEnvio {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+}
+
+.chaveStatus {
+  margin: 0;
+  color: var(--via-tinta-2);
+  font-size: var(--via-fs-apoio);
+}
+
+/* o resultado: o mesmo desenho do sucesso do canal, sem o check */
+.chaveFim {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 40px 24px 32px;
+  text-align: center;
+}
+
+.chaveFim > * {
+  animation: sobe 0.5s var(--via-ease-out) backwards;
+}
+
+.chaveFim > :nth-child(2) {
+  animation-delay: 0.06s;
+}
+
+.chaveFim > :nth-child(3) {
+  animation-delay: 0.14s;
+}
+
+.chaveFim > :nth-child(4) {
+  animation-delay: 0.22s;
+}
+
+.chaveAviso {
+  width: 100%;
+  text-align: left;
+}
+
+/* ---------- a apresentação do provedor (palco navy plano, tela cheia) ---------- */
+
+.apresentacao {
+  position: fixed;
+  inset: 0;
+  z-index: var(--via-z-overlay);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 16px;
+  background: var(--via-palco);
+  color: var(--via-palco-tinta);
+  text-align: center;
+  animation: aparece 0.42s var(--via-ease-out) backwards;
+}
+
+.apresentacao[data-saindo] {
+  opacity: 0;
+  transition: opacity 0.36s var(--via-ease-snap);
+}
+
+.apresentacaoLogo {
+  display: grid;
+  place-items: center;
+  animation: marca-entra 0.72s var(--via-ease-spring) backwards;
+}
+
+.apresentacaoLogo > span {
+  box-shadow: 0 28px 60px -28px rgba(0, 0, 0, 0.7);
+}
+
+.apresentacaoNome {
+  margin: 20px 0 0;
+  font-size: var(--via-fs-destaque);
+  font-weight: var(--via-peso-forte);
+  letter-spacing: var(--via-ls-destaque);
+  animation: sobe 0.52s var(--via-ease-out) 0.22s backwards;
+}
+
+.apresentacaoSub {
+  margin: 0;
+  color: var(--via-palco-tinta-2);
+  font-size: var(--via-fs-corpo);
+  animation: sobe 0.52s var(--via-ease-out) 0.34s backwards;
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- celular ---------- */
+
+@media (max-width: 599px) {
+  .pagina {
+    gap: 24px;
+    padding: 28px 16px 64px;
+  }
+
+  .linha {
+    gap: 12px;
+    padding: 16px;
+  }
+
+  .ladrilho {
+    width: 52px;
+    height: 40px;
+  }
+
+  .painel {
+    padding: 16px 16px 20px;
+  }
+
+  .painelCab {
+    gap: 12px;
+  }
+
+  .olho {
+    padding: 20px 16px 10px;
+  }
+
+  .olhoLinha {
+    padding: 20px 6px 12px 16px;
+  }
+
+  .sucesso {
+    padding: 32px 16px 24px;
+  }
+
+  .chave {
+    gap: 20px;
+    padding: 0 16px 20px;
+  }
+
+  .chavePassos {
+    padding: 16px;
+  }
+
+  /* campo e botão empilhados, o botão na largura toda */
+  .chaveEnvio {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .chaveEnvio > button {
+    width: 100%;
+  }
+
+  .chaveStatus {
+    text-align: center;
+  }
+
+  .chaveFim {
+    padding: 32px 16px 24px;
+  }
+}
+
+/* ---------- keyframes ---------- */
+
+@keyframes tela-entra {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes aparece {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes sobe {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@keyframes marca-entra {
+  from {
+    opacity: 0;
+    transform: scale(0.72);
+  }
+}
+
+/* o cartão nasce do símbolo: o quadrado navy de 96 px no topo (raio 30%) vira o cartão branco */
+@keyframes nasce {
+  0% {
+    clip-path: inset(24px calc(50% - 48px) calc(100% - 120px) calc(50% - 48px) round 29px);
+    background-color: var(--via-tinta);
+  }
+  40% {
+    background-color: var(--via-branco);
+  }
+  100% {
+    clip-path: inset(0 0 0 0 round 28px);
+    background-color: var(--via-branco);
+  }
+}
+
+/* movimento reduzido: estado final no primeiro quadro */
+@media (prefers-reduced-motion: reduce) {
+  .secao,
+  .secao *,
+  .apresentacao,
+  .apresentacao * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

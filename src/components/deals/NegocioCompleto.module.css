@@ -1,0 +1,47 @@
+/* O negócio completo responde à própria largura (container `negocio`), não à da tela:
+   a mesma tela vive na janela do funil (uns 830 px de conteúdo em 1280) e na página.
+   As partes podem usar `@container negocio (...)` nos módulos delas. Quem embrulha diz
+   em `--negocio-topo` quanto da tela fica acima da área que rola (a janela diz o dela). */
+.negocio {
+  container-type: inline-size;
+  container-name: negocio;
+  display: grid;
+  gap: var(--via-esp-5);
+  min-width: 0;
+}
+
+.colunas {
+  display: grid;
+  gap: var(--via-esp-5);
+  min-width: 0;
+}
+
+/* Duas colunas: os dados à esquerda, as abas de trabalho à direita. Os dados ficam presos
+   no alto enquanto a aba rola: o contato segue à vista durante o trabalho. Presa, a coluna
+   mais alta que a tela esconderia o fim: ela cabe na altura visível (a tela menos o que
+   fica acima, `--negocio-topo`, e o respiro de cima e de baixo) e rola por dentro. */
+@container negocio (min-width: 780px) {
+  .colunas {
+    grid-template-columns: minmax(240px, 300px) minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .colunas > :first-child {
+    position: sticky;
+    /* No tablet a casca já tem o topo preso do celular: a coluna para logo abaixo dele.
+       Na janela (um portal fora da casca), a variável não existe e vale 0. */
+    top: calc(var(--casca-topo, 0px) + var(--via-esp-4));
+    max-height: calc(100dvh - var(--negocio-topo, var(--casca-topo, 0px)) - 2 * var(--via-esp-4));
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    scrollbar-width: thin;
+    /* A rolagem corta o que passa da caixa: o respiro (desfeito pela margem) deixa a borda
+       e a sombra dos cartões inteiras, sem mudar o lugar da coluna. */
+    padding: 4px 6px 16px;
+    margin: -4px -6px -16px;
+  }
+}
+
+.estado {
+  min-width: 0;
+}

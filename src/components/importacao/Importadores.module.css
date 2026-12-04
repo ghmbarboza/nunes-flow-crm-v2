@@ -1,0 +1,389 @@
+/* Os importadores de planilha e de outro CRM (Configurações › Importação e os Primeiros
+   passos). Cartões, campos e botões são do kit; aqui ficam a pilha, os passos, a área do
+   arquivo, a lista das colunas e as notas. */
+
+.pilha {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--via-esp-4);
+  min-width: 0;
+}
+
+/* ---------- textos ---------- */
+
+.texto,
+.nota,
+.subtitulo,
+.falta {
+  margin: 0;
+  line-height: var(--via-lh-corpo);
+}
+
+.texto {
+  color: var(--via-tinta);
+  font-size: var(--via-fs-corpo);
+}
+
+.nota {
+  color: var(--via-tinta-2);
+  font-size: var(--via-fs-apoio);
+}
+
+.meta {
+  color: var(--via-tinta-2);
+  font-size: var(--via-fs-meta);
+  line-height: var(--via-lh-ui);
+}
+
+.subtitulo {
+  color: var(--via-tinta);
+  font-size: var(--via-fs-corpo);
+  font-weight: var(--via-peso-medio);
+}
+
+.falta {
+  color: var(--via-erro);
+  font-size: var(--via-fs-apoio);
+}
+
+/* ---------- os passos ---------- */
+
+.passos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--via-esp-2) var(--via-esp-4);
+  margin: 0;
+  padding: 0;
+  color: var(--via-tinta-2);
+  font-size: var(--via-fs-meta);
+  line-height: var(--via-lh-ui);
+  list-style: none;
+}
+
+.passos li[data-atual] {
+  color: var(--via-tinta);
+  font-weight: var(--via-peso-forte);
+}
+
+/* ---------- o arquivo ---------- */
+
+/* A área de escolher o arquivo: a borda tracejada escurece no hover e ganha o anel no foco. */
+.arquivo {
+  display: grid;
+  justify-items: center;
+  gap: var(--via-esp-2);
+  padding: var(--via-esp-8) var(--via-esp-4);
+  border: 1px dashed var(--via-linha-forte);
+  border-radius: var(--via-r-item);
+  background: var(--via-branco);
+  color: var(--via-tinta);
+  font-size: var(--via-fs-corpo);
+  font-weight: var(--via-peso-medio);
+  text-align: center;
+  cursor: pointer;
+  transition:
+    border-color var(--via-tr-estado),
+    box-shadow var(--via-tr-estado);
+}
+
+.arquivo:hover {
+  border-color: var(--via-tinta-3);
+}
+
+.arquivo:focus-within {
+  border-color: var(--via-ciano-forte);
+  box-shadow: var(--via-anel);
+}
+
+.arquivo svg {
+  color: var(--via-tinta-2);
+}
+
+/* ---------- o tipo e as colunas ---------- */
+
+.tipos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--via-esp-2) var(--via-esp-3);
+}
+
+.grupo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--via-esp-2);
+}
+
+.colunas {
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--via-linha);
+  border-radius: var(--via-r-item);
+  background: var(--via-branco);
+  list-style: none;
+}
+
+.colunas > li + li {
+  border-top: 1px solid var(--via-linha);
+}
+
+.nomeDaColuna {
+  overflow: hidden;
+  color: var(--via-tinta);
+  font-size: var(--via-fs-apoio);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.exemplo {
+  overflow: hidden;
+  color: var(--via-tinta-2);
+  font-size: var(--via-fs-meta);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.destino {
+  color: var(--via-tinta-2);
+  font-size: var(--via-fs-apoio);
+}
+
+.destino[data-marcada] {
+  color: var(--via-tinta);
+}
+
+/* O "trocar": link navy com o sublinhado claro que escurece no hover; 40 px de alvo. */
+.trocar {
+  min-height: 40px;
+  padding: 0 var(--via-esp-1);
+  border: 0;
+  border-radius: var(--via-r-chip);
+  background: transparent;
+  color: var(--via-tinta);
+  font-size: var(--via-fs-meta);
+  text-decoration: underline;
+  text-decoration-color: var(--via-linha-forte);
+  text-underline-offset: 3px;
+  cursor: pointer;
+  transition: text-decoration-color var(--via-tr-estado);
+}
+
+.trocar:hover:enabled {
+  text-decoration-color: var(--via-tinta);
+}
+
+.trocar:focus-visible {
+  outline: none;
+  box-shadow: var(--via-anel);
+}
+
+.trocar:disabled {
+  color: var(--via-tinta-3);
+  cursor: not-allowed;
+}
+
+/* ---------- o de/para das etapas ---------- */
+
+.depara {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--via-esp-4);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.legenda {
+  margin-bottom: var(--via-esp-2);
+  padding: 0;
+  color: var(--via-tinta);
+  font-size: var(--via-fs-corpo);
+  font-weight: var(--via-peso-medio);
+  line-height: var(--via-lh-ui);
+}
+
+@media (min-width: 640px) {
+  .depara {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .depara > .legenda {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ---------- ações ---------- */
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--via-esp-2);
+}
+
+.fim {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--via-esp-2) var(--via-esp-3);
+  margin-left: auto;
+}
+
+.botoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--via-esp-2);
+}
+
+/* ---------- resultado ---------- */
+
+.lista {
+  display: grid;
+  gap: var(--via-esp-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.errosDaLinha {
+  display: grid;
+  gap: 2px;
+  max-height: 160px;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  color: var(--via-tinta-2);
+  font-size: var(--via-fs-meta);
+  list-style: none;
+}
+
+/* ---------- outro CRM ---------- */
+
+.contagens {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--via-esp-3);
+}
+
+@media (min-width: 640px) {
+  .contagens {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.contagem {
+  display: grid;
+  gap: 2px;
+  color: var(--via-tinta-2);
+  font-size: var(--via-fs-apoio);
+}
+
+.contagem strong {
+  color: var(--via-tinta);
+  font-weight: var(--via-peso-medio);
+}
+
+.campos {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--via-esp-4);
+}
+
+@media (min-width: 640px) {
+  .campos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .campos > .botoes {
+    grid-column: 1 / -1;
+  }
+}
+
+/* O sufixo do subdomínio, dentro da caixa do campo, à direita. */
+.sufixo {
+  flex: none;
+  padding-right: var(--via-esp-4);
+  color: var(--via-tinta-2);
+  font-size: var(--via-fs-apoio);
+}
+
+/* Link no meio da frase: navy, com o sublinhado claro que escurece no hover. */
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--via-esp-1);
+  justify-self: start;
+  color: var(--via-tinta);
+  font-size: var(--via-fs-apoio);
+  font-weight: var(--via-peso-medio);
+  text-decoration: underline;
+  text-decoration-color: var(--via-linha-forte);
+  text-underline-offset: 3px;
+  transition: text-decoration-color var(--via-tr-estado);
+}
+
+.link:hover {
+  text-decoration-color: var(--via-tinta);
+}
+
+.link:focus-visible {
+  border-radius: var(--via-r-chip);
+  outline: none;
+  box-shadow: var(--via-anel);
+}
+
+/* O link da chave dentro do apoio do topo: numa linha própria, antes da ação (no celular
+   a ação desce para baixo do topo). */
+.linhaDoLink {
+  display: block;
+  margin-top: var(--via-esp-2);
+}
+
+/* O ícone do estado da conexão no título. */
+.conectado {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--via-esp-2);
+}
+
+/* ---------- o modelo da planilha ---------- */
+
+.modeloColuna {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--via-esp-2) var(--via-esp-3);
+  border: 1px solid var(--via-linha);
+  border-radius: var(--via-r-mini);
+  background: var(--via-branco);
+  font-size: var(--via-fs-meta);
+}
+
+.modeloColuna > span:first-child {
+  color: var(--via-tinta);
+  font-weight: var(--via-peso-medio);
+}
+
+.modeloColuna > span + span {
+  overflow-wrap: anywhere;
+  color: var(--via-tinta-2);
+}
+
+.modeloRodape {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--via-esp-3);
+}
+
+/* A nota cresce até 16rem antes de o botão descer para a linha de baixo. */
+.modeloRodape > p {
+  flex: 1 1 16rem;
+  min-width: 0;
+}

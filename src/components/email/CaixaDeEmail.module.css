@@ -1,0 +1,186 @@
+/* A caixa de e-mail: a lista de conversas e a conversa aberta, dentro da ListaEDetalhe. */
+
+/* O topo da coluna da lista: quantas conversas e o Sincronizar. */
+.topoDaLista {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--via-esp-2);
+  padding: var(--via-esp-2) var(--via-esp-3) var(--via-esp-2) var(--via-esp-4);
+  border-bottom: 1px solid var(--via-linha);
+  background: var(--via-branco);
+}
+
+/* No computador a coluna rola por dentro: o topo fica preso, com o Sincronizar à mão. */
+@media (min-width: 900px) {
+  .topoDaLista {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+  }
+}
+
+.contagem {
+  margin: 0;
+  color: var(--via-tinta-2);
+  font-size: var(--via-fs-meta);
+}
+
+.lista {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Cada conversa é um botão: hover troca o fundo; a aberta fica em ciano névoa com texto navy. */
+.item {
+  display: grid;
+  gap: 2px;
+  width: 100%;
+  min-height: 44px;
+  padding: var(--via-esp-3) var(--via-esp-4);
+  border: 0;
+  border-bottom: 1px solid var(--via-linha);
+  background: transparent;
+  color: var(--via-tinta);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--via-tr-estado);
+}
+
+.item:hover {
+  background: var(--via-canvas);
+}
+
+.item[aria-current='true'] {
+  background: var(--via-ciano-nevoa);
+  box-shadow: inset 3px 0 0 var(--via-ciano-forte);
+}
+
+.item:focus-visible {
+  outline: none;
+  box-shadow: var(--via-anel-dentro);
+}
+
+.linha {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--via-esp-2);
+  min-width: 0;
+}
+
+.nome {
+  overflow: hidden;
+  font-size: var(--via-fs-apoio);
+  font-weight: var(--via-peso-medio);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.data {
+  flex: none;
+  color: var(--via-tinta-3);
+  font-size: var(--via-fs-meta);
+  white-space: nowrap;
+}
+
+.assunto {
+  overflow: hidden;
+  color: var(--via-tinta-2);
+  font-size: var(--via-fs-apoio);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.quantos {
+  color: var(--via-tinta-3);
+  font-size: var(--via-fs-meta);
+}
+
+.vazioDaLista {
+  padding: var(--via-esp-4);
+}
+
+/* Sem nada aberto, no computador: o vazio ocupa a coluna, no meio. */
+.vazioDoDetalhe {
+  display: grid;
+  flex: 1 1 auto;
+  place-items: center;
+  padding: var(--via-esp-6);
+}
+
+/* ---------- a conversa aberta ---------- */
+
+.conversa {
+  display: grid;
+  gap: var(--via-esp-4);
+  padding: var(--via-esp-5);
+}
+
+.assuntoDaConversa {
+  margin: 0;
+  color: var(--via-tinta);
+  font-size: var(--via-fs-cartao);
+  font-weight: var(--via-peso-forte);
+  line-height: var(--via-lh-cartao);
+  overflow-wrap: anywhere;
+}
+
+.email {
+  display: grid;
+  gap: var(--via-esp-3);
+  padding-top: var(--via-esp-4);
+  border-top: 1px solid var(--via-linha);
+}
+
+.cabecalhoDoEmail {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--via-esp-1) var(--via-esp-3);
+}
+
+.quem {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  margin: 0;
+  font-size: var(--via-fs-apoio);
+}
+
+.de {
+  color: var(--via-tinta);
+  font-weight: var(--via-peso-medio);
+  overflow-wrap: anywhere;
+}
+
+.para {
+  color: var(--via-tinta-2);
+  overflow-wrap: anywhere;
+}
+
+.quando {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--via-esp-2);
+  color: var(--via-tinta-3);
+  font-size: var(--via-fs-meta);
+}
+
+.semConteudo {
+  margin: 0;
+  color: var(--via-tinta-2);
+  font-size: var(--via-fs-apoio);
+  font-style: italic;
+}
+
+.carregando {
+  display: grid;
+  gap: var(--via-esp-3);
+  padding: var(--via-esp-4);
+}

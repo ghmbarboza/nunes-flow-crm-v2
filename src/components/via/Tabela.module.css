@@ -1,0 +1,312 @@
+/* A lista das telas internas. No computador é uma folha sobre o branco: sem caixa em
+   volta, só a linha fina entre os registros. Abaixo de 900 px vira lista num cartão. */
+
+/* A margem negativa alinha o texto da primeira coluna com o título da tela; a rolagem
+   lateral só aparece num notebook estreito, depois que as colunas de apoio saíram. */
+.rolagem {
+  min-width: 0;
+  margin: 0 -12px;
+  overflow-x: auto;
+}
+
+.tabela {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--via-fs-apoio);
+}
+
+.tabela th {
+  height: 40px;
+  padding: 0 12px;
+  border-bottom: 1px solid var(--via-linha);
+  color: var(--via-tinta-3);
+  font-size: 0.6875rem;
+  font-weight: var(--via-peso-forte);
+  letter-spacing: 0.06em;
+  text-align: left;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.tabela td {
+  height: 56px;
+  padding: 0 12px;
+  border-bottom: 1px solid var(--via-linha);
+  color: var(--via-tinta-2);
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.tabela [data-principal] {
+  min-width: 220px;
+  color: var(--via-tinta);
+}
+
+.tabela [data-numero] {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.tabela [data-acoes] {
+  width: 1%;
+  padding-right: 4px;
+  text-align: right;
+}
+
+/* As linhas entram em cascata, 22 ms cada, quando a lista aparece ou um filtro traz
+   registros novos. */
+.linha {
+  transition: background-color var(--via-tr-estado);
+  animation: entra var(--via-t-revelar) var(--via-ease-snap) backwards;
+  animation-delay: calc(80ms + var(--i, 0) * 22ms);
+}
+
+.linha:last-child td {
+  border-bottom: 0;
+}
+
+.clicavel {
+  cursor: pointer;
+}
+
+.clicavel:hover {
+  background: var(--via-canvas);
+}
+
+.linha[data-apagada] td {
+  color: var(--via-tinta-3);
+}
+
+/* Arrastar para mudar a ordem (só no computador): a linha que vai fica pela metade, e
+   um traço navy (a tinta do kit) marca onde ela cai. */
+.linha[data-arrastando] {
+  opacity: 0.5;
+}
+
+.linha[data-alvo='antes'] > td {
+  box-shadow: inset 0 2px 0 var(--via-tinta);
+}
+
+.linha[data-alvo='depois'] > td {
+  box-shadow: inset 0 -2px 0 var(--via-tinta);
+}
+
+/* O nome é um botão: quem usa o teclado abre a linha com Enter. */
+.abrir {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+  padding: 4px 0;
+  border: 0;
+  border-radius: var(--via-r-mini);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.abrir:focus-visible {
+  outline: none;
+  box-shadow: var(--via-anel);
+}
+
+/* O "..." aparece no hover e no foco da linha, e fica enquanto o menu está aberto.
+   No toque não há hover: ele fica sempre à vista. */
+.tabela td[data-acoes] > * {
+  opacity: 0;
+  transition: opacity var(--via-tr-estado);
+}
+
+.linha:hover td[data-acoes] > *,
+.linha:focus-within td[data-acoes] > *,
+.tabela td[data-acoes] > [data-state='open'] {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .tabela td[data-acoes] > * {
+    opacity: 1;
+  }
+}
+
+/* Num notebook as colunas de apoio saem antes de a tabela precisar rolar de lado. */
+@media (max-width: 1439px) {
+  .tabela [data-esconder='1440'] {
+    display: none;
+  }
+}
+
+@media (max-width: 1279px) {
+  .tabela [data-esconder='1280'] {
+    display: none;
+  }
+}
+
+/* ---------- celular: lista num cartão ---------- */
+
+.lista {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border-radius: var(--via-r-card);
+  background: var(--via-branco);
+  box-shadow: var(--via-sombra-card);
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 64px;
+  padding: 0 8px 0 16px;
+  border-bottom: 1px solid var(--via-linha);
+  animation: entra var(--via-t-revelar) var(--via-ease-snap) backwards;
+  animation-delay: calc(80ms + var(--i, 0) * 22ms);
+}
+
+.item:last-child {
+  border-bottom: 0;
+}
+
+.itemInicio,
+.itemAcoes {
+  display: flex;
+  flex: none;
+  align-items: center;
+}
+
+.itemAbrir,
+.itemCorpo {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 12px 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+}
+
+.itemAbrir {
+  cursor: pointer;
+  border-radius: var(--via-r-mini);
+}
+
+.itemAbrir:focus-visible {
+  outline: none;
+  box-shadow: var(--via-anel-dentro);
+}
+
+.itemTextos {
+  display: grid;
+  flex: 1 1 auto;
+  min-width: 0;
+  line-height: var(--via-lh-ui);
+}
+
+.itemTitulo {
+  overflow: hidden;
+  color: var(--via-tinta);
+  font-size: var(--via-fs-corpo);
+  font-weight: var(--via-peso-medio);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.itemDetalhe {
+  overflow: hidden;
+  color: var(--via-tinta-3);
+  font-size: var(--via-fs-meta);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.itemLado {
+  flex: none;
+  color: var(--via-tinta-2);
+  font-size: var(--via-fs-meta);
+  text-align: right;
+}
+
+.item[data-apagada] .itemTitulo {
+  color: var(--via-tinta-3);
+}
+
+/* ---------- o salvo agora há pouco ---------- */
+
+/* A linha salva acende em ciano claro e apaga em 2,4 s: a pessoa vê onde ela ficou.
+   A entrada continua na lista de animações: trocar a lista inteira faria a linha sumir e
+   entrar de novo quando o destaque sai. */
+.linhaDestaque {
+  animation-name: entra, acendeLinha;
+  animation-duration: var(--via-t-revelar), 2400ms;
+  animation-timing-function: var(--via-ease-snap), var(--via-ease-snap);
+  animation-delay: calc(80ms + var(--i, 0) * 22ms), 0ms;
+  animation-fill-mode: backwards, none;
+}
+
+@keyframes acendeLinha {
+  0%,
+  30% {
+    background-color: var(--via-ciano-claro);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+
+/* Fora da tabela (cartão do Kanban, reunião da Agenda) o brilho é um contorno por
+   dentro: não apaga o fundo do cartão e não é cortado pela coluna que rola. Vai num
+   elemento sem animação própria, que ela seria trocada por esta. */
+.destaque {
+  animation: acendeContorno 2400ms var(--via-ease-snap);
+}
+
+@keyframes acendeContorno {
+  0%,
+  30% {
+    outline: 2px solid var(--via-ciano);
+    outline-offset: -2px;
+  }
+  100% {
+    outline: 2px solid transparent;
+    outline-offset: -2px;
+  }
+}
+
+.carregando {
+  display: grid;
+  gap: 8px;
+}
+
+@keyframes entra {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .linha,
+  .item {
+    animation: none;
+  }
+
+  .linhaDestaque {
+    animation: none;
+    background-color: var(--via-ciano-nevoa);
+  }
+
+  .destaque {
+    animation: none;
+    outline: 2px solid var(--via-ciano);
+    outline-offset: -2px;
+  }
+}

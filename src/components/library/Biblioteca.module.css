@@ -1,0 +1,227 @@
+/* Configurações › Biblioteca de modelos: os filtros das categorias, a grade dos cartões dos
+   modelos e a prévia. Os cartões são o Cartao do kit; o hover é o do kit (só a sombra troca
+   pela flutuante, nada se mexe). */
+
+.pilha {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--via-esp-6);
+  min-width: 0;
+}
+
+/* As 8 categorias são chips do kit que quebram linha: todas à vista em qualquer largura,
+   sem rolar de lado (a rolagem escondia "Meus modelos" em 1280 e cinco delas em 390). */
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--via-esp-2);
+  min-width: 0;
+}
+
+.secao {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--via-esp-4);
+  min-width: 0;
+}
+
+.grade {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--via-gap-grade, var(--via-esp-4));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 640px) {
+  .grade {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .grade {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.itemDaGrade {
+  display: grid;
+  list-style: none;
+}
+
+/* O cartão do modelo: o "Ver modelo" cobre o cartão inteiro (o clique em qualquer ponto
+   abre a prévia), e o hover troca a sombra pela flutuante, como o CartaoLink do kit. */
+.modelo {
+  align-content: stretch;
+  grid-template-rows: auto 1fr auto auto;
+  gap: var(--via-esp-3);
+  transition: box-shadow var(--via-tr-toque);
+}
+
+.modelo:hover {
+  box-shadow: var(--via-sombra-flutuante);
+}
+
+/* Quem chega pelo teclado vê o mesmo cartão em destaque. */
+.modelo:focus-within {
+  box-shadow: var(--via-sombra-flutuante);
+}
+
+.modelo:active {
+  box-shadow: var(--via-sombra-card);
+}
+
+/* O CartaoLink dos meus modelos: a mesma grade do cartão do modelo. */
+.meu {
+  align-content: stretch;
+  grid-template-rows: auto 1fr auto;
+  gap: var(--via-esp-3);
+  height: 100%;
+}
+
+.topo {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--via-esp-3);
+  min-width: 0;
+}
+
+.icone {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--via-r-mini);
+  background: var(--via-canvas);
+  color: var(--via-tinta-2);
+}
+
+.titulo {
+  margin: 0;
+  padding-top: 6px;
+  color: var(--via-tinta);
+  font-size: var(--via-fs-corpo);
+  font-weight: var(--via-peso-forte);
+  line-height: var(--via-lh-cartao);
+  overflow-wrap: anywhere;
+}
+
+.descricao {
+  margin: 0;
+  color: var(--via-tinta-2);
+  font-size: var(--via-fs-apoio);
+  line-height: var(--via-lh-corpo);
+}
+
+.meta {
+  margin: 0;
+  color: var(--via-tinta-3);
+  font-size: var(--via-fs-meta);
+  line-height: var(--via-lh-ui);
+}
+
+.abrir {
+  justify-self: start;
+}
+
+/* O alvo do clique é o cartão inteiro; o foco continua no botão. */
+.abrir::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--via-r-card);
+}
+
+/* ---------- prévia ---------- */
+
+.previa {
+  display: grid;
+  gap: var(--via-esp-4);
+  max-height: 52dvh;
+  overflow-y: auto;
+  padding-right: var(--via-esp-1);
+}
+
+.etapas {
+  display: grid;
+  gap: var(--via-esp-3);
+}
+
+.etapa {
+  display: grid;
+  gap: var(--via-esp-1);
+  padding-top: var(--via-esp-3);
+  border-top: 1px solid var(--via-linha);
+}
+
+.etapa:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.etapaTitulo {
+  margin: 0;
+  color: var(--via-tinta);
+  font-size: var(--via-fs-apoio);
+  font-weight: var(--via-peso-forte);
+  line-height: var(--via-lh-ui);
+}
+
+.corpo {
+  margin: 0;
+  color: var(--via-tinta);
+  font-size: var(--via-fs-apoio);
+  line-height: var(--via-lh-corpo);
+  white-space: pre-wrap;
+}
+
+.rotuloDoAssunto {
+  color: var(--via-tinta-2);
+}
+
+/* "Ver completo": texto navy sublinhado, com retorno no hover e o anel do kit no foco. */
+.verMais {
+  justify-self: start;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--via-tinta);
+  font-size: var(--via-fs-meta);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+  transition: color var(--via-tr-estado);
+}
+
+.verMais:hover {
+  color: var(--via-navy-2);
+  text-decoration-thickness: 2px;
+}
+
+.verMais:focus-visible {
+  outline: none;
+  border-radius: var(--via-r-mini);
+  box-shadow: var(--via-anel);
+}
+
+.lista {
+  margin: 0;
+  padding-left: var(--via-esp-5);
+  color: var(--via-tinta);
+  font-size: var(--via-fs-apoio);
+  line-height: var(--via-lh-corpo);
+  list-style: disc;
+}
+
+.rodape {
+  gap: var(--via-esp-2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modelo {
+    transition: none;
+  }
+}

@@ -1,0 +1,22 @@
+/* O cartão do Kanban com o retorno do kit (como `Cartao[data-interativo]`): o hover só
+   troca a sombra, e o foco usa o anel. O brilho do destaque é outline: não briga com
+   a sombra. */
+
+.cartao {
+  transition: box-shadow var(--via-tr-toque), opacity var(--via-tr-toque);
+}
+
+.cartao:hover {
+  box-shadow: var(--via-sombra-flutuante);
+}
+
+.cartao:focus-visible {
+  outline: 2px solid transparent;
+  box-shadow: var(--via-anel), var(--via-sombra-flutuante);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cartao {
+    transition: none;
+  }
+}

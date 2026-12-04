@@ -1,0 +1,116 @@
+/* As células da lista de contatos. A forma da lista (linha fina, hover, celular) é da
+   Tabela do kit: aqui só o que é do contato. */
+
+/* Pessoa: avatar, nome em navy e o e-mail embaixo, em cinza. */
+.pessoa {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.pessoaTexto {
+  display: grid;
+  min-width: 0;
+  line-height: var(--via-lh-ui);
+}
+
+.nome {
+  overflow: hidden;
+  color: var(--via-tinta);
+  font-size: var(--via-fs-corpo);
+  font-weight: var(--via-peso-medio);
+  text-overflow: ellipsis;
+}
+
+.email {
+  overflow: hidden;
+  color: var(--via-tinta-3);
+  font-size: var(--via-fs-meta);
+  text-overflow: ellipsis;
+}
+
+.vazio {
+  color: var(--via-tinta-3);
+}
+
+/* Pontuação: o número e uma barra fina, para achar os mais quentes de relance. */
+.pontuacao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  color: var(--via-tinta);
+}
+
+.pontuacaoTrilho {
+  width: 44px;
+  height: 4px;
+  overflow: hidden;
+  border-radius: var(--via-r-pilula);
+  background: var(--via-linha);
+}
+
+.pontuacaoBarra {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--via-ciano-forte);
+}
+
+/* Tag: ponto com a cor da tag e o nome em navy, sem pílula saturada. */
+.tags {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 140px;
+  padding: 2px 10px 2px 8px;
+  border-radius: var(--via-r-pilula);
+  background: var(--via-canvas);
+  color: var(--via-tinta);
+  font-size: var(--via-fs-meta);
+  line-height: 1.6;
+}
+
+.tagNome {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tagPonto {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.mais {
+  color: var(--via-tinta-3);
+  font-size: var(--via-fs-meta);
+}
+
+/* No celular, na ordem por pontuação: o e-mail encolhe, os pontos não. */
+.detalheComPontos {
+  display: flex;
+  min-width: 0;
+}
+
+.detalheEmail {
+  overflow: hidden;
+  min-width: 0;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.detalhePontos {
+  flex: none;
+  white-space: pre;
+  font-variant-numeric: tabular-nums;
+}

@@ -1,0 +1,322 @@
+/* O tour da plataforma: moldura, guia (o rosto da assistente, 44 px) e balão.
+   Tudo fixo na janela: as posições vêm da medida do DOM (TourDaPlataforma). */
+
+.raiz {
+  display: contents;
+}
+
+/* ---------- moldura ---------- */
+
+.moldura {
+  position: fixed;
+  z-index: 68;
+  border-radius: 20px;
+  box-shadow:
+    0 0 0 2px var(--via-ciano-forte),
+    0 0 0 6px color-mix(in srgb, var(--via-ciano) 18%, transparent);
+  pointer-events: none;
+  transition:
+    left 0.76s var(--via-ease-travessia),
+    top 0.76s var(--via-ease-travessia),
+    width 0.76s var(--via-ease-travessia),
+    height 0.76s var(--via-ease-travessia),
+    opacity 0.45s var(--via-ease-out);
+  animation: aparece 0.5s var(--via-ease-out) 0.6s backwards;
+}
+
+.sumir {
+  opacity: 0;
+}
+
+/* ---------- guia ----------
+   Na viagem o guia só desliza, sem esticar no eixo do movimento: um rosto amassado
+   não fica bem. */
+
+.guia {
+  position: fixed;
+  z-index: 70;
+  width: 44px;
+  height: 44px;
+  transition:
+    left 0.76s var(--via-ease-travessia),
+    top 0.76s var(--via-ease-travessia),
+    opacity 240ms var(--via-ease-out);
+}
+
+/* Na chegada, o guia espera escondido enquanto o símbolo voa até ele. Quando o símbolo
+   pousa, os dois cruzam como no onboarding: ele desvanece e o rosto entra em 240 ms.
+   Esconder é na hora; aparecer segue a transição do .guia. */
+.oculto {
+  visibility: hidden;
+  opacity: 0;
+  transition: none;
+}
+
+.oculto .ponto {
+  pointer-events: none;
+}
+
+.wrap {
+  width: 100%;
+  height: 100%;
+}
+
+/* O rosto num botão redondo, com o mesmo fundo, o mesmo anel branco e a mesma sombra
+   do botão do canto (Assistente.module.css), sempre: na casa, a troca pelo canto não
+   pisca; na viagem, o anel o separa do menu navy e a sombra, do conteúdo branco. */
+.ponto {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--via-branco);
+  box-shadow: 0 0 0 2px var(--via-branco), var(--via-sombra-flutuante);
+  cursor: pointer;
+  transition:
+    transform 0.8s var(--via-ease-travessia),
+    box-shadow var(--via-tr-estado);
+}
+
+.ponto:hover {
+  box-shadow: 0 0 0 2px var(--via-branco), var(--via-sombra-flutuante), 0 10px 24px -10px rgba(10, 31, 59, 0.35);
+}
+
+.ponto:active {
+  box-shadow: 0 0 0 2px var(--via-branco), var(--via-sombra-card);
+}
+
+/* O contorno transparente fica só no foco, como no canto: no alto contraste do Windows
+   ele ganha a cor do sistema e marca o foco. No guia parado, ele ficaria sempre à vista. */
+.ponto:focus-visible {
+  outline: 2px solid transparent;
+  box-shadow: var(--via-anel), var(--via-sombra-flutuante), 0 10px 24px -10px rgba(10, 31, 59, 0.35);
+}
+
+/* O anel do onboarding (src/index.css) pulsa 3 vezes a cada parada, menos de 5 s, e não
+   sem parar: depois da 3ª volta ele fica apagado. Na viagem `fala` desliga e o anel
+   sai; na parada seguinte ele recomeça. */
+.ponto :global(.via-conversa-avatar-pulso)::before {
+  animation-iteration-count: 3;
+  animation-fill-mode: forwards;
+}
+
+/* Em casa (o canto) o guia tem o tamanho do botão do canto: 44 × 1,1818 = 52.
+   No celular ele mora sempre na casa (acima do dock). */
+.casa .ponto,
+.celular .ponto {
+  transform: scale(1.1818);
+}
+
+/* ---------- balão ---------- */
+
+.balao {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: min(21rem, calc(100vw - 2rem));
+  padding: 16px 18px 14px;
+  border-radius: 12px;
+  background: var(--via-branco);
+  color: var(--via-tinta);
+  box-shadow: inset 0 0 0 1px var(--via-linha), var(--via-sombra-flutuante);
+  transition:
+    opacity 0.32s var(--via-ease-out) 0.04s,
+    transform 0.45s var(--via-ease-out) 0.04s,
+    visibility 0s;
+}
+
+/* a seta: um quadrado girado, com a linha só nos dois lados de fora */
+.balao::before {
+  content: '';
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  background: var(--via-branco);
+  transform: rotate(45deg);
+}
+
+.direita {
+  left: 56px;
+  top: var(--balao-y, -10px);
+}
+
+.direita::before {
+  left: -6px;
+  top: var(--seta-y, 26px);
+  box-shadow: -1px 1px 0 var(--via-linha);
+}
+
+.esquerda {
+  right: 56px;
+  top: var(--balao-y, -10px);
+}
+
+.esquerda::before {
+  right: -6px;
+  top: var(--seta-y, 26px);
+  box-shadow: 1px -1px 0 var(--via-linha);
+}
+
+.fim {
+  left: 50%;
+  top: 60px;
+  width: min(24rem, calc(100vw - 2rem));
+  transform: translateX(-50%);
+}
+
+.fim::before {
+  left: calc(50% - 6px);
+  top: -6px;
+  box-shadow: -1px -1px 0 var(--via-linha);
+}
+
+/* celular: fixo acima do guia (balão em bottom 168), de margem a margem; o JS diz
+   quanto voltar até a margem esquerda (o guia mora no canto direito) */
+.noCelular {
+  left: var(--balao-x-celular, -4px);
+  bottom: 64px;
+  width: var(--balao-largura-celular, calc(100vw - 32px));
+}
+
+.noCelular::before {
+  display: none;
+}
+
+.noCelular[data-seta]::before {
+  display: block;
+  left: calc(var(--seta-x, 26px) - 6px);
+  bottom: -6px;
+  box-shadow: 1px 1px 0 var(--via-linha);
+}
+
+/* A seta do celular aponta para o item do dock, que fica abaixo do guia: ela sai da
+   borda de baixo do balão. Fica atrás do guia quando o item está à direita. */
+
+/* Escondido de verdade (sem foco, fora da árvore de acessibilidade) depois de sumir. */
+.balaoOculto {
+  visibility: hidden;
+  opacity: 0;
+  transform: translateX(-8px);
+  pointer-events: none;
+  transition:
+    opacity 0.14s var(--via-ease-snap),
+    transform 0.14s var(--via-ease-snap),
+    visibility 0s linear 0.14s;
+}
+
+.esquerda.balaoOculto {
+  transform: translateX(8px);
+}
+
+.fim.balaoOculto {
+  transform: translateX(-50%) translateY(-8px);
+}
+
+.noCelular.balaoOculto {
+  transform: translateY(8px);
+}
+
+.rotulo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: var(--via-tinta);
+  font-size: var(--via-fs-apoio);
+  font-weight: 600;
+  letter-spacing: var(--via-ls-rotulo);
+  line-height: 1.4;
+}
+
+/* o ponto ciano antes do rótulo (o ciano é detalhe, nunca texto) */
+.rotulo::before {
+  content: '';
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--via-ciano);
+}
+
+.texto {
+  margin: 0;
+  color: var(--via-tinta);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.fim .texto {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.012em;
+}
+
+/* A contagem à esquerda e os botões à direita. Com "Pular tour", "Voltar" e "Próximo"
+   o balão de 336 px não comporta tudo numa linha: a linha quebra (o par Voltar e
+   Próximo desce inteiro, alinhado à direita) em vez de apertar o texto dos botões. */
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px 4px;
+  margin-top: 4px;
+}
+
+.botoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+}
+
+/* a margem automática prende a contagem à esquerda; os botões ficam juntos à direita,
+   na mesma linha dela ou na de baixo (justify-content: flex-end) */
+.conta {
+  margin-right: auto;
+  padding-right: 8px;
+  color: var(--via-tinta-3);
+  font-family: var(--via-fonte-mono);
+  font-size: var(--via-fs-meta);
+  font-variant-numeric: tabular-nums;
+}
+
+/* No celular, o item do dock da parada ganha o contorno no lugar da moldura. */
+:global([data-tour-realce]) {
+  outline: 2px solid var(--via-ciano-forte);
+  outline-offset: 2px;
+}
+
+/* ---------- movimento reduzido: sem viagem, só troca de posição ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .moldura,
+  .guia,
+  .ponto,
+  .balao,
+  .balaoOculto {
+    transition: none;
+    animation: none;
+  }
+
+  /* Sem o pulso, o anel ficaria parado a parada inteira, como uma borda: no guia, ele
+     não aparece (o balão já diz que ela está falando). */
+  .ponto :global(.via-conversa-avatar-pulso)::before {
+    display: none;
+  }
+}
+
+/* ---------- keyframes ---------- */
+
+@keyframes aparece {
+  from {
+    opacity: 0;
+  }
+}

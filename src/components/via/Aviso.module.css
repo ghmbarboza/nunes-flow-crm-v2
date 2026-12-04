@@ -1,0 +1,115 @@
+.aviso {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--via-esp-3);
+  padding: var(--via-esp-3) var(--via-esp-4);
+  border-radius: var(--via-r-item);
+  color: var(--via-tinta);
+  font-family: var(--via-fonte);
+  font-size: var(--via-fs-apoio);
+  line-height: var(--via-lh-ui);
+  letter-spacing: var(--via-ls-corpo);
+}
+
+.aviso[data-compacto] {
+  align-items: center;
+  gap: var(--via-esp-2);
+  padding: var(--via-esp-2) var(--via-esp-3);
+}
+
+.aviso[data-tom='info'] {
+  background: var(--via-ciano-nevoa);
+}
+
+.aviso[data-tom='atencao'] {
+  background: var(--via-areia);
+}
+
+.aviso[data-tom='erro'] {
+  background: var(--via-erro-claro);
+}
+
+.aviso[data-tom='sucesso'] {
+  background: var(--via-menta);
+}
+
+.icone {
+  display: grid;
+  flex: none;
+  margin-top: 1px;
+}
+
+.aviso[data-compacto] .icone {
+  margin-top: 0;
+}
+
+/* Info: ícone navy, como todo o resto que precisa ser lido. */
+.aviso[data-tom='info'] .icone {
+  color: var(--via-tinta);
+}
+
+.aviso[data-tom='atencao'] .icone {
+  color: var(--via-atencao);
+}
+
+.aviso[data-tom='erro'] .icone {
+  color: var(--via-erro);
+}
+
+.aviso[data-tom='sucesso'] .icone {
+  color: var(--via-sucesso);
+}
+
+.texto {
+  display: grid;
+  flex: 1 1 16rem;
+  gap: 2px;
+  min-width: 0;
+}
+
+.titulo {
+  font-weight: var(--via-peso-forte);
+}
+
+/* A ação fica à direita quando cabe e desce para baixo do texto quando não cabe. */
+.acao {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--via-esp-2);
+  align-self: center;
+}
+
+.fechar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--via-controle-compacto);
+  height: var(--via-controle-compacto);
+  margin: calc(var(--via-esp-2) * -1) calc(var(--via-esp-2) * -1) calc(var(--via-esp-2) * -1) 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--via-tinta-2);
+  cursor: pointer;
+  transition:
+    background-color var(--via-tr-estado),
+    color var(--via-tr-estado);
+}
+
+.fechar:hover {
+  background: color-mix(in srgb, var(--via-tinta) 6%, transparent);
+  color: var(--via-tinta);
+}
+
+.fechar:focus-visible {
+  outline: 2px solid transparent;
+  box-shadow: var(--via-anel);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fechar {
+    transition: none;
+  }
+}

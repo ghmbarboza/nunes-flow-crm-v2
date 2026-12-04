@@ -1,0 +1,235 @@
+/* =============================================================================
+   "Qual escolher?": o link na linha do olho do Canal e a janela que compara as
+   três formas de ligar. Só tokens --via-*; o ciano nunca é texto.
+   ============================================================================= */
+
+/* ---------- o link ---------- */
+
+/* Parece link (texto navy, sublinha no hover e no foco), mas abre uma janela: é botão.
+   A altura de 44 px é o alvo de toque. */
+.gatilho {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: var(--via-r-chip);
+  background: none;
+  color: var(--via-tinta);
+  font: inherit;
+  font-size: var(--via-fs-apoio);
+  font-weight: var(--via-peso-medio);
+  line-height: 1.2;
+  text-decoration: none;
+  text-underline-offset: 4px;
+  cursor: pointer;
+  outline: 2px solid transparent;
+}
+
+.gatilho svg {
+  flex: none;
+}
+
+.gatilho:hover,
+.gatilho:focus-visible {
+  text-decoration: underline;
+}
+
+.gatilho:focus-visible {
+  box-shadow: var(--via-anel);
+}
+
+/* ---------- a janela ---------- */
+
+.janela {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: min(960px, calc(100% - 32px));
+  max-height: calc(100dvh - 32px);
+  padding: 24px;
+  /* Só a área das formas rola: o título e o "Fechar" ficam sempre à vista. */
+  overflow: hidden;
+  border-radius: var(--via-r-painel);
+  background: var(--via-branco);
+  color: var(--via-tinta);
+  box-shadow: var(--via-sombra-flutuante);
+  transform: translate(-50%, -50%);
+  outline: none;
+}
+
+.janela[data-state='open'] {
+  animation: entra 0.24s var(--via-ease-out);
+}
+
+.cab {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.titulo {
+  margin: 0;
+  font-size: var(--via-fs-secao);
+  font-weight: var(--via-peso-forte);
+  line-height: var(--via-lh-titulo);
+  letter-spacing: var(--via-ls-secao);
+}
+
+.descricao {
+  max-width: 60ch;
+  margin: 0;
+  color: var(--via-tinta-2);
+  font-size: var(--via-fs-corpo);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.rolagem {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  outline: none;
+}
+
+/* O foco que chega ao abrir não pinta anel; pelo teclado, a área mostra que está focada. */
+.rolagem:focus-visible {
+  border-radius: var(--via-r-card);
+  box-shadow: 0 0 0 2px var(--via-ciano-forte);
+}
+
+/* Três colunas; cada cartão ocupa 5 linhas (cabeçalho + 4 perguntas) e as herda da
+   grade (subgrid): a mesma pergunta fica na mesma altura nos três cartões. */
+.grade {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* cartão dentro da janela: tom canvas, sem sombra */
+.forma {
+  display: grid;
+  grid-row: span 5;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+  min-width: 0;
+  padding: 16px;
+  border-radius: var(--via-r-card);
+  background: var(--via-canvas);
+}
+
+.formaCab {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding-bottom: 12px;
+}
+
+.formaTitulo {
+  margin: 0;
+  font-size: var(--via-fs-cartao);
+  font-weight: var(--via-peso-forte);
+  line-height: 1.35;
+  letter-spacing: var(--via-ls-cartao);
+  text-wrap: balance;
+}
+
+.selos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+}
+
+.perguntas {
+  display: grid;
+  grid-row: span 4;
+  grid-template-rows: subgrid;
+  margin: 0;
+}
+
+.pergunta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 0;
+  border-top: 1px solid var(--via-linha);
+}
+
+.pergunta:last-child {
+  padding-bottom: 0;
+}
+
+.pergunta dt {
+  color: var(--via-tinta-3);
+  font-size: var(--via-fs-meta);
+  font-weight: var(--via-peso-medio);
+  letter-spacing: var(--via-ls-rotulo);
+  line-height: 1.4;
+}
+
+.pergunta dd {
+  margin: 0;
+  color: var(--via-tinta);
+  font-size: var(--via-fs-apoio);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.rodape {
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* ---------- até 760 px: uma forma embaixo da outra (as três colunas ficavam estreitas) ---------- */
+
+@media (max-width: 760px) {
+  .janela {
+    gap: 16px;
+    padding: 24px 16px 16px;
+  }
+
+  .grade {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .forma,
+  .perguntas {
+    display: flex;
+    flex-direction: column;
+    grid-row: auto;
+  }
+
+  .forma {
+    padding: 16px;
+  }
+
+  /* o botão na largura toda, fácil de alcançar com o polegar */
+  .rodape > * {
+    width: 100%;
+  }
+}
+
+@keyframes entra {
+  from {
+    opacity: 0;
+    transform: translate(-50%, calc(-50% + 8px));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .janela[data-state='open'] {
+    animation: none;
+  }
+}

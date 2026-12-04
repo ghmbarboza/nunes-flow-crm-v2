@@ -1,0 +1,190 @@
+/* =============================================================================
+   A conversa de conectar o sistema: a página em tela cheia (como o onboarding),
+   a faixa do passo no cabeçalho do chat ("Passo X de 5", a barra de etapas e
+   "Precisa de ajuda?") e o menu de ajuda. Texto principal em 18 px, o resto
+   em 16 px no mínimo, botões com 56 px, nada que dependa de passar o mouse.
+   ============================================================================= */
+
+.pagina {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--via-canvas);
+  color: var(--via-tinta);
+  overflow-x: clip;
+}
+
+.topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 32px;
+  border-bottom: 1px solid var(--via-linha);
+  background: var(--via-branco);
+}
+
+.palco {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: stretch;
+  min-width: 0;
+}
+
+/* Todo botão desta tela tem 56 px de altura e texto de 16 px. */
+.botao[data-variante][data-tamanho] {
+  min-height: 56px;
+  padding-inline: 20px;
+  font-size: 1rem;
+}
+
+.topo .botao {
+  white-space: nowrap;
+}
+
+/* ---------- a faixa do passo, no cabeçalho do chat ---------- */
+
+.faixa {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.faixaLinha {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+
+.passo {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--via-tinta);
+}
+
+.passoSep,
+.passoRotulo {
+  font-weight: 400;
+  color: var(--via-tinta-2);
+}
+
+.barra {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.barra li {
+  height: 8px;
+  border-radius: 4px;
+  background: var(--via-linha);
+  transition: background-color var(--via-t-estado) var(--via-ease-assentar);
+}
+
+.barra li[data-situacao="feito"] {
+  background: var(--via-ciano-forte);
+}
+
+.barra li[data-situacao="atual"] {
+  background: var(--via-tinta);
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- o menu "Precisa de ajuda?" ---------- */
+
+.menu {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  border: 1px solid var(--via-linha);
+  border-radius: var(--via-r-item);
+  background: var(--via-canvas);
+  animation: menu-entra var(--via-t-estado) var(--via-ease-assentar) backwards;
+}
+
+.menu .botao {
+  justify-content: flex-start;
+  width: 100%;
+  text-align: left;
+  white-space: normal;
+}
+
+.horario {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--via-tinta-2);
+}
+
+@keyframes menu-entra {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+/* ---------- celular ---------- */
+
+@media (max-width: 720px) {
+  .topo {
+    padding: 4px 8px 4px 16px;
+  }
+
+  .topo .botao[data-variante][data-tamanho] {
+    padding-inline: 12px;
+  }
+}
+
+/* No celular, "Passo X de 5" e "Precisa de ajuda?" dividem a mesma linha; o nome
+   do passo desce para baixo do número, e a faixa fica mais curta. */
+@media (max-width: 599px) {
+  .faixa {
+    gap: 8px;
+  }
+
+  .faixaLinha {
+    flex-wrap: nowrap;
+  }
+
+  .passoSep {
+    display: none;
+  }
+
+  .passoRotulo {
+    display: block;
+  }
+
+  .faixaLinha .botao[data-variante][data-tamanho] {
+    flex-shrink: 0;
+    padding-inline: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu {
+    animation: none;
+  }
+
+  .barra li {
+    transition: none;
+  }
+}

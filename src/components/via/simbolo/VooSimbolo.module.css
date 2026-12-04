@@ -1,0 +1,83 @@
+/* O símbolo em trânsito entre telas (o mesmo quadrado arredondado do Simbolo). `[data-voo-simbolo]` dá peso para esta
+   `transition` vencer a do `.simbolo` do Simbolo. As durações vêm no style (o voo
+   comum é 840 ms, o longo 950 ms; pousar é 0 ms). */
+
+.voo[data-voo-simbolo] {
+  position: fixed;
+  z-index: var(--via-z-voo);
+  /* `translate`, não `transform`: o pulso do check anima `scale` e não desloca o viajante. */
+  translate: -50% -50%;
+  pointer-events: none;
+  box-shadow: 0 22px 36px -22px color-mix(in srgb, var(--via-tinta) 60%, transparent);
+  transition-property: left, top, width, height, background-color, border-radius, opacity;
+  transition-timing-function:
+    var(--via-ease-travessia), var(--via-ease-travessia), var(--via-ease-travessia), var(--via-ease-travessia),
+    var(--via-ease-out), var(--via-ease-travessia), var(--via-ease-out);
+}
+
+/* Passagem do login: a sombra do símbolo que sobe chega aos poucos, sem tranco na
+   troca com o símbolo do cartão. Só nela: o voo comum mostra a sombra direto. */
+.voo[data-voo-simbolo][data-metamorfose] {
+  animation: sombra-entra 0.5s var(--via-ease-out) backwards;
+}
+
+.voo[data-voo-simbolo].some {
+  opacity: 0;
+}
+
+/* "Preparando o seu espaço": o texto que acompanha o símbolo. */
+.legenda {
+  position: fixed;
+  z-index: var(--via-z-voo);
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--via-esp-1);
+  width: min(24rem, calc(100vw - 32px));
+  text-align: center;
+  pointer-events: none;
+  transition-property: left, top, opacity;
+  transition-timing-function: var(--via-ease-travessia), var(--via-ease-travessia), var(--via-ease-snap);
+  animation: entra 0.45s var(--via-ease-out) 0.2s backwards;
+}
+
+.legenda b {
+  color: var(--via-tinta);
+  font-size: var(--via-fs-cartao);
+  font-weight: var(--via-peso-forte);
+  line-height: var(--via-lh-cartao);
+  letter-spacing: var(--via-ls-cartao);
+}
+
+.legenda span {
+  color: var(--via-tinta-2);
+  font-size: var(--via-fs-apoio);
+  line-height: 1.45;
+}
+
+.legenda.sai {
+  opacity: 0;
+}
+
+@keyframes entra {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 6px);
+  }
+}
+
+@keyframes sombra-entra {
+  from {
+    box-shadow: 0 22px 36px -22px transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .voo[data-voo-simbolo],
+  .voo[data-voo-simbolo][data-metamorfose],
+  .legenda {
+    transition-duration: 1ms !important;
+    animation: none;
+  }
+}

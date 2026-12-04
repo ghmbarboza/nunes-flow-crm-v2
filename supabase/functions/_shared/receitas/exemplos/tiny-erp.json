@@ -1,0 +1,67 @@
+{
+  "versao": 1,
+  "nome": "Tiny ERP · cliente e pedido quando o negócio é ganho",
+  "base_url": "https://api.tiny.com.br/api2",
+  "auth": { "tipo": "api_key", "em": "query", "nome": "token", "segredo": "tiny" },
+  "limites": { "timeout_ms": 15000 },
+  "eventos": {
+    "deal.won": [
+      {
+        "id": "buscar_cliente",
+        "metodo": "POST",
+        "url": "/contatos.pesquisa.php",
+        "corpo_formato": "form",
+        "corpo": {
+          "formato": "json",
+          "pesquisa": "= $padrao($documento(evento.data.contact.document), evento.data.contact.email)"
+        },
+        "captura": {
+          "cliente_id": "= resposta.retorno.status = 'OK' ? resposta.retorno.contatos[0].contato.id : null"
+        },
+        "tratar": { "404": "continuar" }
+      },
+      {
+        "id": "incluir_cliente",
+        "metodo": "POST",
+        "url": "/contato.incluir.php",
+        "corpo_formato": "form",
+        "quando": "= $not($exists(ctx.cliente_id))",
+        "corpo": {
+          "formato": "json",
+          "contato": "= $string({ 'contatos': [ { 'contato': { 'sequencia': 1, 'nome': evento.data.contact.name, 'tipo_pessoa': $length($documento(evento.data.contact.document)) = 14 ? 'J' : 'F', 'cpf_cnpj': $documento(evento.data.contact.document), 'email': evento.data.contact.email, 'fone': $telefone(evento.data.contact.whatsapp), 'situacao': 'A' } } ] })"
+        },
+        "captura": {
+          "cliente_id": "= resposta.retorno.registros[0].registro.id"
+        }
+      },
+      {
+        "id": "incluir_pedido",
+        "metodo": "POST",
+        "url": "/pedido.incluir.php",
+        "corpo_formato": "form",
+        "corpo": {
+          "formato": "json",
+          "pedido": "= $string({ 'pedido': { 'data_pedido': $dataBR(evento.occurred_at), 'cliente': { 'codigo': ctx.cliente_id, 'nome': evento.data.contact.name }, 'itens': $map(evento.data.deal.products, function($p) { { 'item': { 'codigo': $p.sku, 'descricao': $p.name, 'unidade': 'UN', 'quantidade': $p.quantity, 'valor_unitario': $p.unit_price } } })[], 'obs': 'FlowCRM · negócio ' & evento.data.deal.id & ' · ' & evento.data.deal.title } })"
+        },
+        "captura": {
+          "pedido_id": "= resposta.retorno.registros[0].registro.id",
+          "pedido_numero": "= resposta.retorno.registros[0].registro.numero"
+        }
+      }
+    ]
+  },
+  "teste": {
+    "evento": "deal.won",
+    "data": {
+      "deal": {
+        "id": "teste-1", "title": "Pedido de teste do FlowCRM", "value": 250, "status": "won",
+        "stage": { "id": "s9", "name": "Fechamento" },
+        "products": [ { "sku": "TESTE-001", "name": "Produto de teste", "quantity": 1, "unit_price": 250 } ]
+      },
+      "contact": {
+        "id": "c1", "name": "Cliente de Teste FlowCRM", "email": "teste@flowcrm.exemplo", "whatsapp": "5511999998888",
+        "document": "12345678000195", "company": { "name": "Empresa de Teste" }
+      }
+    }
+  }
+}

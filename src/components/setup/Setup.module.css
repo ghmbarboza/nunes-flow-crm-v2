@@ -1,0 +1,60 @@
+/* =============================================================================
+   A página do onboarding: canvas plano, a barra de etapas presa no topo e o palco
+   onde cada fase se centraliza (a largura é dela).
+   ============================================================================= */
+
+.pagina {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--via-canvas);
+}
+
+.palco {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+}
+
+/* uma fase por vez; a que entra aparece de leve (só opacidade) */
+.fase {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  animation: fase-entra var(--via-t-revelar) var(--via-ease-out) backwards;
+}
+
+/* foco de reserva na troca de fase (o título ainda não apareceu): sem anel na fase inteira */
+.fase:focus {
+  outline: none;
+}
+
+:where(.fase) > * {
+  width: 100%;
+  max-width: 100%;
+}
+
+.espera {
+  margin: auto;
+  padding: 2rem 1rem;
+  color: var(--via-tinta-3);
+  font-size: var(--via-fs-apoio);
+}
+
+@keyframes fase-entra {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fase {
+    animation: none;
+  }
+}

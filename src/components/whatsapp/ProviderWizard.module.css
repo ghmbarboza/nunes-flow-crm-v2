@@ -1,0 +1,376 @@
+/* O assistente "Configurar WhatsApp": o topo com os passos, os cartões de escolha
+   do provedor e a tela final. Aparece em Conversas (sem número) e em Configurações ›
+   Canais. Lê só os tokens --via-*: dentro da plataforma a casca já troca a sombra do
+   card pela linha fina e os controles para 40 px no computador. */
+
+.raiz {
+  display: grid;
+  gap: var(--via-esp-8);
+  width: 100%;
+  max-width: 48rem;
+  min-width: 0;
+  margin-inline: auto;
+}
+
+/* ---------- topo ---------- */
+
+.topo {
+  display: grid;
+  justify-items: center;
+  gap: var(--via-esp-4);
+  text-align: center;
+}
+
+.icone {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--via-ciano-claro);
+  color: var(--via-tinta);
+}
+
+.titulos {
+  display: grid;
+  gap: var(--via-esp-1);
+}
+
+.titulo {
+  margin: 0;
+  color: var(--via-tinta);
+  font-size: var(--via-fs-destaque);
+  font-weight: var(--via-peso-forte);
+  line-height: var(--via-lh-titulo);
+  letter-spacing: var(--via-ls-destaque);
+  text-wrap: balance;
+}
+
+.frase {
+  margin: 0;
+  color: var(--via-tinta-2);
+  font-size: var(--via-fs-apoio);
+  line-height: var(--via-lh-ui);
+  text-wrap: pretty;
+}
+
+/* Os passos 1-2-3. Quebram linha antes de sair da tela em 390 px. */
+.passos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--via-esp-2) var(--via-esp-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.passo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--via-esp-2);
+  color: var(--via-tinta-3);
+  font-size: var(--via-fs-apoio);
+  font-weight: var(--via-peso-medio);
+  line-height: var(--via-lh-ui);
+}
+
+.marca {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--via-canvas);
+  color: var(--via-tinta-3);
+  font-family: var(--via-fonte-mono);
+  font-size: var(--via-fs-meta);
+  font-weight: var(--via-peso-forte);
+  font-variant-numeric: tabular-nums;
+}
+
+/* O atual é o mais forte da linha: marca navy e rótulo navy em negrito. */
+.passo[data-estado='atual'] {
+  color: var(--via-tinta);
+  font-weight: var(--via-peso-forte);
+}
+
+.passo[data-estado='atual'] .marca {
+  background: var(--via-tinta);
+  color: var(--via-tinta-inversa);
+}
+
+/* Feito: o check verde no fundo menta, como o passo do CartaoTopo. */
+.passo[data-estado='feito'] {
+  color: var(--via-tinta);
+}
+
+.passo[data-estado='feito'] .marca {
+  background: var(--via-menta);
+  color: var(--via-sucesso);
+}
+
+.traco {
+  flex: none;
+  width: clamp(12px, 4vw, 32px);
+  height: 1px;
+  background: var(--via-linha-forte);
+}
+
+.oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- escolha do provedor ---------- */
+
+/* "Como você quer conectar o WhatsApp?" com o "Qual escolher?" à direita. */
+.olhoLinha {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--via-esp-2) var(--via-esp-4);
+}
+
+.olho {
+  margin: 0;
+  color: var(--via-tinta);
+  font-size: var(--via-fs-cartao);
+  font-weight: var(--via-peso-forte);
+  line-height: var(--via-lh-cartao);
+}
+
+.opcoes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: var(--via-esp-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.opcoes > li {
+  display: grid;
+  min-width: 0;
+}
+
+/* O cartão inteiro é o botão. Como o `Cartao` interativo do kit: no hover só a sombra
+   cresce (nada se mexe); o foco por teclado soma o anel à sombra. */
+.opcao {
+  display: flex;
+  flex-direction: column;
+  gap: var(--via-esp-3);
+  min-width: 0;
+  padding: var(--via-pad-card-compacto);
+  border: 0;
+  border-radius: var(--via-r-card);
+  background: var(--via-branco);
+  box-shadow: var(--via-sombra-card);
+  color: var(--via-tinta);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: box-shadow var(--via-tr-toque);
+}
+
+.opcao:hover:not([aria-disabled='true']) {
+  box-shadow: var(--via-sombra-flutuante);
+}
+
+.opcao:focus-visible {
+  outline: 2px solid transparent;
+  box-shadow: var(--via-anel), var(--via-sombra-flutuante);
+}
+
+.opcao:active:not([aria-disabled='true']) {
+  box-shadow: var(--via-sombra-card);
+}
+
+/* Salvando a escolha: os outros cartões recuam no tom (não na opacidade) e o
+   escolhido fica com a sombra de destaque e o giro. */
+.opcao[aria-disabled='true'] {
+  cursor: progress;
+}
+
+.opcao[aria-disabled='true']:not([data-escolhido]) {
+  background: var(--via-canvas);
+  box-shadow: none;
+  color: var(--via-tinta-3);
+}
+
+.opcao[data-escolhido] {
+  box-shadow: inset 0 0 0 2px var(--via-tinta), var(--via-sombra-flutuante);
+}
+
+.opcaoIcone {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--via-r-item);
+  background: var(--via-ciano-claro);
+  color: var(--via-tinta);
+}
+
+.opcao[aria-disabled='true']:not([data-escolhido]) .opcaoIcone {
+  background: var(--via-linha);
+  color: var(--via-tinta-3);
+}
+
+.opcaoTextos {
+  display: grid;
+  gap: var(--via-esp-1);
+}
+
+.opcaoTitulo {
+  font-size: var(--via-fs-cartao);
+  font-weight: var(--via-peso-forte);
+  line-height: var(--via-lh-cartao);
+  letter-spacing: var(--via-ls-cartao);
+}
+
+.opcaoDescricao {
+  color: var(--via-tinta-2);
+  font-size: var(--via-fs-apoio);
+  line-height: var(--via-lh-ui);
+}
+
+.opcaoNota {
+  margin-top: auto;
+  color: var(--via-tinta-3);
+  font-size: var(--via-fs-meta);
+  line-height: var(--via-lh-ui);
+}
+
+.opcao[aria-disabled='true']:not([data-escolhido]) .opcaoDescricao {
+  color: var(--via-tinta-3);
+}
+
+/* Os selos do jeito (Fácil/Médio/Difícil, Oficial ou "Pode ser bloqueado"), embaixo. */
+.opcaoSelos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--via-esp-2);
+  margin-top: auto;
+}
+
+/* ---------- o jeito escolhido, em cima da conexão ---------- */
+
+.provedor {
+  display: flex;
+  align-items: center;
+  gap: var(--via-esp-3);
+  min-width: 0;
+  padding-bottom: var(--via-esp-4);
+  border-bottom: 1px solid var(--via-linha);
+}
+
+.provedorTextos {
+  display: grid;
+  flex: 1;
+  gap: 2px;
+  min-width: 0;
+}
+
+.provedorNome {
+  color: var(--via-tinta);
+  font-size: var(--via-fs-cartao);
+  font-weight: var(--via-peso-forte);
+  line-height: var(--via-lh-cartao);
+}
+
+.provedorFrase {
+  color: var(--via-tinta-2);
+  font-size: var(--via-fs-apoio);
+  line-height: var(--via-lh-ui);
+}
+
+.salvando {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--via-esp-2);
+  margin-top: auto;
+  color: var(--via-tinta);
+  font-size: var(--via-fs-apoio);
+  font-weight: var(--via-peso-medio);
+}
+
+/* ---------- tela final ---------- */
+
+.final {
+  display: grid;
+  justify-items: center;
+  gap: var(--via-esp-4);
+  padding: var(--via-pad-card);
+  border-radius: var(--via-r-card);
+  background: var(--via-branco);
+  box-shadow: var(--via-sombra-card);
+  text-align: center;
+}
+
+.finalTextos {
+  display: grid;
+  gap: var(--via-esp-2);
+  max-width: 34rem;
+}
+
+.finalTitulo {
+  margin: 0;
+  color: var(--via-tinta);
+  font-size: var(--via-fs-cartao);
+  font-weight: var(--via-peso-forte);
+  line-height: var(--via-lh-cartao);
+}
+
+.finalTexto {
+  margin: 0;
+  color: var(--via-tinta-2);
+  font-size: var(--via-fs-apoio);
+  line-height: var(--via-lh-ui);
+  text-wrap: pretty;
+}
+
+.finalTitulo:focus-visible {
+  outline: 2px solid transparent;
+  border-radius: var(--via-r-mini);
+  box-shadow: var(--via-anel);
+}
+
+.finalAcoes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--via-esp-2);
+  margin-top: var(--via-esp-2);
+}
+
+/* A primeira mensagem que chegou no teste da API oficial. */
+.chegou {
+  display: flex;
+  justify-content: center;
+}
+
+.bolha {
+  display: inline-block;
+  max-width: 100%;
+  padding: 6px 10px;
+  border-radius: 10px 10px 10px 2px;
+  background: var(--via-menta);
+  color: var(--via-tinta);
+  font-size: var(--via-fs-apoio);
+  overflow-wrap: anywhere;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .opcao {
+    transition: none;
+  }
+}

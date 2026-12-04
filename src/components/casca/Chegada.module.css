@@ -1,0 +1,81 @@
+/* A chegada do onboarding: a plataforma abre a partir do círculo do canto, onde o
+   símbolo pousa (o centro do botão do canto: 42 px da direita e do fim da janela). */
+
+.moldura {
+  display: block;
+}
+
+/* fechada: só o círculo do canto */
+.fechada {
+  clip-path: circle(30px at calc(100% - 42px) calc(100dvh - 42px));
+}
+
+.abre {
+  clip-path: circle(160% at calc(100% - 42px) calc(100dvh - 42px));
+  transition: clip-path 1.05s var(--via-ease-travessia);
+}
+
+/* o menu aparece e os itens entram em cascata, na ordem do menu (--i) */
+.abre :global(#menu-lateral) {
+  animation: chegada-aparece 0.5s var(--via-ease-out) backwards;
+}
+
+.abre :global([data-menu-item]) {
+  animation: chegada-item 0.32s var(--via-ease-out) calc(140ms + 35ms * var(--i, 0)) backwards;
+}
+
+/* O fundo do item ativo aparece junto com ele (leva o --i dele), só na opacidade: o
+   transform dele é a posição no menu. A conta e o sino entram no fim. */
+.abre :global([data-menu-marcador]) {
+  animation: chegada-aparece 0.32s var(--via-ease-out) calc(140ms + 35ms * var(--i, 0)) backwards;
+}
+
+.abre :global(#lado-conta) {
+  animation: chegada-aparece 0.4s var(--via-ease-out) 560ms backwards;
+}
+
+/* No celular não há círculo: a plataforma só aparece. */
+@media (max-width: 899px) {
+  .fechada,
+  .abre {
+    clip-path: none;
+  }
+
+  .fechada {
+    opacity: 0;
+  }
+
+  .abre {
+    opacity: 1;
+    transition: opacity 0.5s var(--via-ease-out);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fechada,
+  .abre {
+    clip-path: none;
+    opacity: 1;
+    transition: none;
+  }
+
+  .abre :global(#menu-lateral),
+  .abre :global([data-menu-item]),
+  .abre :global([data-menu-marcador]),
+  .abre :global(#lado-conta) {
+    animation: none;
+  }
+}
+
+@keyframes chegada-aparece {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes chegada-item {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}

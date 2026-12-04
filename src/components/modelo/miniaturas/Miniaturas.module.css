@@ -1,0 +1,368 @@
+/* =============================================================================
+   As telas de exemplo da prévia do CRM: ilustrações das telas de verdade, com
+   letra de ler (12,5 px no mínimo). Só tokens --via-*; o ciano nunca é texto.
+   ============================================================================= */
+
+.lista {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.linha {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 8px 10px;
+  border-radius: var(--via-r-mini);
+  background: var(--via-branco);
+  box-shadow: inset 0 0 0 1px var(--via-linha);
+}
+
+.linha[data-aberta] {
+  background: var(--via-ciano-nevoa);
+}
+
+.linha[data-nao-lido] .nome {
+  font-weight: var(--via-peso-forte);
+}
+
+.iniciais {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--via-r-pilula);
+  background: var(--via-tinta);
+  color: var(--via-branco);
+  font-size: var(--via-fs-micro);
+  font-weight: var(--via-peso-forte);
+  letter-spacing: var(--via-ls-sigla);
+}
+
+.textos {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.nome,
+.detalhe {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nome {
+  color: var(--via-tinta);
+  font-size: 0.8125rem;
+  font-weight: var(--via-peso-medio);
+  line-height: var(--via-lh-ui);
+}
+
+.detalhe {
+  color: var(--via-tinta-2);
+  font-size: var(--via-fs-meta);
+  line-height: var(--via-lh-ui);
+}
+
+.lateral,
+.lateralForte {
+  flex: none;
+  color: var(--via-tinta-2);
+  font-size: var(--via-fs-meta);
+  white-space: nowrap;
+}
+
+.lateralForte {
+  color: var(--via-tinta);
+  font-weight: var(--via-peso-forte);
+}
+
+.caixinha {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 1.5px var(--via-borda-campo);
+}
+
+.hora {
+  flex: none;
+  min-width: 48px;
+  padding: 2px 6px;
+  border-radius: var(--via-r-chip);
+  background: var(--via-ciano-claro);
+  color: var(--via-tinta);
+  font-family: var(--via-fonte-mono);
+  font-size: var(--via-fs-meta);
+  text-align: center;
+}
+
+/* ---------- WhatsApp: lista + conversa aberta ---------- */
+
+.whats {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 10px;
+}
+
+@container previa (max-width: 460px) {
+  .whats {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.chat {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  border-radius: var(--via-r-mini);
+  background: var(--via-canvas);
+  box-shadow: inset 0 0 0 1px var(--via-linha);
+}
+
+.balaoDele,
+.balaoNosso {
+  max-width: 85%;
+  margin: 0;
+  padding: 7px 10px;
+  border-radius: 12px;
+  font-size: var(--via-fs-meta);
+  line-height: var(--via-lh-ui);
+}
+
+.balaoDele {
+  align-self: flex-start;
+  border-bottom-left-radius: 4px;
+  background: var(--via-branco);
+  color: var(--via-tinta);
+  box-shadow: inset 0 0 0 1px var(--via-linha);
+}
+
+.balaoNosso {
+  align-self: flex-end;
+  border-bottom-right-radius: 4px;
+  background: var(--via-ciano-claro);
+  color: var(--via-tinta);
+}
+
+/* ---------- Negócios: o funil ---------- */
+
+.funil {
+  display: flex;
+  gap: 8px;
+  min-width: 0;
+  padding-bottom: 6px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  border-radius: var(--via-r-mini);
+}
+
+.funil:focus-visible {
+  outline: 2px solid transparent;
+  box-shadow: var(--via-anel);
+}
+
+.coluna {
+  display: flex;
+  flex: 0 0 148px;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px;
+  border-radius: var(--via-r-mini);
+  background: var(--via-canvas);
+  box-shadow: inset 0 0 0 1px var(--via-linha);
+}
+
+.colunaTopo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin: 0;
+}
+
+.colunaNome {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--via-tinta);
+  font-size: var(--via-fs-meta);
+  font-weight: var(--via-peso-forte);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.colunaConta {
+  flex: none;
+  color: var(--via-tinta-3);
+  font-size: var(--via-fs-meta);
+}
+
+.cartoes {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cartao {
+  display: flex;
+  flex-direction: column;
+  padding: 7px 8px;
+  border-radius: var(--via-r-chip);
+  background: var(--via-branco);
+  box-shadow: inset 0 0 0 1px var(--via-linha);
+}
+
+/* ---------- Dashboard ---------- */
+
+/* Só para o leitor de tela. */
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* o rótulo do número quebra a linha em vez de ser cortado */
+.numeroRotulo {
+  color: var(--via-tinta-2);
+  font-size: var(--via-fs-meta);
+  line-height: var(--via-lh-ui);
+  overflow-wrap: anywhere;
+}
+
+.dash {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.numeros {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.numero {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 8px 10px;
+  border-radius: var(--via-r-mini);
+  background: var(--via-branco);
+  box-shadow: inset 0 0 0 1px var(--via-linha);
+}
+
+.numeroValor {
+  color: var(--via-tinta);
+  font-size: var(--via-fs-cartao);
+  font-weight: var(--via-peso-forte);
+  line-height: var(--via-lh-cartao);
+}
+
+.grafico {
+  padding: 10px;
+  border-radius: var(--via-r-mini);
+  background: var(--via-branco);
+  box-shadow: inset 0 0 0 1px var(--via-linha);
+}
+
+.graficoTitulo {
+  margin: 0 0 8px;
+  color: var(--via-tinta);
+  font-size: 0.8125rem;
+  font-weight: var(--via-peso-medio);
+}
+
+.barras {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.barraItem {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.barraTrilho {
+  display: flex;
+  align-items: flex-end;
+  height: 72px;
+}
+
+.barra {
+  display: block;
+  width: 100%;
+  border-radius: 4px 4px 0 0;
+  background: var(--via-ciano-forte);
+}
+
+/* só o valor, em uma linha, centrado sob a barra: o maior ("R$ 890.000") pode passar
+   um pouco da coluna para o vão entre as barras (10 px), sem ser cortado */
+.barraRotulo {
+  align-self: center;
+  color: var(--via-tinta-2);
+  font-size: var(--via-fs-meta);
+  line-height: var(--via-lh-ui);
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* ---------- Metas ---------- */
+
+.meta {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  border-radius: var(--via-r-mini);
+  background: var(--via-branco);
+  box-shadow: inset 0 0 0 1px var(--via-linha);
+}
+
+.metaTopo {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+
+.metaTrilho {
+  display: block;
+  height: 8px;
+  overflow: hidden;
+  border-radius: var(--via-r-pilula);
+  background: var(--via-esqueleto);
+}
+
+.metaBarra {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--via-ciano-forte);
+}

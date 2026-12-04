@@ -1,0 +1,166 @@
+/* A régua das etapas. Estreito: rola de lado, com a atual à vista (o componente rola a
+   lista). Largo (container ≥ 640 px): segmentos de largura igual, com 112 px no mínimo
+   para o nome caber; com muitas etapas, a lista rola de lado também no largo. */
+.regua {
+  display: grid;
+  gap: var(--via-esp-2);
+  min-width: 0;
+}
+
+.linha {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  column-gap: var(--via-esp-4);
+  row-gap: var(--via-esp-1);
+  min-width: 0;
+}
+
+.onde,
+.quanto {
+  margin: 0;
+  min-width: 0;
+  color: var(--via-tinta-2);
+  font-size: var(--via-fs-meta);
+  line-height: var(--via-lh-ui);
+  letter-spacing: var(--via-ls-rotulo);
+}
+
+.onde {
+  overflow-wrap: anywhere;
+}
+
+.quanto {
+  font-variant-numeric: tabular-nums;
+}
+
+/* O pai posicionado faz o offsetLeft de cada etapa contar a partir da lista. */
+.lista {
+  position: relative;
+  display: flex;
+  gap: var(--via-esp-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+
+.lista::-webkit-scrollbar {
+  display: none;
+}
+
+.passo {
+  display: flex;
+  flex: 1 0 120px;
+  min-width: 120px;
+  scroll-snap-align: center;
+}
+
+.etapa {
+  display: inline-flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 0;
+  height: var(--via-controle-compacto);
+  padding: 0 var(--via-esp-3);
+  border: 0;
+  border-radius: var(--via-r-item);
+  font-family: var(--via-fonte);
+  font-size: var(--via-fs-meta);
+  line-height: 1;
+  letter-spacing: var(--via-ls-rotulo);
+  transition: background-color var(--via-tr-estado), box-shadow var(--via-tr-estado);
+}
+
+.nome {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.check {
+  flex: none;
+}
+
+.etapa[data-posicao='antes'] {
+  background: var(--via-ciano-nevoa);
+  color: var(--via-tinta);
+}
+
+.etapa[data-posicao='atual'] {
+  background: var(--via-tinta);
+  color: var(--via-tinta-inversa);
+  font-weight: var(--via-peso-medio);
+}
+
+/* Branco com borda: aparece no fundo branco da janela e no cinza da página. */
+.etapa[data-posicao='depois'] {
+  background: var(--via-surface);
+  color: var(--via-tinta-2);
+  box-shadow: inset 0 0 0 1px var(--via-linha);
+}
+
+button.etapa {
+  cursor: pointer;
+}
+
+button.etapa:disabled {
+  cursor: default;
+}
+
+/* Hover: fundo mais forte e borda fina, texto sempre navy. Travada não reage. */
+button.etapa:not(:disabled):hover {
+  background: var(--via-ciano-nevoa);
+  color: var(--via-tinta);
+  box-shadow: inset 0 0 0 1px var(--via-linha-forte);
+}
+
+button.etapa[data-posicao='antes']:not(:disabled):hover {
+  background: var(--via-ciano-claro);
+}
+
+/* O anel vai por dentro: a lista rola e cortaria o de fora. A atual também recebe o
+   foco (depois de uma mudança pelo teclado). */
+.etapa:focus-visible {
+  outline: 2px solid transparent;
+  box-shadow: var(--via-anel-dentro);
+}
+
+/* O esqueleto do nome fica na mesma linha do nome do funil. */
+.ossoDoNome {
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.falha {
+  margin: 0;
+  color: var(--via-tinta-2);
+  font-size: var(--via-fs-apoio);
+  line-height: var(--via-lh-ui);
+}
+
+@container negocio (min-width: 640px) {
+  .lista {
+    display: grid;
+    grid-template-columns: repeat(var(--etapas, 1), minmax(112px, 1fr));
+  }
+
+  .passo {
+    min-width: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .etapa {
+    transition: none;
+  }
+}

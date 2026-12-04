@@ -1,0 +1,295 @@
+/* As peças da tela da Voz que o kit não tem: o título de cada bloco, a lista de números
+   achados, a escolha de contatos, a transcrição e o interruptor com alvo de toque. */
+
+.secao {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--via-esp-6);
+  min-width: 0;
+}
+
+.topoDoBloco {
+  display: grid;
+  gap: var(--via-esp-1);
+}
+
+.tituloDoBloco {
+  margin: 0;
+  color: var(--via-tinta);
+  font-size: var(--via-fs-cartao);
+  font-weight: var(--via-peso-medio);
+  line-height: var(--via-lh-ui);
+}
+
+.apoio {
+  margin: 0;
+  color: var(--via-tinta-2);
+  font-size: var(--via-fs-apoio);
+  line-height: var(--via-lh-corpo);
+}
+
+/* Os campos lado a lado no computador; um embaixo do outro no celular. */
+.grade {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--via-esp-4);
+}
+
+@media (min-width: 640px) {
+  .grade[data-colunas='2'] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .grade[data-colunas='3'] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* O campo e o botão dele na mesma linha; no celular estreito o botão desce. */
+.linhaDeBusca {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--via-esp-3);
+}
+
+.linhaDeBusca > [data-campo] {
+  flex: 1 1 10rem;
+  min-width: 0;
+}
+
+.linhaDeBusca > [data-campo][data-largura='curta'] {
+  flex: 0 0 auto;
+}
+
+.botoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--via-esp-3);
+}
+
+/* Rótulo de um Select, no desenho do rótulo do Campo. */
+.campoDeEscolha {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--via-esp-2);
+  min-width: 0;
+}
+
+.rotulo {
+  color: var(--via-tinta);
+  font-size: var(--via-fs-apoio);
+  font-weight: var(--via-peso-medio);
+  line-height: var(--via-lh-ui);
+  letter-spacing: var(--via-ls-rotulo);
+}
+
+/* ---------- números achados na busca ---------- */
+
+.achados {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.achado {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--via-esp-2) var(--via-esp-3);
+  min-height: 56px;
+  padding: var(--via-esp-2) 0;
+  border-bottom: 1px solid var(--via-linha);
+}
+
+.achado:last-child {
+  border-bottom: 0;
+}
+
+.achadoTextos {
+  display: grid;
+  min-width: 0;
+  line-height: var(--via-lh-ui);
+}
+
+.achadoNumero {
+  color: var(--via-tinta);
+  font-size: var(--via-fs-corpo);
+  font-weight: var(--via-peso-medio);
+  font-variant-numeric: tabular-nums;
+}
+
+.achadoLugar {
+  color: var(--via-tinta-3);
+  font-size: var(--via-fs-meta);
+}
+
+/* ---------- escolha de contatos da campanha ---------- */
+
+.escolhas {
+  display: grid;
+  max-height: 16rem;
+  margin: 0;
+  padding: var(--via-esp-1);
+  overflow-y: auto;
+  border: 1px solid var(--via-linha);
+  border-radius: var(--via-r-controle);
+  list-style: none;
+}
+
+.escolha {
+  display: flex;
+  align-items: center;
+  gap: var(--via-esp-3);
+  min-height: 44px;
+  padding: 0 var(--via-esp-3);
+  border-radius: var(--via-r-mini);
+  color: var(--via-tinta);
+  font-size: var(--via-fs-corpo);
+  cursor: pointer;
+  transition: background-color var(--via-tr-estado);
+}
+
+@media (min-width: 900px) {
+  .escolha {
+    min-height: 40px;
+  }
+}
+
+.escolha:hover {
+  background: var(--via-ciano-nevoa);
+}
+
+/* Na lista que rola, o anel vai por dentro para a borda não cortar. */
+.escolha:focus-within {
+  box-shadow: var(--via-anel-dentro);
+}
+
+.escolha input {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  accent-color: var(--via-tinta);
+}
+
+.escolha input:focus-visible {
+  outline: none;
+}
+
+/* ---------- o interruptor "Faz ligações" ---------- */
+
+/* O Switch tem 24 de altura: o rótulo em volta dá o alvo de 44 no toque. */
+.interruptor {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--via-esp-2);
+  min-height: 44px;
+  color: var(--via-tinta-2);
+  font-size: var(--via-fs-meta);
+  cursor: pointer;
+}
+
+@media (min-width: 900px) {
+  .interruptor {
+    min-height: 40px;
+  }
+}
+
+/* ---------- a ligação aberta ---------- */
+
+.fichaDaLigacao {
+  display: grid;
+  gap: var(--via-esp-4);
+}
+
+.etiquetas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--via-esp-3);
+}
+
+.resumo {
+  margin: 0;
+  color: var(--via-tinta);
+  font-size: var(--via-fs-corpo);
+  line-height: var(--via-lh-corpo);
+}
+
+.transcricao {
+  display: grid;
+  gap: var(--via-esp-2);
+  max-height: 40dvh;
+  margin: 0;
+  padding: var(--via-esp-4);
+  overflow-y: auto;
+  border-radius: var(--via-r-item);
+  background: var(--via-canvas);
+  color: var(--via-tinta);
+  font-size: var(--via-fs-apoio);
+  line-height: var(--via-lh-corpo);
+  list-style: none;
+}
+
+.quem {
+  color: var(--via-tinta-3);
+  font-weight: var(--via-peso-medio);
+}
+
+/* ---------- textos de apoio na linha ---------- */
+
+.celulaDupla {
+  display: grid;
+  min-width: 0;
+  max-width: 28rem;
+  line-height: var(--via-lh-ui);
+}
+
+.celulaTitulo {
+  overflow: hidden;
+  color: var(--via-tinta);
+  font-weight: var(--via-peso-medio);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.celulaApoio {
+  overflow: hidden;
+  color: var(--via-tinta-3);
+  font-size: var(--via-fs-meta);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.celulaErro {
+  color: var(--via-erro);
+  font-size: var(--via-fs-meta);
+}
+
+/* Link de texto: navy, sublinha no hover e tem o anel no foco. */
+.link {
+  border-radius: var(--via-r-mini);
+  color: var(--via-tinta);
+  font-weight: var(--via-peso-medio);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  transition: color var(--via-tr-estado);
+}
+
+.link:hover {
+  text-decoration-thickness: 2px;
+}
+
+.link:focus-visible {
+  outline: none;
+  box-shadow: var(--via-anel);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .escolha,
+  .link {
+    transition: none;
+  }
+}

@@ -1,0 +1,116 @@
+/* Configurações › E-mail: por onde saem os e-mails, o Resend e o Gmail. Cada parte
+   é um Cartao do kit; aqui ficam as duas opções de envio, a grade dos campos e os
+   registros do domínio. */
+
+.pilha {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--via-esp-5);
+  min-width: 0;
+}
+
+/* ---------- as duas opções de envio ---------- */
+
+.opcao {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--via-esp-3);
+  padding: var(--via-esp-3) var(--via-esp-4);
+  border: 1px solid var(--via-linha);
+  border-radius: var(--via-r-item);
+  background: var(--via-branco);
+  cursor: pointer;
+  transition:
+    border-color var(--via-tr-estado),
+    background-color var(--via-tr-estado);
+}
+
+.opcao:hover {
+  border-color: var(--via-linha-forte);
+  background: var(--via-canvas);
+}
+
+/* A escolhida: contorno navy, como o modo de distribuição em Canais. */
+.opcao:has([data-state='checked']) {
+  border-color: var(--via-tinta);
+  box-shadow: inset 0 0 0 1px var(--via-tinta);
+}
+
+.opcaoTitulo {
+  display: block;
+  color: var(--via-tinta);
+  font-size: var(--via-fs-corpo);
+  font-weight: var(--via-peso-forte);
+  line-height: var(--via-lh-cartao);
+}
+
+.opcaoDica {
+  display: block;
+  color: var(--via-tinta-2);
+  font-size: var(--via-fs-apoio);
+  line-height: var(--via-lh-corpo);
+}
+
+/* ---------- campos e botões ---------- */
+
+.campos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--via-esp-4);
+}
+
+.botoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--via-esp-3);
+}
+
+/* A frase e o link para Integrações, na mesma linha quando cabe. */
+.linhaDoLink {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--via-esp-2) var(--via-esp-3);
+}
+
+/* O link discreto tem recuo por dentro (o do botão compacto). Quando ele abre a linha
+   (sozinho, ou embaixo da frase no celular), a margem negativa alinha o texto dele com o do
+   cartão; na ponta direita, ao lado da frase, ela não move nada. */
+.link {
+  margin-left: calc(-1 * var(--via-esp-4));
+}
+
+.texto {
+  margin: 0;
+  color: var(--via-tinta-2);
+  font-size: var(--via-fs-apoio);
+  line-height: var(--via-lh-corpo);
+}
+
+/* ---------- o domínio do remetente ---------- */
+
+.dominio {
+  display: grid;
+  gap: var(--via-esp-3);
+}
+
+.registros {
+  display: grid;
+  gap: var(--via-esp-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.registro {
+  padding: var(--via-esp-2) var(--via-esp-3);
+  border-radius: var(--via-r-mini);
+  background: var(--via-branco);
+  color: var(--via-tinta);
+  font-family: var(--via-fonte-mono);
+  font-size: var(--via-fs-apoio);
+  line-height: var(--via-lh-corpo);
+  overflow-wrap: anywhere;
+}
